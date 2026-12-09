@@ -8,8 +8,8 @@
   --ink: #1b1b1b;
   --muted: #52525b;
   --border: #1b1b1b;
-  --border-subtle: #e4e4e7;
-  --border-soft: #d4d4d8;
+  --border-subtle: #cbd5e1;
+  --border-soft: #94a3b8;
   --pink-border: #f9a8d4;
   --sparkle: #fde047;
   --accent: #059669;
@@ -214,8 +214,8 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 3px var(--pink-soft);
 }
 
 /* Hero & Quick Banner (CreateMyTest Reference) */
@@ -444,7 +444,7 @@ textarea {
 
 /* Cards */
 .card {
-  border: 1px solid var(--border-subtle);
+  border: 1.5px solid var(--border-subtle);
   border-radius: var(--radius-card);
   background: var(--bg);
   padding: clamp(18px, 3vw, 28px);
@@ -1357,8 +1357,8 @@ kbd {
   margin-bottom: 0;
   border-radius: 0;
   border: 0;
-  border-bottom: 1px solid var(--border-subtle);
-  box-shadow: 0 1px 4px rgba(27, 27, 27, 0.04);
+  border-bottom: 1.5px solid var(--border-subtle);
+  box-shadow: 0 2px 6px rgba(27, 27, 27, 0.04);
   padding: 10px 20px;
 }
 
@@ -1415,7 +1415,7 @@ kbd {
   overflow-x: hidden;
   padding: 18px 14px;
   background: var(--bg);
-  border-right: 1px solid var(--border-subtle);
+  border-right: 1.5px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2223,4 +2223,224 @@ kbd {
   color: var(--ink);
   font-size: 0.88rem;
   font-weight: 500;
+}
+
+/* Smart Learn Round Summary & Progress Controls */
+.progress-left-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.round-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.round-summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.round-summary-title {
+  margin: 10px 0 4px;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 700;
+}
+
+.round-summary-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.round-score-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  border: 2px solid var(--pink-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.round-score-num {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.round-score-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.round-missed-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.round-missed-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.round-missed-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.round-missed-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-muted);
+}
+
+.round-missed-q {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.round-missed-a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+.round-summary-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Custom Dropdown matching Quizzle Design */
+.custom-select {
+  position: relative;
+  display: inline-block;
+}
+
+.custom-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(27, 27, 27, 0.04);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.custom-select-trigger:hover,
+.custom-select-trigger.is-open {
+  border-color: var(--pink);
+  background: #fff9fd;
+}
+
+.custom-select-trigger.is-open {
+  box-shadow: 0 0 0 3px var(--pink-soft);
+}
+
+.custom-select-chevron {
+  color: var(--muted);
+  transition: transform 180ms var(--ease-out-expo);
+}
+
+.custom-select-trigger.is-open .custom-select-chevron {
+  transform: rotate(180deg);
+  color: var(--ink);
+}
+
+.custom-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 45;
+  min-width: 100%;
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(27, 27, 27, 0.12);
+  animation: modalPopIn 160ms var(--ease-out-expo);
+}
+
+.custom-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.custom-select-option:hover {
+  background: var(--surface-muted);
+}
+
+.custom-select-option.is-selected {
+  background: var(--pink-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Retry Badge on QuestionCard */
+.card-header-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge.retry {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
 }
