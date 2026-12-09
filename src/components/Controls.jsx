@@ -1,3 +1,5 @@
+import { ChevronLeftIcon, ChevronRightIcon, RotateIcon } from './Icons';
+
 export default function Controls({
   isLearn,
   flipped,
@@ -10,24 +12,37 @@ export default function Controls({
 }) {
   return (
     <>
-      <div className="row controls">
-        <button type="button" id="prev" aria-label="Câu trước" disabled={!canPrev} onClick={onPrev}>
-          ← Trước
+      <div className="controls">
+        <button
+          type="button"
+          id="prev"
+          className="btn"
+          aria-label="Câu trước"
+          disabled={!canPrev}
+          onClick={onPrev}
+        >
+          <ChevronLeftIcon size={18} />
+          Trước
         </button>
+
         {!isLearn && (
-          <button type="button" id="flip" onClick={onFlip}>
-            {flipped ? '↕ Xem câu hỏi' : '↕ Lật thẻ'}
+          <button type="button" id="flip" className="btn btn-primary" onClick={onFlip}>
+            <RotateIcon size={16} />
+            {flipped ? 'Xem câu hỏi' : 'Lật thẻ'}
           </button>
         )}
+
         <button
           type="button"
           id="next"
+          className="btn"
           aria-label="Câu tiếp theo"
           disabled={!canNext}
           ref={nextRef}
           onClick={onNext}
         >
-          Câu tiếp theo →
+          Câu tiếp theo
+          <ChevronRightIcon size={18} />
         </button>
       </div>
       <p className="hint">

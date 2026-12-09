@@ -1,3 +1,34 @@
+import { CheckCircleIcon, ExternalLinkIcon, RotateIcon, XCircleIcon } from './Icons';
+
+function NoteAndSource({ item }) {
+  return (
+    <>
+      <p className="note-box" id="explanation">
+        {item.explanation}
+      </p>
+
+      {(item.note || item.link) && (
+        <p className="note-box" id="note">
+          {item.note}
+          {item.link && (
+            <>
+              {item.note ? ' ' : ''}
+              <a href={item.link} target="_blank" rel="noopener noreferrer">
+                Tài liệu đối chiếu
+                <ExternalLinkIcon size={13} />
+              </a>
+            </>
+          )}
+        </p>
+      )}
+
+      <p id="source" className="source">
+        {'Nguồn câu hỏi · ' + item.source.join(' · ')}
+      </p>
+    </>
+  );
+}
+
 export default function QuestionCard({
   item,
   isLearn,
@@ -12,25 +43,111 @@ export default function QuestionCard({
   retryRef,
   onSelectOption,
   onRetryMissed,
+  onFlip,
 }) {
   const multi = item.a.length > 1;
   const order = answerOrder || item.o.map((_, i) => i);
 
+  if (!isLearn) {
+    return (
+      <div className="flashcard-scene">
+        <div
+          className={`flashcard-inner${reveal ? ' is-flipped' : ''}`}
+          onClick={(e) => {
+            if (e.target.closest('a')) return;
+            onFlip();
+          }}
+        >
+          {/* Front Face */}
+          <section
+            className="card flashcard-face flashcard-front"
+            id="card"
+            aria-labelledby="question"
+          >
+            <div>
+              <div className="card-header">
+                <span className="badge" id="tag">
+                  Câu hỏi · Chọn {item.a.length} đáp án
+                </span>
+              </div>
+              <h2 className="question-title" id="question" lang="en" tabIndex={-1} ref={questionRef}>
+                {item.q}
+              </h2>
+              {item.diagram && (
+                <img
+                  id="diagram"
+                  className="diagram"
+                  src={item.diagram}
+                  alt="Sơ đồ hoặc bảng số liệu đi kèm câu hỏi"
+                />
+              )}
+              <ul className="options" id="options" lang="en">
+                {order.map((optionIndex, position) => (
+                  <li key={optionIndex} className="option">
+                    <span className="letter">{String.fromCharCode(65 + position)}</span>
+                    <span className="option-text">{item.o[optionIndex]}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="flashcard-hint">Nhấn vào thẻ hoặc phím ↑ ↓ để xem đáp án</p>
+          </section>
+
+          {/* Back Face */}
+          <section
+            className="card flashcard-face flashcard-back"
+            aria-label="Đáp án thẻ ghi nhớ"
+          >
+            <div>
+              <div className="card-header">
+                <span className="badge answer">Đáp án đúng</span>
+              </div>
+              <h2 className="question-title" lang="en">
+                {item.q}
+              </h2>
+              <ul className="options" lang="en">
+                {order.map((optionIndex, position) => {
+                  if (!item.a.includes(optionIndex)) return null;
+                  return (
+                    <li key={optionIndex} className="option correct">
+                      <span className="letter">{String.fromCharCode(65 + position)}</span>
+                      <span className="option-text">
+                        {item.o[optionIndex]}
+                        <span className="option-status correct" aria-label="Đáp án đúng">
+                          <CheckCircleIcon size={17} />
+                        </span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <NoteAndSource item={item} />
+            </div>
+            <p className="flashcard-hint">Nhấn vào thẻ hoặc phím ↑ ↓ để quay lại câu hỏi</p>
+          </section>
+        </div>
+      </div>
+    );
+  }
+
   let feedbackText = '';
   if (roundDone && missedCount === 0) {
     feedbackText = 'Hoàn thành! Bạn đã trả lời đúng tất cả các câu.';
-  } else if (isLearn && done) {
+  } else if (done) {
     feedbackText = correct
       ? 'Chính xác!'
       : 'Chưa đúng. Đáp án đúng được tô xanh.';
   }
 
   return (
-    <section className={`card${isLearn ? ' study' : ''}`} id="card" aria-labelledby="question">
-      <div className="tag" id="tag">
-        {reveal ? 'Đáp án' : `Chọn ${item.a.length} đáp án`}
+    <section className="card study" id="card" aria-labelledby="question">
+      <div className="card-header">
+        <span className={`badge${done ? ' answer' : ''}`} id="tag">
+          {done ? 'Đáp án' : `Chọn ${item.a.length} đáp án`}
+        </span>
       </div>
-      <h2 id="question" lang="en" tabIndex={-1} ref={questionRef}>
+
+      <h2 className="question-title" id="question" lang="en" tabIndex={-1} ref={questionRef}>
         {item.q}
       </h2>
 
@@ -45,28 +162,27 @@ export default function QuestionCard({
 
       <ul className="options" id="options" lang="en">
         {order.map((optionIndex, position) => {
-          if (!isLearn && reveal && !item.a.includes(optionIndex)) {
-            return null;
-          }
-
           const answer = item.o[optionIndex];
           const isAnswer = item.a.includes(optionIndex);
           const isSelected = selected.has(optionIndex);
-          const interactive = isLearn && !done;
+          const interactive = !done;
 
           let optionClass = 'option';
-          if (isLearn && done && isAnswer) optionClass += ' correct';
-          if (isLearn && done && isSelected && !isAnswer) optionClass += ' incorrect';
+          if (done && isAnswer) optionClass += ' correct';
+          if (done && isSelected && !isAnswer) optionClass += ' incorrect';
 
           const content = (
             <>
-              <span className="letter">{String.fromCharCode(65 + position)}.</span>
-              <span>
+              <span className="letter">{String.fromCharCode(65 + position)}</span>
+              <span className="option-text">
                 {answer}
-                {isLearn && done && (isAnswer || isSelected) && (
-                  <strong aria-label={isAnswer ? 'Đáp án đúng' : 'Lựa chọn sai'}>
-                    {isAnswer ? ' ✓' : ' ✗'}
-                  </strong>
+                {done && (isAnswer || isSelected) && (
+                  <span
+                    className={`option-status ${isAnswer ? 'correct' : 'incorrect'}`}
+                    aria-label={isAnswer ? 'Đáp án đúng' : 'Lựa chọn sai'}
+                  >
+                    {isAnswer ? <CheckCircleIcon size={17} /> : <XCircleIcon size={17} />}
+                  </span>
                 )}
               </span>
             </>
@@ -96,53 +212,28 @@ export default function QuestionCard({
         })}
       </ul>
 
-      <div className="row actions">
-        <p id="feedback" role="status" className={isLearn && done && !correct ? 'error' : ''}>
-          {feedbackText}
-        </p>
-        {missedCount > 0 && (
-          <button
-            type="button"
-            id="retry"
-            className="primary"
-            ref={retryRef}
-            onClick={onRetryMissed}
-          >
-            Làm lại {missedCount} câu sai
-          </button>
-        )}
-      </div>
-
-      {reveal && !(isLearn && correct) && (
-        <>
-          <p className="note" id="explanation">
-            {item.explanation}
+      {(feedbackText || missedCount > 0) && (
+        <div className="actions-row">
+          <p id="feedback" role="status" className={`feedback${done && !correct ? ' error' : ''}`}>
+            {feedbackText && (done && !correct ? <XCircleIcon size={18} /> : <CheckCircleIcon size={18} />)}
+            {feedbackText}
           </p>
-          {item.note && (
-            <p className="note" id="note">
-              {item.note}
-              {item.link && (
-                <>
-                  {' '}
-                  <a href={item.link} target="_blank" rel="noopener">
-                    Tài liệu đối chiếu
-                  </a>
-                </>
-              )}
-            </p>
+          {missedCount > 0 && (
+            <button
+              type="button"
+              id="retry"
+              className="btn btn-primary"
+              ref={retryRef}
+              onClick={onRetryMissed}
+            >
+              <RotateIcon size={16} />
+              Làm lại {missedCount} câu sai
+            </button>
           )}
-          {!item.note && item.link && (
-            <p className="note" id="note">
-              <a href={item.link} target="_blank" rel="noopener">
-                Tài liệu đối chiếu
-              </a>
-            </p>
-          )}
-          <p id="source" className="source">
-            {'Nguồn câu hỏi · ' + item.source.join(' · ')}
-          </p>
-        </>
+        </div>
       )}
+
+      {done && !correct && <NoteAndSource item={item} />}
     </section>
   );
 }

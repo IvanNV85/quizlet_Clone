@@ -8,17 +8,17 @@ export default function ProgressBar({
   correctCount,
   onJump,
 }) {
-  const countText = isLearn
-    ? `${review ? 'Làm lại' : 'Đã làm'} ${resultsSize} / ${questions.length} · Đúng ${correctCount}`
-    : `${totalBank} thẻ`;
+  const current = isLearn ? resultsSize : index + 1;
+  const percent = questions.length > 0 ? Math.round((current / questions.length) * 100) : 0;
 
   return (
-    <>
+    <div className="progress-wrap">
       <div className="progressline">
-        <label>
-          Câu{' '}
+        <label className="jump-label">
+          Câu
           <select
             id="jump"
+            className="jump-select"
             aria-label="Đi đến câu"
             value={index}
             onChange={(e) => onJump(Number(e.target.value))}
@@ -30,14 +30,33 @@ export default function ProgressBar({
             ))}
           </select>
         </label>
-        <span id="count">{countText}</span>
+
+        <div className="stat-pills">
+          {isLearn ? (
+            <>
+              <span className="stat-pill">
+                {review ? 'Làm lại' : 'Đã làm'} {resultsSize} / {questions.length}
+              </span>
+              <span className="stat-pill correct">Đúng {correctCount}</span>
+            </>
+          ) : (
+            <span className="stat-pill">
+              Thẻ {index + 1} / {totalBank}
+            </span>
+          )}
+        </div>
       </div>
-      <progress
-        id="progress"
+
+      <div
+        className="progress-track"
+        role="progressbar"
         aria-label="Tiến độ"
-        max={questions.length}
-        value={isLearn ? resultsSize : index + 1}
-      />
-    </>
+        aria-valuemin={0}
+        aria-valuemax={questions.length}
+        aria-valuenow={current}
+      >
+        <div className="progress-fill" style={{ width: `${percent}%` }} />
+      </div>
+    </div>
   );
 }

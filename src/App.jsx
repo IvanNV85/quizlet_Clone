@@ -67,12 +67,22 @@ export default function App() {
   };
 
   const handleStart = () => {
+    clearPendingTimer();
     setRound(shuffleQuestions ? shuffled(allQuestions) : allQuestions);
     setAnswerOrders(
       shuffleAnswers ? bank.map((q) => shuffled(q.o.map((_, i) => i))) : []
     );
+    setResults(new Map());
+    setSelections(new Map());
+    setReview(false);
+    setIndex(0);
     setStarted(true);
     requestAnimationFrame(() => questionRef.current?.focus());
+  };
+
+  const handleOpenSetup = () => {
+    clearPendingTimer();
+    setStarted(false);
   };
 
   const handleRetryMissed = useCallback(() => {
@@ -188,7 +198,13 @@ export default function App() {
 
   return (
     <main>
-      <Header mode={mode} onModeChange={handleModeChange} />
+      <Header
+        mode={mode}
+        totalQuestions={bank.length}
+        showSetupButton={isLearn && started}
+        onModeChange={handleModeChange}
+        onOpenSetup={handleOpenSetup}
+      />
 
       {configuring ? (
         <SetupCard
@@ -224,6 +240,7 @@ export default function App() {
             retryRef={retryRef}
             onSelectOption={handleSelectOption}
             onRetryMissed={handleRetryMissed}
+            onFlip={handleFlip}
           />
           <Controls
             isLearn={isLearn}
