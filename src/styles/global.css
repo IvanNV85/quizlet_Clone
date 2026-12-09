@@ -444,11 +444,11 @@ textarea {
 
 /* Cards */
 .card {
-  border: 1.5px solid var(--border-subtle);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--bg);
   padding: clamp(18px, 3vw, 28px);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-hard);
 }
 
 .card-header {
@@ -1798,25 +1798,28 @@ kbd {
   align-items: center;
   gap: 14px;
   padding: 16px 18px;
-  border: 1px solid var(--border-subtle);
+  border: 1.5px solid var(--border);
   border-radius: 16px;
   background: var(--bg);
   color: var(--ink);
   text-align: left;
   cursor: pointer;
-  box-shadow: var(--shadow-soft);
-  transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  box-shadow: var(--shadow-hard);
+  transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .mode-launcher-card:hover:not(:disabled) {
-  border-color: var(--pink);
+  border-color: var(--border);
   background: #fff9fd;
-  transform: translateY(-2px);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-hard-lg);
 }
 
 .mode-launcher-card:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  box-shadow: none;
+  border-color: var(--border-subtle);
 }
 
 .mode-launcher-icon {
@@ -2142,10 +2145,18 @@ kbd {
     box-shadow var(--duration-fast) ease;
 }
 
+.set-card,
+.continue-card,
+.bento-card {
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-hard);
+}
+
 .set-card:hover,
-.continue-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(27, 27, 27, 0.08);
+.continue-card:hover,
+.bento-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-hard-lg);
 }
 
 @media (prefers-reduced-motion: reduce) {
