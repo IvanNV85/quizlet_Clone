@@ -383,19 +383,7 @@ export default function App() {
 
     if (nextResults.size === round.length) {
       const hasMissed = [...nextResults.values()].some((v) => !v);
-      if (correct && hasMissed) {
-        nextTimerRef.current = setTimeout(() => {
-          clearPendingTimer();
-          const missed = round.filter((q) => nextResults.get(q) === false);
-          if (!missed.length) return;
-          setRound(missed);
-          setResults(new Map());
-          setSelections(new Map());
-          setReview(true);
-          setIndex(0);
-          requestAnimationFrame(() => questionRef.current?.focus());
-        }, 550);
-      } else if (hasMissed) {
+      if (hasMissed) {
         requestAnimationFrame(() => retryRef.current?.focus({ preventScroll: true }));
       } else {
         requestAnimationFrame(() => questionRef.current?.focus({ preventScroll: true }));
@@ -403,20 +391,7 @@ export default function App() {
       return;
     }
 
-    if (correct) {
-      const remaining = round.findIndex(
-        (q, pos) => pos > safeIndex && !nextResults.has(q)
-      );
-      const nextPos =
-        remaining === -1
-          ? round.findIndex((q) => !nextResults.has(q))
-          : remaining;
-      nextTimerRef.current = setTimeout(() => {
-        setIndex(nextPos);
-        setFlipped(false);
-        requestAnimationFrame(() => questionRef.current?.focus());
-      }, 550);
-    } else if (safeIndex < questions.length - 1) {
+    if (safeIndex < questions.length - 1) {
       requestAnimationFrame(() => nextRef.current?.focus({ preventScroll: true }));
     } else {
       requestAnimationFrame(() => questionRef.current?.focus({ preventScroll: true }));

@@ -276,7 +276,7 @@ export default function QuestionCard({
         </div>
       )}
 
-      {done && !correct && <NoteAndSource item={item} />}
+      {done && <NoteAndSource item={item} />}
     </section>
   );
 }
