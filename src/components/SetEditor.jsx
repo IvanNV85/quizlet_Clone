@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
-import { parseDelimitedText } from '../utils/importExport';
-import { PlusIcon, TrashIcon, UploadIcon } from './Icons';
+import { useEffect, useMemo, useState } from 'react';
+import { normalizeDelimiter, parseDelimitedText } from '../utils/importExport';
+import { CloseIcon, PlusIcon, TrashIcon, UploadIcon } from './Icons';
 
 function createBlankCard(index = 0) {
   return {
@@ -19,15 +19,40 @@ export default function SetEditor({ initialSet, onSave, onCancel }) {
   const [cards, setCards] = useState(() =>
     initialSet?.cards?.length ? initialSet.cards : [createBlankCard(0)]
   );
-  const [activeTab, setActiveTab] = useState('manual');
-  const [pasteText, setPasteText] = useState('');
-  const [fieldSeparator, setFieldSeparator] = useState('\t');
   const [error, setError] = useState('');
 
+  // Custom Import Modal state
+  const [importOpen, setImportOpen] = useState(false);
+  const [pasteText, setPasteText] = useState('');
+  const [termSepType, setTermSepType] = useState('tab');
+  const [customTermSep, setCustomTermSep] = useState(' - ');
+  const [cardSepType, setCardSepType] = useState('newline');
+  const [customCardSep, setCustomCardSep] = useState('\\n\\n');
+
+  const resolvedTermSep =
+    termSepType === 'tab' ? '\t' : termSepType === 'comma' ? ',' : customTermSep;
+  const resolvedCardSep =
+    cardSepType === 'newline' ? '\n' : cardSepType === 'semicolon' ? ';' : customCardSep;
+
   const parsedPreview = useMemo(
-    () => parseDelimitedText(pasteText, fieldSeparator, '\n'),
-    [pasteText, fieldSeparator]
+    () => parseDelimitedText(pasteText, resolvedTermSep, resolvedCardSep),
+    [pasteText, resolvedTermSep, resolvedCardSep]
   );
+
+  useEffect(() => {
+    if (!importOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setImportOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [importOpen]);
+
+  const placeholderText = useMemo(() => {
+    const t = normalizeDelimiter(resolvedTermSep) === '\t' ? '    ' : normalizeDelimiter(resolvedTermSep) || ' ';
+    const c = normalizeDelimiter(resolvedCardSep) === '\n' ? '\n' : `${normalizeDelimiter(resolvedCardSep) || '\n'} `;
+    return `Từ 1${t}Định nghĩa 1${c}Từ 2${t}Định nghĩa 2${c}Từ 3${t}Định nghĩa 3`;
+  }, [resolvedTermSep, resolvedCardSep]);
 
   const handleCardQuestionChange = (idx, value) => {
     setCards((prev) => prev.map((c, i) => (i === idx ? { ...c, q: value } : c)));
@@ -93,7 +118,7 @@ export default function SetEditor({ initialSet, onSave, onCancel }) {
       return [...nonEmpty, ...parsedPreview];
     });
     setPasteText('');
-    setActiveTab('manual');
+    setImportOpen(false);
   };
 
   const handleSubmit = (e) => {
@@ -110,7 +135,6 @@ export default function SetEditor({ initialSet, onSave, onCancel }) {
         const cleanOptions = c.o.map((opt) => opt.trim()).filter(Boolean);
         if (!c.q.trim() || cleanOptions.length === 0) return null;
 
-        // Re-map answer indices against non-empty options
         const keptIndices = [];
         c.o.forEach((opt, origIdx) => {
           if (opt.trim()) keptIndices.push(origIdx);
@@ -147,122 +171,44 @@ export default function SetEditor({ initialSet, onSave, onCancel }) {
   };
 
   return (
-    <form className="editor-view" onSubmit={handleSubmit}>
-      <section className="card editor-meta">
-        <div className="form-field">
-          <label htmlFor="set-title">Tên bộ học phần *</label>
-          <input
-            id="set-title"
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Ví dụ: Từ vựng IELTS, Ôn tập SWR302..."
-          />
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="set-desc">Mô tả</label>
-          <input
-            id="set-desc"
-            type="text"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Mô tả ngắn về nội dung bộ thẻ (tùy chọn)"
-          />
-        </div>
-      </section>
-
-      <div className="editor-tabs-bar">
-        <div className="mode-tabs" role="tablist" aria-label="Phương thức nhập thẻ">
-          <button
-            type="button"
-            role="tab"
-            className="mode-tab"
-            aria-selected={activeTab === 'manual'}
-            aria-pressed={activeTab === 'manual'}
-            onClick={() => setActiveTab('manual')}
-          >
-            Nhập từng thẻ ({cards.length})
-          </button>
-          <button
-            type="button"
-            role="tab"
-            className="mode-tab"
-            aria-selected={activeTab === 'paste'}
-            aria-pressed={activeTab === 'paste'}
-            onClick={() => setActiveTab('paste')}
-          >
-            <UploadIcon size={16} />
-            Dán từ Excel / Quizlet
-          </button>
-        </div>
-      </div>
-
-      {activeTab === 'paste' ? (
-        <section className="card paste-panel">
-          <h2>Dán nhanh dữ liệu từ Excel hoặc Quizlet</h2>
-          <p className="setup-desc">
-            Mỗi dòng là 1 thẻ. Dùng dấu phân cách giữa <strong>Câu hỏi</strong> và{' '}
-            <strong>Đáp án</strong> (có thể thêm cột thứ 3 cho giải thích).
-          </p>
-
+    <>
+      <form className="editor-view" onSubmit={handleSubmit}>
+        <section className="card editor-meta">
           <div className="form-field">
-            <label htmlFor="field-sep">Dấu phân cách giữa câu hỏi và đáp án</label>
-            <select
-              id="field-sep"
-              className="jump-select"
-              value={fieldSeparator}
-              onChange={(e) => setFieldSeparator(e.target.value)}
-            >
-              <option value={'\t'}>Tab (mặc định khi copy từ Excel / Quizlet)</option>
-              <option value=" - ">Dấu gạch ngang ( - )</option>
-              <option value=",">Dấu phẩy (,)</option>
-              <option value=";">Dấu chấm phẩy (;)</option>
-            </select>
-          </div>
-
-          <div className="form-field">
-            <label htmlFor="paste-area">Nội dung dán vào</label>
-            <textarea
-              id="paste-area"
-              rows={8}
-              value={pasteText}
-              onChange={(e) => setPasteText(e.target.value)}
-              placeholder={`Ví dụ:\nWork Breakdown Structure\tPhân rã công việc thành các gói nhỏ\nCritical Path\tĐường găng của dự án`}
+            <label htmlFor="set-title">Tên bộ học phần *</label>
+            <input
+              id="set-title"
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Ví dụ: Từ vựng IELTS, Ôn tập SWR302..."
             />
           </div>
 
-          <div className="paste-preview">
-            <p className="stat-pill">
-              Nhận diện được: <strong>{parsedPreview.length}</strong> thẻ hợp lệ
-            </p>
-            {parsedPreview.length > 0 && (
-              <ul className="preview-list">
-                {parsedPreview.slice(0, 5).map((card, i) => (
-                  <li key={i}>
-                    <strong>{card.q}</strong> → {card.o[0]}
-                  </li>
-                ))}
-                {parsedPreview.length > 5 && (
-                  <li className="preview-more">...và {parsedPreview.length - 5} thẻ nữa</li>
-                )}
-              </ul>
-            )}
-          </div>
-
-          <div className="actions-row">
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={parsedPreview.length === 0}
-              onClick={handleAppendParsed}
-            >
-              <PlusIcon size={17} />
-              Thêm {parsedPreview.length} thẻ vào danh sách
-            </button>
+          <div className="form-field">
+            <label htmlFor="set-desc">Mô tả</label>
+            <input
+              id="set-desc"
+              type="text"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Mô tả ngắn về nội dung bộ thẻ (tùy chọn)"
+            />
           </div>
         </section>
-      ) : (
+
+        <div className="editor-toolbar">
+          <span className="badge">Danh sách thẻ ({cards.length})</span>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setImportOpen(true)}
+          >
+            <UploadIcon size={16} />
+            + Nhập dữ liệu (Word, Excel, Google Docs...)
+          </button>
+        </div>
+
         <div className="editor-cards-list">
           {cards.map((card, cardIdx) => (
             <section key={card.id} className="card editor-card-item">
@@ -353,22 +299,181 @@ export default function SetEditor({ initialSet, onSave, onCancel }) {
             Thêm thẻ mới
           </button>
         </div>
-      )}
 
-      {error && (
-        <p className="feedback error" role="alert">
-          {error}
-        </p>
-      )}
+        {error && (
+          <p className="feedback error" role="alert">
+            {error}
+          </p>
+        )}
 
-      <div className="editor-footer">
-        <button type="button" className="btn" onClick={onCancel}>
-          Hủy
-        </button>
-        <button type="submit" className="btn btn-primary">
-          Lưu bộ học phần
-        </button>
-      </div>
-    </form>
+        <div className="editor-footer">
+          <button type="button" className="btn" onClick={onCancel}>
+            Hủy
+          </button>
+          <button type="submit" className="btn btn-primary">
+            Lưu bộ học phần
+          </button>
+        </div>
+      </form>
+
+      {/* Quizlet-style Custom Import Data Modal */}
+      {importOpen && (
+        <div
+          className="import-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="import-modal-title"
+        >
+          <div className="card import-modal">
+            <div className="import-modal-head">
+              <p id="import-modal-title" className="import-modal-title">
+                <strong>Nhập dữ liệu.</strong> Chép và dán dữ liệu ở đây (từ Word, Excel, Google Docs, v.v.)
+              </p>
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label="Đóng hộp thoại nhập dữ liệu"
+                onClick={() => setImportOpen(false)}
+              >
+                <CloseIcon size={18} />
+              </button>
+            </div>
+
+            <textarea
+              className="import-textarea"
+              rows={7}
+              value={pasteText}
+              onChange={(e) => setPasteText(e.target.value)}
+              placeholder={placeholderText}
+              aria-label="Nội dung dữ liệu cần nhập"
+              autoFocus
+            />
+
+            <div className="delimiter-grid">
+              <fieldset className="delimiter-group">
+                <legend>Giữa thuật ngữ và định nghĩa</legend>
+                <label className="delimiter-option">
+                  <input
+                    type="radio"
+                    name="termSep"
+                    checked={termSepType === 'tab'}
+                    onChange={() => setTermSepType('tab')}
+                  />
+                  <span>Tab</span>
+                </label>
+                <label className="delimiter-option">
+                  <input
+                    type="radio"
+                    name="termSep"
+                    checked={termSepType === 'comma'}
+                    onChange={() => setTermSepType('comma')}
+                  />
+                  <span>Phẩy</span>
+                </label>
+                <label className="delimiter-option">
+                  <input
+                    type="radio"
+                    name="termSep"
+                    checked={termSepType === 'custom'}
+                    onChange={() => setTermSepType('custom')}
+                  />
+                  <input
+                    type="text"
+                    className="delimiter-custom-input"
+                    value={customTermSep}
+                    onFocus={() => setTermSepType('custom')}
+                    onChange={(e) => {
+                      setTermSepType('custom');
+                      setCustomTermSep(e.target.value);
+                    }}
+                    placeholder="Tùy chỉnh (VD: -)"
+                    aria-label="Dấu phân cách tùy chỉnh giữa thuật ngữ và định nghĩa"
+                  />
+                </label>
+              </fieldset>
+
+              <fieldset className="delimiter-group">
+                <legend>Giữa các thẻ</legend>
+                <label className="delimiter-option">
+                  <input
+                    type="radio"
+                    name="cardSep"
+                    checked={cardSepType === 'newline'}
+                    onChange={() => setCardSepType('newline')}
+                  />
+                  <span>Dòng mới</span>
+                </label>
+                <label className="delimiter-option">
+                  <input
+                    type="radio"
+                    name="cardSep"
+                    checked={cardSepType === 'semicolon'}
+                    onChange={() => setCardSepType('semicolon')}
+                  />
+                  <span>Chấm phẩy</span>
+                </label>
+                <label className="delimiter-option">
+                  <input
+                    type="radio"
+                    name="cardSep"
+                    checked={cardSepType === 'custom'}
+                    onChange={() => setCardSepType('custom')}
+                  />
+                  <input
+                    type="text"
+                    className="delimiter-custom-input"
+                    value={customCardSep}
+                    onFocus={() => setCardSepType('custom')}
+                    onChange={(e) => {
+                      setCardSepType('custom');
+                      setCustomCardSep(e.target.value);
+                    }}
+                    placeholder="Tùy chỉnh (VD: \n\n)"
+                    aria-label="Dấu phân cách tùy chỉnh giữa các thẻ"
+                  />
+                </label>
+              </fieldset>
+            </div>
+
+            <div className="import-preview-section">
+              <h3 className="import-preview-title">
+                Xem trước <span className="stat-pill">{parsedPreview.length} thẻ</span>
+              </h3>
+              {parsedPreview.length === 0 ? (
+                <p className="import-preview-empty">Không có nội dung để xem trước</p>
+              ) : (
+                <div className="preview-cards-list">
+                  {parsedPreview.map((card, i) => (
+                    <div key={i} className="preview-card-row">
+                      <span className="preview-card-num">{i + 1}</span>
+                      <span className="preview-card-term">{card.q}</span>
+                      <span className="preview-card-def">
+                        {card.o[0]}
+                        {card.explanation ? ` — ${card.explanation}` : ''}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="import-modal-footer">
+              <button type="button" className="btn" onClick={() => setImportOpen(false)}>
+                Hủy
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={parsedPreview.length === 0}
+                onClick={handleAppendParsed}
+              >
+                <PlusIcon size={17} />
+                Nhập {parsedPreview.length} thẻ
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

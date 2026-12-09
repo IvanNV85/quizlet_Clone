@@ -1,26 +1,36 @@
 /**
- * Parse delimited text (e.g. pasted from Excel or Quizlet) into card objects.
- * Supports tab-separated or custom field separators, and newline-separated cards.
+ * Expand common escape sequences (e.g. \n, \t) when user enters a custom delimiter.
+ */
+export function normalizeDelimiter(raw) {
+  if (!raw) return '';
+  return raw.replace(/\\n/g, '\n').replace(/\\t/g, '\t');
+}
+
+/**
+ * Parse delimited text (e.g. pasted from Word, Excel, Google Docs, or Quizlet) into card objects.
+ * Supports custom separators both between term/definition and between cards.
  */
 export function parseDelimitedText(rawText, fieldSeparator = '\t', cardSeparator = '\n') {
-  if (!rawText || !rawText.trim()) return [];
+  const termSep = normalizeDelimiter(fieldSeparator);
+  const cardSep = normalizeDelimiter(cardSeparator);
+  if (!rawText || !rawText.trim() || !termSep || !cardSep) return [];
 
   const blocks = rawText
-    .split(cardSeparator)
+    .split(cardSep)
     .map((line) => line.trim())
     .filter(Boolean);
 
   const cards = [];
   blocks.forEach((block, index) => {
-    const sepIndex = block.indexOf(fieldSeparator);
+    const sepIndex = block.indexOf(termSep);
     if (sepIndex === -1) return;
 
     const q = block.slice(0, sepIndex).trim();
-    const rest = block.slice(sepIndex + fieldSeparator.length).trim();
+    const rest = block.slice(sepIndex + termSep.length).trim();
     if (!q || !rest) return;
 
-    // Support optional 3rd column for explanation if separated by the same fieldSeparator
-    const parts = rest.split(fieldSeparator).map((p) => p.trim());
+    // Support optional 3rd column for explanation if separated by the same termSep
+    const parts = rest.split(termSep).map((p) => p.trim());
     const answer = parts[0];
     const explanation = parts[1] || '';
 
