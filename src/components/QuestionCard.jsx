@@ -1,18 +1,33 @@
-import { CheckCircleIcon, ExternalLinkIcon, RotateIcon, XCircleIcon } from './Icons';
+import {
+  CheckCircleIcon,
+  ExternalLinkIcon,
+  RotateIcon,
+  StarIcon,
+  XCircleIcon,
+} from './Icons';
 
 function NoteAndSource({ item }) {
+  const hasExplanation = Boolean(item.explanation && item.explanation.trim());
+  const hasNote = Boolean(item.note && item.note.trim());
+  const hasLink = Boolean(item.link && item.link.trim());
+  const hasSource = Array.isArray(item.source) && item.source.length > 0;
+
+  if (!hasExplanation && !hasNote && !hasLink && !hasSource) return null;
+
   return (
     <>
-      <p className="note-box" id="explanation">
-        {item.explanation}
-      </p>
+      {hasExplanation && (
+        <p className="note-box" id="explanation">
+          {item.explanation}
+        </p>
+      )}
 
-      {(item.note || item.link) && (
+      {(hasNote || hasLink) && (
         <p className="note-box" id="note">
           {item.note}
-          {item.link && (
+          {hasLink && (
             <>
-              {item.note ? ' ' : ''}
+              {hasNote ? ' ' : ''}
               <a href={item.link} target="_blank" rel="noopener noreferrer">
                 Tài liệu đối chiếu
                 <ExternalLinkIcon size={13} />
@@ -22,10 +37,31 @@ function NoteAndSource({ item }) {
         </p>
       )}
 
-      <p id="source" className="source">
-        {'Nguồn câu hỏi · ' + item.source.join(' · ')}
-      </p>
+      {hasSource && (
+        <p id="source" className="source">
+          {'Nguồn câu hỏi · ' + item.source.join(' · ')}
+        </p>
+      )}
     </>
+  );
+}
+
+function StarButton({ isStarred, onToggleStar }) {
+  return (
+    <button
+      type="button"
+      className={`star-btn${isStarred ? ' is-starred' : ''}`}
+      aria-pressed={isStarred}
+      aria-label={isStarred ? 'Bỏ đánh dấu sao' : 'Đánh dấu sao câu này'}
+      title={isStarred ? 'Bỏ đánh dấu sao' : 'Đánh dấu sao câu này'}
+      onClick={(e) => {
+        e.stopPropagation();
+        onToggleStar();
+      }}
+    >
+      <StarIcon size={17} filled={isStarred} />
+      <span>{isStarred ? 'Đã gắn sao' : 'Gắn sao'}</span>
+    </button>
   );
 }
 
@@ -39,11 +75,13 @@ export default function QuestionCard({
   answerOrder,
   roundDone,
   missedCount,
+  isStarred,
   questionRef,
   retryRef,
   onSelectOption,
   onRetryMissed,
   onFlip,
+  onToggleStar,
 }) {
   const multi = item.a.length > 1;
   const order = answerOrder || item.o.map((_, i) => i);
@@ -54,7 +92,7 @@ export default function QuestionCard({
         <div
           className={`flashcard-inner${reveal ? ' is-flipped' : ''}`}
           onClick={(e) => {
-            if (e.target.closest('a')) return;
+            if (e.target.closest('a, button')) return;
             onFlip();
           }}
         >
@@ -67,8 +105,9 @@ export default function QuestionCard({
             <div>
               <div className="card-header">
                 <span className="badge" id="tag">
-                  Câu hỏi · Chọn {item.a.length} đáp án
+                  Câu hỏi · {item.o.length > 1 ? `Chọn ${item.a.length} đáp án` : 'Thẻ ghi nhớ'}
                 </span>
+                <StarButton isStarred={isStarred} onToggleStar={onToggleStar} />
               </div>
               <h2 className="question-title" id="question" lang="en" tabIndex={-1} ref={questionRef}>
                 {item.q}
@@ -81,14 +120,16 @@ export default function QuestionCard({
                   alt="Sơ đồ hoặc bảng số liệu đi kèm câu hỏi"
                 />
               )}
-              <ul className="options" id="options" lang="en">
-                {order.map((optionIndex, position) => (
-                  <li key={optionIndex} className="option">
-                    <span className="letter">{String.fromCharCode(65 + position)}</span>
-                    <span className="option-text">{item.o[optionIndex]}</span>
-                  </li>
-                ))}
-              </ul>
+              {item.o.length > 1 && (
+                <ul className="options" id="options" lang="en">
+                  {order.map((optionIndex, position) => (
+                    <li key={optionIndex} className="option">
+                      <span className="letter">{String.fromCharCode(65 + position)}</span>
+                      <span className="option-text">{item.o[optionIndex]}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
             <p className="flashcard-hint">Nhấn vào thẻ hoặc phím ↑ ↓ để xem đáp án</p>
           </section>
@@ -101,6 +142,7 @@ export default function QuestionCard({
             <div>
               <div className="card-header">
                 <span className="badge answer">Đáp án đúng</span>
+                <StarButton isStarred={isStarred} onToggleStar={onToggleStar} />
               </div>
               <h2 className="question-title" lang="en">
                 {item.q}
@@ -145,6 +187,7 @@ export default function QuestionCard({
         <span className={`badge${done ? ' answer' : ''}`} id="tag">
           {done ? 'Đáp án' : `Chọn ${item.a.length} đáp án`}
         </span>
+        <StarButton isStarred={isStarred} onToggleStar={onToggleStar} />
       </div>
 
       <h2 className="question-title" id="question" lang="en" tabIndex={-1} ref={questionRef}>

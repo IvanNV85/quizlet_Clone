@@ -1,3 +1,5 @@
+import { StarIcon } from './Icons';
+
 export default function ProgressBar({
   questions,
   totalBank,
@@ -6,6 +8,8 @@ export default function ProgressBar({
   review,
   resultsSize,
   correctCount,
+  masteredCount,
+  starredCount,
   onJump,
 }) {
   const current = isLearn ? resultsSize : index + 1;
@@ -41,9 +45,16 @@ export default function ProgressBar({
             </>
           ) : (
             <span className="stat-pill">
-              Thẻ {index + 1} / {totalBank}
+              Thẻ {index + 1} / {questions.length}
             </span>
           )}
+          <span className="stat-pill" title="Tổng số câu đã trả lời đúng ít nhất 1 lần">
+            Đã thuộc {masteredCount}/{totalBank}
+          </span>
+          <span className="stat-pill star" title="Số câu đã đánh dấu sao">
+            <StarIcon size={13} filled={starredCount > 0} />
+            {starredCount}
+          </span>
         </div>
       </div>
 
