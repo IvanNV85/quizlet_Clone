@@ -1,5 +1,6 @@
 import {
   CheckCircleIcon,
+  ChevronRightIcon,
   ExternalLinkIcon,
   RotateIcon,
   StarIcon,
@@ -74,12 +75,13 @@ export default function QuestionCard({
   selected,
   answerOrder,
   roundDone,
-  missedCount,
+  roundNumber,
+  isRetry,
   isStarred,
   questionRef,
   retryRef,
   onSelectOption,
-  onRetryMissed,
+  onOpenRoundSummary,
   onFlip,
   onToggleStar,
 }) {
@@ -131,7 +133,7 @@ export default function QuestionCard({
                 </ul>
               )}
             </div>
-            <p className="flashcard-hint">Nhấn vào thẻ hoặc phím ↑ ↓ để xem đáp án</p>
+            <p className="flashcard-hint">Nhấn vào thẻ, phím Space hoặc ↑ ↓ để xem đáp án</p>
           </section>
 
           {/* Back Face */}
@@ -165,7 +167,7 @@ export default function QuestionCard({
               </ul>
               <NoteAndSource item={item} />
             </div>
-            <p className="flashcard-hint">Nhấn vào thẻ hoặc phím ↑ ↓ để quay lại câu hỏi</p>
+            <p className="flashcard-hint">Nhấn vào thẻ, phím Space hoặc ↑ ↓ để quay lại câu hỏi</p>
           </section>
         </div>
       </div>
@@ -173,9 +175,7 @@ export default function QuestionCard({
   }
 
   let feedbackText = '';
-  if (roundDone && missedCount === 0) {
-    feedbackText = 'Hoàn thành! Bạn đã trả lời đúng tất cả các câu.';
-  } else if (done) {
+  if (done) {
     feedbackText = correct
       ? 'Chính xác!'
       : 'Chưa đúng. Đáp án đúng được tô xanh.';
@@ -184,9 +184,17 @@ export default function QuestionCard({
   return (
     <section key={item.id} className="card study card-enter" id="card" aria-labelledby="question">
       <div className="card-header">
-        <span className={`badge${done ? ' answer' : ''}`} id="tag">
-          {done ? 'Đáp án' : `Chọn ${item.a.length} đáp án`}
-        </span>
+        <div className="card-header-badges">
+          <span className={`badge${done ? ' answer' : ''}`} id="tag">
+            {done ? 'Đáp án' : `Chọn ${item.a.length} đáp án`}
+          </span>
+          {isRetry && (
+            <span className="badge retry">
+              <RotateIcon size={13} />
+              Kiểm tra lại
+            </span>
+          )}
+        </div>
         <StarButton isStarred={isStarred} onToggleStar={onToggleStar} />
       </div>
 
@@ -255,22 +263,22 @@ export default function QuestionCard({
         })}
       </ul>
 
-      {(feedbackText || missedCount > 0) && (
+      {(feedbackText || roundDone) && (
         <div className="actions-row">
           <p id="feedback" role="status" className={`feedback${done && !correct ? ' error' : ''}`}>
             {feedbackText && (done && !correct ? <XCircleIcon size={18} /> : <CheckCircleIcon size={18} />)}
             {feedbackText}
           </p>
-          {missedCount > 0 && (
+          {roundDone && (
             <button
               type="button"
               id="retry"
               className="btn btn-primary"
               ref={retryRef}
-              onClick={onRetryMissed}
+              onClick={onOpenRoundSummary}
             >
-              <RotateIcon size={16} />
-              Làm lại {missedCount} câu sai
+              Xem tổng kết Vòng {roundNumber}
+              <ChevronRightIcon size={17} />
             </button>
           )}
         </div>

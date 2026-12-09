@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { exactMatch, shuffled } from './utils/quiz';
+import { exactMatch } from './utils/quiz';
+import {
+  DEFAULT_ROUND_SIZE,
+  buildNextRound,
+  getMissedFromResults,
+} from './utils/learnEngine';
 import { isSupabaseConfigured, supabase, supabaseConfigError } from './lib/supabase';
 import {
   deleteProgress,
@@ -26,6 +31,7 @@ import SetOverview from './components/SetOverview';
 import SetEditor from './components/SetEditor';
 import ProgressBar from './components/ProgressBar';
 import QuestionCard from './components/QuestionCard';
+import RoundSummary from './components/RoundSummary';
 import Controls from './components/Controls';
 
 function buildStudyCards(cards) {
@@ -104,13 +110,18 @@ export default function App() {
   const [shuffleAnswers, setShuffleAnswers] = useState(false);
   const [starredOnly, setStarredOnly] = useState(false);
 
+  const [roundSize, setRoundSize] = useState(DEFAULT_ROUND_SIZE);
+  const [roundNumber, setRoundNumber] = useState(1);
+  const [retryIndices, setRetryIndices] = useState([]);
+  const [roundRetryIndices, setRoundRetryIndices] = useState([]);
+  const [showRoundSummary, setShowRoundSummary] = useState(false);
+
   const [round, setRound] = useState([]);
   const [answerOrders, setAnswerOrders] = useState([]);
   const [results, setResults] = useState(() => new Map());
   const [selections, setSelections] = useState(() => new Map());
   const [index, setIndex] = useState(0);
   const [otherIndex, setOtherIndex] = useState(0);
-  const [review, setReview] = useState(false);
   const [flipped, setFlipped] = useState(false);
 
   const [masteredIds, setMasteredIds] = useState(() => new Set());
@@ -177,32 +188,41 @@ export default function App() {
     setStarredIds(new Set(saved.starredIds));
 
     const s = saved.session;
+    const savedMastered = new Set(saved.masteredIds);
     if (s && Array.isArray(s.round) && s.round.length > 0 && s.round.every((q) => q >= 0 && q < total)) {
       setMode(s.mode === 'flash' ? 'flash' : 'learn');
       setShuffleQuestions(Boolean(s.shuffleQuestions));
       setShuffleAnswers(Boolean(s.shuffleAnswers));
       setStarredOnly(Boolean(s.starredOnly));
+      setRoundSize(Number(s.roundSize) || DEFAULT_ROUND_SIZE);
+      setRoundNumber(Number(s.roundNumber) || 1);
+      setRetryIndices(Array.isArray(s.retryIndices) ? s.retryIndices : []);
+      setRoundRetryIndices(Array.isArray(s.roundRetryIndices) ? s.roundRetryIndices : []);
+      setShowRoundSummary(Boolean(s.showRoundSummary));
       setRound(s.round);
       setAnswerOrders(Array.isArray(s.answerOrders) ? s.answerOrders : []);
       setResults(new Map(Array.isArray(s.results) ? s.results : []));
       setSelections(deserializeMapOfSets(s.selections, total));
       setIndex(Math.min(Math.max(0, s.index || 0), s.round.length - 1));
       setOtherIndex(Math.min(Math.max(0, s.otherIndex || 0), Math.max(0, total - 1)));
-      setReview(Boolean(s.review));
       setFlipped(false);
     } else {
-      const defaultOrder = studyCards.map((_, i) => i);
+      const initialRound = buildNextRound(studyCards, savedMastered, [], DEFAULT_ROUND_SIZE);
       setMode('learn');
       setShuffleQuestions(false);
       setShuffleAnswers(false);
       setStarredOnly(false);
-      setRound(defaultOrder);
+      setRoundSize(DEFAULT_ROUND_SIZE);
+      setRoundNumber(1);
+      setRetryIndices([]);
+      setRoundRetryIndices([]);
+      setShowRoundSummary(false);
+      setRound(initialRound.length > 0 ? initialRound : studyCards.map((_, i) => i));
       setAnswerOrders([]);
       setResults(new Map());
       setSelections(new Map());
       setIndex(0);
       setOtherIndex(0);
-      setReview(false);
       setFlipped(false);
     }
 
@@ -222,13 +242,17 @@ export default function App() {
         shuffleQuestions,
         shuffleAnswers,
         starredOnly,
+        roundSize,
+        roundNumber,
+        retryIndices,
+        roundRetryIndices,
+        showRoundSummary,
         round,
         answerOrders,
         results: [...results.entries()],
         selections: serializeMapOfSets(selections),
         index,
         otherIndex,
-        review,
       },
     };
 
@@ -249,13 +273,17 @@ export default function App() {
     shuffleQuestions,
     shuffleAnswers,
     starredOnly,
+    roundSize,
+    roundNumber,
+    retryIndices,
+    roundRetryIndices,
+    showRoundSummary,
     round,
     answerOrders,
     results,
     selections,
     index,
     otherIndex,
-    review,
   ]);
 
   // Load remote progress for activeSet when signed in
@@ -412,19 +440,42 @@ export default function App() {
     if (!activeSet) return;
     if (!window.confirm('Đặt lại toàn bộ tiến độ đã thuộc và phiên học của bộ thẻ này?')) return;
     clearPendingTimer();
-    setMasteredIds(new Set());
+    const emptyMastered = new Set();
+    const firstRound = buildNextRound(studyCards, emptyMastered, [], roundSize);
+    setMasteredIds(emptyMastered);
+    setRetryIndices([]);
+    setRoundRetryIndices([]);
+    setRoundNumber(1);
+    setShowRoundSummary(false);
     setResults(new Map());
     setSelections(new Map());
-    setRound(allQuestions);
+    setRound(firstRound);
     setIndex(0);
     setOtherIndex(0);
-    setReview(false);
     setStarredOnly(false);
+  };
+
+  const handleRestartAll = () => {
+    clearPendingTimer();
+    const emptyMastered = new Set();
+    const firstRound = buildNextRound(studyCards, emptyMastered, [], roundSize);
+    setMasteredIds(emptyMastered);
+    setRetryIndices([]);
+    setRoundRetryIndices([]);
+    setRoundNumber(1);
+    setShowRoundSummary(false);
+    setResults(new Map());
+    setSelections(new Map());
+    setRound(firstRound);
+    setIndex(0);
+    setStarredOnly(false);
+    requestAnimationFrame(() => questionRef.current?.focus());
   };
 
   const handleStartFlashMode = () => {
     clearPendingTimer();
     setStarredOnly(false);
+    setShowRoundSummary(false);
     setMode('flash');
     setFlipped(false);
     setActiveView('study');
@@ -434,12 +485,14 @@ export default function App() {
     clearPendingTimer();
     if (starredOnly) {
       setStarredOnly(false);
-      setRound(allQuestions);
+      const nextRound = buildNextRound(studyCards, masteredIds, retryIndices, roundSize);
+      setRound(nextRound.length > 0 ? nextRound : allQuestions.slice(0, roundSize));
       setResults(new Map());
       setSelections(new Map());
       setIndex(0);
-      setReview(false);
+      setRoundNumber(1);
     }
+    setShowRoundSummary(false);
     setMode('learn');
     setActiveView('study');
   };
@@ -449,28 +502,56 @@ export default function App() {
     if (starredPool.length === 0) return;
     clearPendingTimer();
     setStarredOnly(true);
-    setRound(starredPool);
+    setRound(starredPool.slice(0, roundSize));
+    setRetryIndices([]);
+    setRoundRetryIndices([]);
+    setRoundNumber(1);
+    setShowRoundSummary(false);
     setResults(new Map());
     setSelections(new Map());
-    setReview(false);
     setIndex(0);
     setMode('learn');
     setActiveView('study');
   };
 
-  const handleRetryMissed = useCallback(() => {
-    if (mode !== 'learn' || results.size !== round.length) return;
-    const missed = round.filter((q) => results.get(q) === false);
-    if (!missed.length) return;
-
+  const handleRoundSizeChange = (newSize) => {
     clearPendingTimer();
-    setRound(missed);
+    setRoundSize(newSize);
+    const nextRound = starredOnly
+      ? allQuestions.filter((qIdx) => starredIds.has(studyCards[qIdx]?.id)).slice(0, newSize)
+      : buildNextRound(studyCards, masteredIds, retryIndices, newSize);
+    setRound(nextRound.length > 0 ? nextRound : allQuestions.slice(0, newSize));
     setResults(new Map());
     setSelections(new Map());
-    setReview(true);
     setIndex(0);
+    setShowRoundSummary(false);
+  };
+
+  const handleNextRound = () => {
+    clearPendingTimer();
+    const missedFromCurrent = getMissedFromResults(round, results);
+    const nextQueue = [...new Set([...retryIndices, ...missedFromCurrent])];
+
+    let nextRound = [];
+    if (starredOnly) {
+      const starredPool = allQuestions.filter((qIdx) => starredIds.has(studyCards[qIdx]?.id));
+      nextRound = nextQueue.filter((qIdx) => starredPool.includes(qIdx)).slice(0, roundSize);
+    } else {
+      nextRound = buildNextRound(studyCards, masteredIds, nextQueue, roundSize);
+    }
+
+    if (nextRound.length === 0) return;
+    const retryInNextRound = nextRound.filter((qIdx) => nextQueue.includes(qIdx));
+    setRetryIndices(nextQueue);
+    setRoundRetryIndices(retryInNextRound);
+    setRound(nextRound);
+    setRoundNumber((n) => n + 1);
+    setResults(new Map());
+    setSelections(new Map());
+    setIndex(0);
+    setShowRoundSummary(false);
     requestAnimationFrame(() => questionRef.current?.focus());
-  }, [mode, results, round, clearPendingTimer]);
+  };
 
   const handleFlip = useCallback(() => {
     if (mode !== 'flash') return;
@@ -501,15 +582,19 @@ export default function App() {
         next.add(item.id);
         return next;
       });
+      setRetryIndices((prev) => prev.filter((qIdx) => qIdx !== question));
+    } else {
+      setMasteredIds((prev) => {
+        if (!prev.has(item.id)) return prev;
+        const next = new Set(prev);
+        next.delete(item.id);
+        return next;
+      });
+      setRetryIndices((prev) => (prev.includes(question) ? prev : [...prev, question]));
     }
 
     if (nextResults.size === round.length) {
-      const hasMissed = [...nextResults.values()].some((v) => !v);
-      if (hasMissed) {
-        requestAnimationFrame(() => retryRef.current?.focus({ preventScroll: true }));
-      } else {
-        requestAnimationFrame(() => questionRef.current?.focus({ preventScroll: true }));
-      }
+      requestAnimationFrame(() => retryRef.current?.focus({ preventScroll: true }));
       return;
     }
 
@@ -536,7 +621,12 @@ export default function App() {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         go(safeIndex + (event.key === 'ArrowRight' ? 1 : -1));
-      } else if (mode === 'flash' && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
+      } else if (
+        mode === 'flash' &&
+        (event.key === 'ArrowUp' ||
+          event.key === 'ArrowDown' ||
+          (event.key === ' ' && !event.target.matches('button, a')))
+      ) {
         event.preventDefault();
         if (!event.repeat) handleFlip();
       }
@@ -558,11 +648,19 @@ export default function App() {
 
   const done = results.has(question);
   const correct = results.get(question);
-  const roundDone = isLearn && results.size === round.length;
+  const roundDone = isLearn && round.length > 0 && results.size === round.length;
   const correctCount = [...results.values()].filter(Boolean).length;
-  const missedCount = roundDone ? round.length - correctCount : 0;
   const reveal = isLearn ? done : flipped;
   const selected = selections.get(question) ?? new Set();
+  const hasNextRound = useMemo(() => {
+    if (!isLearn) return false;
+    const missedFromCurrent = getMissedFromResults(round, results);
+    const nextQueue = [...new Set([...retryIndices, ...missedFromCurrent])];
+    if (starredOnly) {
+      return nextQueue.length > 0;
+    }
+    return buildNextRound(studyCards, masteredIds, nextQueue, roundSize).length > 0;
+  }, [isLearn, round, results, retryIndices, starredOnly, studyCards, masteredIds, roundSize]);
 
   const closeSidebarOnMobile = () => {
     if (window.innerWidth < 900) setSidebarOpen(false);
@@ -706,19 +804,38 @@ export default function App() {
             />
           )}
 
-          {activeView === 'study' && activeSet && item && (
+          {activeView === 'study' && activeSet && isLearn && showRoundSummary ? (
+            <RoundSummary
+              roundNumber={roundNumber}
+              round={round}
+              results={results}
+              studyCards={studyCards}
+              masteredCount={masteredIds.size}
+              totalCards={studyCards.length}
+              hasNextRound={hasNextRound}
+              onNextRound={handleNextRound}
+              onRestartAll={handleRestartAll}
+              onBackToOverview={() => {
+                clearPendingTimer();
+                setShowRoundSummary(false);
+                setActiveView('set-overview');
+              }}
+            />
+          ) : activeView === 'study' && activeSet && item && (
             <div id="session">
               <ProgressBar
                 questions={questions}
                 totalBank={studyCards.length}
                 index={safeIndex}
                 isLearn={isLearn}
-                review={review}
+                roundNumber={roundNumber}
+                roundSize={roundSize}
                 resultsSize={results.size}
                 correctCount={correctCount}
                 masteredCount={masteredIds.size}
                 starredCount={starredIds.size}
                 onJump={(pos) => go(pos)}
+                onRoundSizeChange={handleRoundSizeChange}
               />
               <QuestionCard
                 item={item}
@@ -729,12 +846,13 @@ export default function App() {
                 selected={selected}
                 answerOrder={isLearn ? answerOrders[question] : null}
                 roundDone={roundDone}
-                missedCount={missedCount}
+                roundNumber={roundNumber}
+                isRetry={isLearn && roundRetryIndices.includes(question)}
                 isStarred={starredIds.has(item.id)}
                 questionRef={questionRef}
                 retryRef={retryRef}
                 onSelectOption={handleSelectOption}
-                onRetryMissed={handleRetryMissed}
+                onOpenRoundSummary={() => setShowRoundSummary(true)}
                 onFlip={handleFlip}
                 onToggleStar={handleToggleStar}
               />

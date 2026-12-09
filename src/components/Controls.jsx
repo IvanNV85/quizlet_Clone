@@ -45,9 +45,11 @@ export default function Controls({
           <ChevronRightIcon size={18} />
         </button>
       </div>
-      <p className="hint">
-        <kbd>←</kbd> <kbd>→</kbd> chuyển câu · <kbd>↑</kbd> <kbd>↓</kbd> lật thẻ ở chế độ thẻ ghi nhớ
-      </p>
+      {!isLearn && (
+        <p className="hint">
+          <kbd>←</kbd> <kbd>→</kbd> chuyển câu · <kbd>Space</kbd> / <kbd>↑</kbd> <kbd>↓</kbd> lật thẻ ở chế độ thẻ ghi nhớ
+        </p>
+      )}
     </>
   );
 }

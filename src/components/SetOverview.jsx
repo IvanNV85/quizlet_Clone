@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import QuestionCard from './QuestionCard';
 import {
   BrainIcon,
@@ -33,11 +33,43 @@ export default function SetOverview({
   const previewItem = studyCards[safeIndex];
   const starredCount = starredIds.size;
 
-  const goPreview = (nextIdx) => {
-    if (nextIdx < 0 || nextIdx >= total) return;
-    setPreviewIndex(nextIdx);
-    setPreviewFlipped(false);
-  };
+  const goPreview = useCallback(
+    (nextIdx) => {
+      if (nextIdx < 0 || nextIdx >= total) return;
+      setPreviewIndex(nextIdx);
+      setPreviewFlipped(false);
+    },
+    [total]
+  );
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.target.matches('select, input, textarea, [contenteditable]')
+      ) {
+        return;
+      }
+
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        goPreview(safeIndex + (event.key === 'ArrowRight' ? 1 : -1));
+      } else if (
+        event.key === 'ArrowUp' ||
+        event.key === 'ArrowDown' ||
+        (event.key === ' ' && !event.target.matches('button, a'))
+      ) {
+        event.preventDefault();
+        if (!event.repeat) setPreviewFlipped((prev) => !prev);
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [safeIndex, goPreview]);
 
   return (
     <div className="set-overview">
