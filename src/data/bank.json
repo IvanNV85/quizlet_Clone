@@ -1,0 +1,4379 @@
+[
+  {
+    "q": "An important part of the project scope statement is exclusions or out of scope items.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 1",
+      "PDF PMG201c · trang 24"
+    ],
+    "explanation": "Scope statement mô tả sản phẩm bàn giao, tiêu chí nghiệm thu và các phần loại trừ để xác định ranh giới công việc."
+  },
+  {
+    "q": "What does a project schedule network diagram primarily display?",
+    "o": [
+      "Actual project cost performance",
+      "The sequence and dependencies of project activities",
+      "A list of resource requirements",
+      "A risk register",
+      "Quality metrics"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 1"
+    ],
+    "explanation": "Sơ đồ mạng thể hiện trình tự và phụ thuộc giữa hoạt động. Dữ liệu thực tế so với baseline mới cho biết hiệu suất theo thời gian.",
+    "note": "Đã làm rõ phương án B. Sơ đồ mạng thể hiện quan hệ giữa hoạt động, còn báo cáo hiệu suất cần thông tin thực tế so với kế hoạch.",
+    "link": "https://www.pmi.org/-/media/pmi/documents/registered/pdf/pmbok-standards/pmi-lexicon-pm-terms.pdf"
+  },
+  {
+    "q": "You are scheduling an activity which involves a government agency. What type of dependency are you working on?",
+    "o": [
+      "Discretionary",
+      "Internal",
+      "Mandatory",
+      "External"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 1"
+    ],
+    "explanation": "Hoạt động phụ thuộc một cơ quan bên ngoài dự án là external dependency."
+  },
+  {
+    "q": "In our lessons the acronym RAM stands for:",
+    "o": [
+      "Responsibility Accountability Matrix",
+      "Responsibility Assignment Matrix",
+      "Resource Acquisition Management",
+      "Resource Aligned Management",
+      "Responsible Accountable Manageable"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 1"
+    ],
+    "explanation": "RAM gắn công việc với vai trò. Trong RACI, mỗi công việc thường chỉ có một người chịu trách nhiệm cuối cùng."
+  },
+  {
+    "q": "The purpose of capturing lessons learned is:",
+    "o": [
+      "To show that you are following project management best practices and therefore you are a superior project manager.",
+      "To capture what went well so that you can recreate the good and to capture what could have gone better so that next time it will go better.",
+      "To document who performed well on the project and who did not so that poor performers can be punished.",
+      "To show stakeholders how difficult the project was so that next time their demands will not be so high."
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 1"
+    ],
+    "explanation": "Lessons learned lưu điều nên lặp lại hoặc cải thiện, để nhóm hiện tại và các dự án sau dùng được."
+  },
+  {
+    "q": "The work breakdown structure can best be thought of as an effective aid for _____ communications.",
+    "o": [
+      "Stakeholders",
+      "Team",
+      "Project manager",
+      "Customer"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 1"
+    ],
+    "explanation": "WBS phân rã toàn bộ công việc theo sản phẩm bàn giao, kể cả quản lý dự án, để nhóm thống nhất phạm vi và lập kế hoạch chi tiết."
+  },
+  {
+    "q": "The WBS is used to derive all but one of the following:",
+    "o": [
+      "The project schedule baseline",
+      "The business need for the project",
+      "The project cost performance baseline",
+      "The activity list"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 1"
+    ],
+    "explanation": "WBS giúp lập danh sách công việc, lịch và chi phí. Nhu cầu kinh doanh được xác định từ trước khi lập WBS."
+  },
+  {
+    "q": "Which one is not included in the Scope Baseline?",
+    "o": [
+      "Scope Statement",
+      "WBS",
+      "WBS dictionary",
+      "Project Documents Updates."
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 1",
+      "PDF PMG201c · trang 7"
+    ],
+    "explanation": "Scope baseline gồm scope statement đã phê duyệt, WBS và WBS dictionary."
+  },
+  {
+    "q": "Upward communication is communication to/from:",
+    "o": [
+      "Your senior management.",
+      "Your social groups.",
+      "Your peers.",
+      "Your direct reports."
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 1"
+    ],
+    "explanation": "Trao đổi lên cấp trên là giao tiếp với quản lý cấp cao."
+  },
+  {
+    "q": "Which of the following is NOT likely to be documented in a communications management plan?",
+    "o": [
+      "Person responsible for tracking risk events",
+      "Time frame and frequency of communication",
+      "How information will be communicated",
+      "What information will be communicated"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 1"
+    ],
+    "explanation": "Kế hoạch giao tiếp chỉ rõ ai cần thông tin gì, khi nào và qua kênh nào. Chọn cách giúp bên nhận kịp hiểu và phản hồi."
+  },
+  {
+    "q": "Which of the following is NOT the disadvantage of bottom-up estimating?",
+    "o": [
+      "Takes time and money to use this estimating technique",
+      "Does not gain buy-in from the team",
+      "Requires time to break the project down into smaller pieces",
+      "Requires that the project be defined and well understood before estimating begins"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 2"
+    ],
+    "explanation": "Bottom-up ước tính từng phần nhỏ rồi cộng lại, chính xác hơn khi có đủ chi tiết. Top-down nhanh hơn khi thông tin còn hạn chế."
+  },
+  {
+    "q": "Which of the items below do you think belong in the cost management plan?",
+    "o": [
+      "Resource Allocation Guidelines",
+      "Performance Appraisal Guidelines",
+      "Procedures for Determining Quality Costs",
+      "Project Budget Reporting Guidelines"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 2"
+    ],
+    "explanation": "Kế hoạch chi phí quy định cách ước tính, đo lường, báo cáo và kiểm soát ngân sách. RACI thuộc phân công trách nhiệm."
+  },
+  {
+    "q": "True or False: When you are concerned that your estimates might not be correct, especially if you think they are too low, you should pad the estimate and add extra.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 2",
+      "PDF PMG201c · trang 20"
+    ],
+    "explanation": "Dùng dự phòng minh bạch cho rủi ro đã nhận diện thay vì âm thầm cộng đệm vào ước tính."
+  },
+  {
+    "q": "As you plan your project, the sponsor informed you that all team members will be assigned to your project for at most 50% of their available time. This is an example of:",
+    "o": [
+      "Poor planning",
+      "Wishful thinking",
+      "A project demand",
+      "A constraint"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 2"
+    ],
+    "explanation": "Giới hạn bắt buộc là constraint. Điều được tạm coi là đúng để lập kế hoạch là assumption và nên được ghi lại."
+  },
+  {
+    "q": "We discussed four types of organization structures, they are:",
+    "o": [
+      "Weak, Medium, Strong and Projectized",
+      "Functional, Matrix-Based, Projectized and Composite",
+      "Weak, Balanced, Strong and Projectized",
+      "Functional, Weak, Strong and Composite"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 2"
+    ],
+    "explanation": "Cơ cấu tổ chức quyết định quyền hạn và luồng báo cáo. Functional thiên về quản lý chức năng, projectized thiên về PM, matrix chia quyền."
+  },
+  {
+    "q": "Which of the following is NOT the advantages of top-down estimating?",
+    "o": [
+      "Quick",
+      "Less costly to create",
+      "Activities do not need to be identified",
+      "More accurate"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 2"
+    ],
+    "explanation": "Bottom-up ước tính từng phần nhỏ rồi cộng lại, chính xác hơn khi có đủ chi tiết. Top-down nhanh hơn khi thông tin còn hạn chế."
+  },
+  {
+    "q": "True or False. The Project Charter is a document issued by the project initiator or sponsor that formally authorizes the existence of a project. It provides the project manager with the authority to apply organizational resources to project activities.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 2",
+      "PDF PMG201c · trang 11"
+    ],
+    "explanation": "Project charter mở dự án ở giai đoạn khởi tạo. Nhà tài trợ phê duyệt, còn quản lý dự án lập các kế hoạch chi tiết sau khi được giao quyền."
+  },
+  {
+    "q": "True or False: A Project is defined as being unique and temporary, with an undefined start and finish.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 2"
+    ],
+    "explanation": "Dự án có điểm bắt đầu và kết thúc để tạo kết quả riêng. Hoạt động vận hành là liên tục và lặp lại."
+  },
+  {
+    "q": "True or False: The Crashing is the approach to re-plan the work and try to perform more overlapping sequential activities to be in parallel.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 2"
+    ],
+    "explanation": "Crashing thường bổ sung nguồn lực để rút ngắn lịch, còn fast tracking chồng lấp các hoạt động vốn làm nối tiếp."
+  },
+  {
+    "q": "You have finished planning and have begun executing the project when the client asks if you would shorten the project duration so that the project can finish 2 weeks earlier than the original plan. How are the triple constraints affected?",
+    "o": [
+      "Scope and cost may both be affected",
+      "Neither scope nor cost will be affected in any situation",
+      "Cost will reduce as the project duration is shortened and scope is not changed",
+      "There is no relevant option except the project must be cut down on scope"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 2"
+    ],
+    "explanation": "Phạm vi, thời gian và chi phí ràng buộc lẫn nhau. Thay đổi một mặt có thể buộc điều chỉnh các mặt còn lại."
+  },
+  {
+    "q": "You have finished planning and have begun executing the project when the client asks if you would add some important features to the product of the project. How are the triple constraints affected?",
+    "o": [
+      "Time and cost may both be affected",
+      "Scope and quality would be affected but not cost",
+      "Cost must remain constant because resources are limited",
+      "Adding features will require additional cost but not time"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 3"
+    ],
+    "explanation": "Phạm vi, thời gian và chi phí ràng buộc lẫn nhau. Thay đổi một mặt có thể buộc điều chỉnh các mặt còn lại."
+  },
+  {
+    "q": "When you report project status you compare actual performance to.",
+    "o": [
+      "The performance of your competitors.",
+      "The performance of previous projects.",
+      "The performance of other similar projects.",
+      "The planned performance or baseline"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 3",
+      "PDF PMG201c · trang 16"
+    ],
+    "explanation": "So sánh hiệu suất thực tế với baseline và ngưỡng sai lệch để quyết định có cần xử lý. Kết quả cần được báo cáo cho bên liên quan."
+  },
+  {
+    "q": "True or False: The Project Budget is equal to only the Cost Baseline budget.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 3"
+    ],
+    "explanation": "Cost baseline gồm ước tính chi phí và dự phòng contingency. Tổng ngân sách cộng thêm management reserve."
+  },
+  {
+    "q": "True or False: The Project Budget is equal to the Cost Baseline budget plus Management Reserve.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 3"
+    ],
+    "explanation": "Cost baseline gồm ước tính chi phí và dự phòng contingency. Tổng ngân sách cộng thêm management reserve."
+  },
+  {
+    "q": "True or False: A negative risk is an opportunity, a positive risk is a threat.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 3"
+    ],
+    "explanation": "Rủi ro là bất định có thể có lợi hoặc có hại. Quản lý rủi ro giảm đe dọa và tăng khả năng hoặc tác động của cơ hội."
+  },
+  {
+    "q": "Which of the following is NOT the output of Plan Scope Management process? (Choose 2 answers)",
+    "o": [
+      "Scope Management Plan",
+      "Requirement Management Plan",
+      "Cost Management Plan",
+      "Quality Management Plan"
+    ],
+    "a": [
+      2,
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 3"
+    ],
+    "explanation": "Plan Scope Management tạo scope management plan và requirements management plan. Kế hoạch lịch, chi phí và chất lượng thuộc quy trình khác."
+  },
+  {
+    "q": "The client demands changes to the product specification that will add only two weeks to the critical path. Which of the following is the best thing for the project manager to do?",
+    "o": [
+      "Compress the schedule to recover the two weeks.",
+      "Cut scope to recover the two weeks.",
+      "Consult with the sponsor before taking any action.",
+      "Refuse to change the plans."
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 3"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "Which of the following best describes a project management plan?",
+    "o": [
+      "Scope, risk, resource and other management plan",
+      "A project schedule",
+      "A printout from project management software",
+      "A bar chart"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 4",
+      "PDF PMG201c · trang 23"
+    ],
+    "explanation": "Project management plan tích hợp các kế hoạch thành phần và baseline để hướng dẫn thực hiện, kiểm soát và kết thúc dự án."
+  },
+  {
+    "q": "As discussed in the Project Management course, The PMBOK® Guide process group that has processes in all 10 knowledge areas is:",
+    "o": [
+      "Executing",
+      "Closing",
+      "Initiating",
+      "Planning",
+      "Monitoring & Controlling"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 4"
+    ],
+    "explanation": "Năm nhóm quy trình dự báo là Initiating, Planning, Executing, Monitoring and Controlling, Closing. Chúng có thể lặp và giao nhau."
+  },
+  {
+    "q": "As discussed in the Project Management course, The PMBOK® Guide describes 10 Project Management Knowledge Areas. Identify 3 out of the 10:",
+    "o": [
+      "Stakeholder, Communication, Human Resource",
+      "Stakeholder, Vendor, Customer",
+      "Risk, Human Resource, Vendor",
+      "Procurement, Communication, Customer"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 4"
+    ],
+    "explanation": "Integration phối hợp các phần của dự án thành một thể thống nhất. Phân biệt nhóm quy trình với lĩnh vực kiến thức."
+  },
+  {
+    "q": "As discussed in the Project Management course, The PMBOK® Guide knowledge area that has processes in all 5 process groups is:",
+    "o": [
+      "Project Integration Management",
+      "Project Cost Management",
+      "Project Scope Management",
+      "Project Time Management",
+      "Project Quality Management"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 4"
+    ],
+    "explanation": "Integration phối hợp các phần của dự án thành một thể thống nhất. Phân biệt nhóm quy trình với lĩnh vực kiến thức."
+  },
+  {
+    "q": "Consider a scenario in which you learn that your project is running two weeks behind schedule. How would you know if it is acceptable to be two weeks late?",
+    "o": [
+      "Ask your executive management team",
+      "If the schedule baseline shows you are two weeks late, then it is not acceptable",
+      "If the team tells you the work cannot be completes any earlier than it is acceptable",
+      "Your variance thresholds should be documented in your project management plan, look there for guidance."
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 4"
+    ],
+    "explanation": "So sánh hiệu suất thực tế với baseline và ngưỡng sai lệch để quyết định có cần xử lý. Kết quả cần được báo cáo cho bên liên quan."
+  },
+  {
+    "q": "The discipline of quality management complements the discipline of project management. Both recognize all but one of the following:",
+    "o": [
+      "Management satisfaction",
+      "Prevention over inspection",
+      "Continuous improvement",
+      "Management responsibility"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 4",
+      "PDF PMG201c · trang 36"
+    ],
+    "explanation": "Định hướng chất lượng là sự hài lòng của khách hàng. Ban quản lý có trách nhiệm đối với chất lượng, khác với mục tiêu làm hài lòng quản lý."
+  },
+  {
+    "q": "Which one is not in the five project management process groups as described in the PMBOK® Guide?",
+    "o": [
+      "Closing",
+      "Initiating",
+      "Planning",
+      "Monitoring and controlling",
+      "Executing",
+      "Tracking"
+    ],
+    "a": [
+      5
+    ],
+    "source": [
+      "PDF PMG201c · trang 5"
+    ],
+    "explanation": "Năm nhóm quy trình dự báo là Initiating, Planning, Executing, Monitoring and Controlling, Closing. Chúng có thể lặp và giao nhau."
+  },
+  {
+    "q": "A company is making an effort to improve its project performance and create historical records of past projects. What is the best way to accomplish this?",
+    "o": [
+      "Create lessons learned",
+      "Create progress reports",
+      "Create status reports",
+      "Create project management plan"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 5"
+    ],
+    "explanation": "Lessons learned lưu điều nên lặp lại hoặc cải thiện, để nhóm hiện tại và các dự án sau dùng được."
+  },
+  {
+    "q": "All the following are parts of an effective change management plan EXCEPT:",
+    "o": [
+      "Procedures",
+      "Lessons learned",
+      "Standards for report",
+      "Meeting"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 5"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "Scope creep results in:",
+    "o": [
+      "Completion delays, escalation of costs, and increase in project complexity",
+      "On-time deliverables, escalation of costs, and increase in project complexity",
+      "Completion delays, decrease in costs, and increase in project complexity",
+      "Completion delays, escalation of costs, and decrease in project complexity"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 5"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "To calculate late finish (LF) of an activity which has only one successor, you will",
+    "o": [
+      "Take the late start of its immediate successor.",
+      "Take the early start of its immediate successor.",
+      "Take the late finish of its immediate successor.",
+      "Take the early finish of its immediate successor."
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 5"
+    ],
+    "explanation": "Với một kế nhiệm finish-to-start và không có độ trễ, LF của việc trước bằng LS của việc sau."
+  },
+  {
+    "q": "To calculate late finish (LF) of an activity which has more than one successor, you will",
+    "o": [
+      "Take the earliest early finish of its immediate successors.",
+      "Take the earliest late finish of its immediate successors.",
+      "Take the earliest early start of its immediate successors.",
+      "Take the earliest late start of its immediate successors."
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 5"
+    ],
+    "explanation": "Với nhiều kế nhiệm finish-to-start, chọn LS nhỏ nhất để không làm chậm bất kỳ hoạt động nào.",
+    "note": "Khóa PDF: Take the earliest late finish of its immediate successors.. Backward pass lấy mốc late start sớm nhất của các hoạt động kế tiếp."
+  },
+  {
+    "q": "When you have good historical information which can be used in a reliable formula or model, you will probably use:",
+    "o": [
+      "Parametric estimating",
+      "Exact estimating",
+      "Analogous estimating",
+      "Bottoms up estimating"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 5"
+    ],
+    "explanation": "Parametric dùng quan hệ định lượng đã kiểm chứng, chẳng hạn đơn giá nhân khối lượng. Nếu dữ liệu không còn tương đồng, mô hình có thể sai."
+  },
+  {
+    "q": "True or False: Project Human Resource Management includes the processes that define the tasks and assign them to suitable resources, and motivate project team to complete the tasks.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 5"
+    ],
+    "explanation": "Nguồn lực gồm người, thiết bị và vật liệu. Kế hoạch nguồn lực cần nêu vai trò và cách phân công phù hợp."
+  },
+  {
+    "q": "The triple constraint are___",
+    "o": [
+      "Scope, Cost, Time",
+      "Scope, Performance, Time",
+      "Scope, Quality, Cost",
+      "Scope, Performance, Cost"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 5",
+      "PDF PMG201c · trang 6"
+    ],
+    "explanation": "Phạm vi, thời gian và chi phí ràng buộc lẫn nhau. Thay đổi một mặt có thể buộc điều chỉnh các mặt còn lại."
+  },
+  {
+    "q": "A project manager checks his project status by applying earned value management technique and he got the CPI of his project is 150% AND SPI of his project is 90%. Which of following is a suitable description for his project status?",
+    "o": [
+      "The project is ahead of the schedule and under the budget",
+      "The project is behind the schedule and under the budget",
+      "The project is ahead of the schedule and over the budget",
+      "The project is behind the schedule and over the budget"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 6"
+    ],
+    "explanation": "CPI = 1,50 > 1 nên chi phí tốt hơn kế hoạch. SPI = 0,90 < 1 nên tiến độ chậm hơn kế hoạch."
+  },
+  {
+    "q": "Which of the following is NOT true regarding milestones?",
+    "o": [
+      "They are some points in time which have no duration",
+      "They are completely defined in the project charter",
+      "Identify major events of the project deliverables",
+      "They are supported by activities on detail schedules"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 6"
+    ],
+    "explanation": "Milestone là điểm mốc quan trọng, thường không có thời lượng. Nó hữu ích khi báo cáo tiến độ ở mức cao."
+  },
+  {
+    "q": "You are the project manager of the large project and you are requesting your team members to create the work breakdown structure. Some of team members are angry that you are asking them to do \"extra work\". Which of the following is the best thing you could tell the members to convince them to use work breakdown structure?",
+    "o": [
+      "Work breakdown structure is the only way to identify risks",
+      "Work breakdown structure is of greater value on large project",
+      "Work breakdown structure is best when the project involves contracts",
+      "Work breakdown structure will prevent work from slipping through the cracks"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 6"
+    ],
+    "explanation": "WBS phân rã toàn bộ công việc theo sản phẩm bàn giao, kể cả quản lý dự án, để nhóm thống nhất phạm vi và lập kế hoạch chi tiết."
+  },
+  {
+    "q": "You are assigned as the project manager in the middle of the project. The project is within the baseline, but the customer is not happy with the performance of the project. What is the first thing you should do?",
+    "o": [
+      "Discuss it with the project team",
+      "Recalculate baselines",
+      "Renegotiate the contract",
+      "Meet with the customer"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 6"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "Which of the following is the most correct statement regarding management and contingency reserves?",
+    "o": [
+      "Both of them are included into the cost budget of the project.",
+      "Both of them are not included into the cost budget of the project.",
+      "Management reserve is included into the cost budget but contingency reserve is not",
+      "Contingency reserve is included into the cost budget but management reserve is not."
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 6"
+    ],
+    "explanation": "Cost baseline gồm ước tính chi phí và dự phòng contingency. Tổng ngân sách cộng thêm management reserve."
+  },
+  {
+    "q": "True or False: The Forward Pass is used through the activities to determine the critical path & available float of the project.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 6"
+    ],
+    "explanation": "Forward pass tính mốc sớm; backward pass tính mốc muộn. Ở quan hệ finish-to-start, LF là LS sớm nhất của các công việc kế tiếp."
+  },
+  {
+    "q": "Your project team is customer focused and often agrees to incorporate many small scope changes throughout the project execution. The changes are documented in an issues log. Which of the following is not a potential problem?",
+    "o": [
+      "Management of product specifications and configuration become more difficult.",
+      "Many small changes may accumulate to create trouble for one of the project objectives.",
+      "Changes may not be integrated across the whole project",
+      "Changes with impacts on cost or time will be elevated to the Change Control Board."
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 6"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "Project scope differs from product scope in that:",
+    "o": [
+      "Project scope is the work that needs to be accomplished to deliver a product, service, or result.",
+      "Project scope completion is measured against the features, functions, and product requirements.",
+      "Product scope completion is measured against the project management plan including all subsidiary plans.",
+      "Product scope is the work that needs to be accomplished to complete a project"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 7"
+    ],
+    "explanation": "Product scope mô tả đặc tính sản phẩm. Project scope mô tả công việc để tạo ra sản phẩm."
+  },
+  {
+    "q": "Your Schedule Performance Index (SPI) is lesser than 1 means you are:",
+    "o": [
+      "on schedule.",
+      "behind schedule.",
+      "ahead of schedule."
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 7"
+    ],
+    "explanation": "Earned value đối chiếu phạm vi, tiến độ và chi phí. CPI = EV/AC; SPI = EV/PV. Chỉ số dưới 1 cho thấy hiệu suất thấp hơn chuẩn."
+  },
+  {
+    "q": "Your Schedule Performance Index (SPI) is greater than 1 means you are:",
+    "o": [
+      "behind schedule.",
+      "on schedule.",
+      "ahead of schedule."
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 7",
+      "PDF PMG201c · trang 30"
+    ],
+    "explanation": "Earned value đối chiếu phạm vi, tiến độ và chi phí. CPI = EV/AC; SPI = EV/PV. Chỉ số dưới 1 cho thấy hiệu suất thấp hơn chuẩn."
+  },
+  {
+    "q": "After sequencing tasks in a project, you get this activity network diagram, which is its duration by applying critical path analysis.",
+    "o": [
+      "9 weeks",
+      "19 weeks",
+      "12 weeks",
+      "11 weeks"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 7"
+    ],
+    "explanation": "Cộng thời lượng của từng đường từ Start đến Finish. Đường dài nhất là đường găng, có tổng thời lượng 12 tuần theo sơ đồ và khóa đề.",
+    "diagram": "assets/diagrams/diagram-1.png"
+  },
+  {
+    "q": "True or False: Earned value integrates quality, scope and schedule and uses monetary values to assess project status.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 7",
+      "PDF PMG201c · trang 12"
+    ],
+    "explanation": "Earned value đối chiếu phạm vi, tiến độ và chi phí. CPI = EV/AC; SPI = EV/PV. Chỉ số dưới 1 cho thấy hiệu suất thấp hơn chuẩn.",
+    "note": "Khóa PDF: True. Earned value tích hợp phạm vi, lịch và chi phí. Chất lượng được theo dõi riêng."
+  },
+  {
+    "q": "True or False: The best organization to use to run a project will always be the projectized organization.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 7",
+      "PDF PMG201c · trang 29"
+    ],
+    "explanation": "Cơ cấu tổ chức quyết định quyền hạn và luồng báo cáo. Functional thiên về quản lý chức năng, projectized thiên về PM, matrix chia quyền."
+  },
+  {
+    "q": "The project manager has just received a change request from the customer that does not affect the project schedule and is easy to complete. What should the project manager do FIRST?",
+    "o": [
+      "Make the change happen as soon as possible",
+      "Contact the project sponsor for permission",
+      "Go to the change control board",
+      "Evaluate the impacts on other project constraints"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 7"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "True or False: The critical path is the shortest path through the network and represents the work that can be delayed without delaying the end of the project",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 7"
+    ],
+    "explanation": "Đường găng là đường dài nhất theo tổng thời lượng và chi phối thời gian hoàn thành sớm nhất."
+  },
+  {
+    "q": "All of the following are inputs to estimating activity durations except:",
+    "o": [
+      "Organizational process assets",
+      "Activity list and activity attributes",
+      "Requirements specifications",
+      "Resource calendars and scope statement"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 8"
+    ],
+    "explanation": "Ước tính thời lượng dựa vào đặc tính hoạt động, nguồn lực, lịch và các giả định. Có thể dùng ba điểm khi thời lượng còn bất định."
+  },
+  {
+    "q": "Which component does NOT belong in the cost management plan?",
+    "o": [
+      "Units of measure",
+      "Earned value rules",
+      "Control thresholds",
+      "RACI matrix"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 8"
+    ],
+    "explanation": "Kế hoạch chi phí quy định cách ước tính, đo lường, báo cáo và kiểm soát ngân sách. RACI thuộc phân công trách nhiệm."
+  },
+  {
+    "q": "Considering a situation in which you need to share an important announcement with your project team. Select the best communication option for the scenario:",
+    "o": [
+      "Send them an instant message with the high-level details of the announcement.",
+      "Invite them to a quick meeting to share the announcement and then follow-up.",
+      "Send a detailed email with tracking turned on so that you know who opened the email and who did not",
+      "Create a poster which describes the announcement and hang a copy or two in the areas most frequented by your team members."
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 8"
+    ],
+    "explanation": "Kế hoạch giao tiếp chỉ rõ ai cần thông tin gì, khi nào và qua kênh nào. Chọn cách giúp bên nhận kịp hiểu và phản hồi."
+  },
+  {
+    "q": "True or False: Product quality focuses on the goods and services.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 8",
+      "PDF PMG201c · trang 21"
+    ],
+    "explanation": "Chất lượng sản phẩm xét kết quả bàn giao. Quản lý chất lượng dự án xét quy trình, tiêu chuẩn và cách phát hiện hoặc phòng lỗi."
+  },
+  {
+    "q": "Which of the following is NOT the disadvantages of top-down estimating?",
+    "o": [
+      "Costly to create",
+      "Less accurate",
+      "Requires considerable experience to do well",
+      "Does not take into account the differences between projects"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 8"
+    ],
+    "explanation": "Bottom-up ước tính từng phần nhỏ rồi cộng lại, chính xác hơn khi có đủ chi tiết. Top-down nhanh hơn khi thông tin còn hạn chế."
+  },
+  {
+    "q": "You just came from a meeting with one of your project stakeholders, he knew about your project and also its potential impacts, and he always supported for the work and its outcomes. How would you classify him?",
+    "o": [
+      "Supportive",
+      "Neutral",
+      "Unaware",
+      "Leading"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 8"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "You just came from a meeting with one of your project stakeholders, he knew about your project and was not against it, but did not seem to be particularly interested in it either. How would you classify him?",
+    "o": [
+      "Supportive",
+      "Neutral",
+      "Unaware",
+      "Resistant"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 8"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "A significant event in a project that may indicate completion of a major phase is a/an:",
+    "o": [
+      "Activity",
+      "Milestone",
+      "Work package",
+      "Deliverable"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 9"
+    ],
+    "explanation": "Milestone là điểm mốc quan trọng, thường không có thời lượng. Nó hữu ích khi báo cáo tiến độ ở mức cao."
+  },
+  {
+    "q": "You should use parametric estimating when your historical information used to develop the model was qualitative and not readily quantifiable.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 9"
+    ],
+    "explanation": "Parametric dùng quan hệ định lượng đã kiểm chứng, chẳng hạn đơn giá nhân khối lượng. Nếu dữ liệu không còn tương đồng, mô hình có thể sai."
+  },
+  {
+    "q": "True or False: The Cost Baseline is equal to the total of Activity Cost Estimates plus Contingency Reserves.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 9"
+    ],
+    "explanation": "Cost baseline bao gồm tổng ước tính chi phí các hoạt động và contingency reserve. Management reserve nằm ngoài baseline.",
+    "note": "Khóa PDF: False. Dự phòng contingency nằm trong cost baseline, như chính công thức của PDF nêu."
+  },
+  {
+    "q": "The Project Scope Statement should not include?",
+    "o": [
+      "Project constraints.",
+      "Project deliverables .",
+      "Project assumptions.",
+      "Project charter."
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 9"
+    ],
+    "explanation": "Scope statement mô tả sản phẩm bàn giao, tiêu chí nghiệm thu và các phần loại trừ để xác định ranh giới công việc."
+  },
+  {
+    "q": "As you plan your project, you do so thinking that all team members will be assigned to your project for at least 50% of their available time. This is an example of: A Poor planning",
+    "o": [
+      "Wishful thinking",
+      "A project demand.",
+      "An assumption"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 9"
+    ],
+    "explanation": "Giới hạn bắt buộc là constraint. Điều được tạm coi là đúng để lập kế hoạch là assumption và nên được ghi lại."
+  },
+  {
+    "q": "If \"develop online modules\" must be 100% completed before \"review online modules\" can begin, that is called a:",
+    "o": [
+      "Finish to start relationship.",
+      "Finish to finish relationship.",
+      "Start to finish relationship.",
+      "Start to start relationship."
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 9"
+    ],
+    "explanation": "Tên quan hệ cho biết sự kiện ràng buộc ở hoạt động trước và sau. FS là kết thúc trước khi bắt đầu; FF là kết thúc trước khi kết thúc."
+  },
+  {
+    "q": "True or False: If \"develop online modules\" needs to begin before \"review online modules\" can begin, that is called a start to start relationship.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 9"
+    ],
+    "explanation": "Tên quan hệ cho biết sự kiện ràng buộc ở hoạt động trước và sau. FS là kết thúc trước khi bắt đầu; FF là kết thúc trước khi kết thúc."
+  },
+  {
+    "q": "What is a program?",
+    "o": [
+      "An initiative set up by management",
+      "A means to gain benefits and control of related project",
+      "A group of unrelated projects managed in a coordinated way",
+      "A government regulation"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 9"
+    ],
+    "explanation": "Program điều phối các dự án liên quan để đạt lợi ích khó có được nếu quản lý tách rời."
+  },
+  {
+    "q": "True or False: The Process Improvement Plan is a component of the project management plan that details how project management and development processes are to be analyzed in order to identify how to reduce their value",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 10"
+    ],
+    "explanation": "Process improvement plan nêu cách phân tích quy trình và tìm cơ hội tăng giá trị."
+  },
+  {
+    "q": "True or False: The Process Improvement Plan is a component of the project management plan that details how project management and development processes are to be analyzed in order to identify how to increase their value",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 10",
+      "PDF PMG201c · trang 36"
+    ],
+    "explanation": "Process improvement plan nêu cách phân tích quy trình và tìm cơ hội tăng giá trị."
+  },
+  {
+    "q": "True or False: The Backward Pass is used through the activities to determine the total duration of the project.",
+    "o": [
+      "True",
+      "False ( Forward pass = determine total duration Backward pass = determine critical path & available float)"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 10"
+    ],
+    "explanation": "Forward pass tính mốc sớm; backward pass tính mốc muộn. Ở quan hệ finish-to-start, LF là LS sớm nhất của các công việc kế tiếp."
+  },
+  {
+    "q": "True or False: The Backward Pass is used through the activities to determine the critical path & available float of the project.",
+    "o": [
+      "True",
+      "False ( Forward pass = determine total duration Backward pass = determine critical path & available float)"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 10"
+    ],
+    "explanation": "Forward pass tính mốc sớm; backward pass tính mốc muộn. Ở quan hệ finish-to-start, LF là LS sớm nhất của các công việc kế tiếp."
+  },
+  {
+    "q": "True or False: Using bottom-up estimating techniques when activity durations or resource quantities are uncertain.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 10"
+    ],
+    "explanation": "Bottom-up ước tính từng phần nhỏ rồi cộng lại, chính xác hơn khi có đủ chi tiết. Top-down nhanh hơn khi thông tin còn hạn chế."
+  },
+  {
+    "q": "During project executing, a team member comes to the project manager because he is not sure what work he needs to accomplish on the project. Which of the following documents contains detailed descriptions of work packages?",
+    "o": [
+      "WBS dictionary",
+      "Activity list",
+      "Project scope statement",
+      "Scope management plan"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 10"
+    ],
+    "explanation": "WBS dictionary mô tả chi tiết mỗi work package để nhóm biết công việc, tiêu chí và phạm vi được giao."
+  },
+  {
+    "q": "True or False: Performing quality assurance within the context of a project involves applying the planned, systematic quality activities to ensure that the project correctly employs all processes needed to meet project objectives and product requirements.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 10"
+    ],
+    "explanation": "Chất lượng sản phẩm xét kết quả bàn giao. Quản lý chất lượng dự án xét quy trình, tiêu chuẩn và cách phát hiện hoặc phòng lỗi."
+  },
+  {
+    "q": "Scope creep results in all of the followings, except:",
+    "o": [
+      "Completion delays",
+      "Escalation of costs",
+      "Increases in project complexity",
+      "Decreases in project complexity"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 10"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "True or False: Unregulated changes allow for innovation and flexibility. Regulating changes causes a lack of creativity.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 10"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "A cost can be either variable or fixed. Which of the following statements are correct ( choose 2 answers)?",
+    "o": [
+      "Variable costs: These costs change with the amount of production. Examples include the cost of material, supplies, and wages.",
+      "Fixed costs: These costs do not change as production changes. Examples include the cost of setup, rent, utilities, etc.",
+      "Fixed costs: These costs change with the amount of production. Examples include the cost of material, supplies, and wages.",
+      "Variable costs: These costs do not change as production changes. Examples include the cost setup, rent, utilities, etc."
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 10"
+    ],
+    "explanation": "Phân loại cố định hay biến đổi dựa vào sản lượng. Phân loại trực tiếp hay gián tiếp dựa vào khả năng quy chi phí cho dự án."
+  },
+  {
+    "q": "Which one of these is not the approaches to conflict discussed in the Project Human Resources Management Lesson?",
+    "o": [
+      "Confronting",
+      "Compromising",
+      "Smoothing",
+      "Forcing",
+      "Avoiding",
+      "Challenging"
+    ],
+    "a": [
+      5
+    ],
+    "source": [
+      "PDF PMG201c · trang 11"
+    ],
+    "explanation": "Xung đột có thể xuất hiện tự nhiên và dẫn đến kết quả tốt nếu xử lý đúng. Các cách thường gặp gồm hợp tác, thỏa hiệp, hòa giải, ép buộc và tránh né."
+  },
+  {
+    "q": "True or False: Influence means you have the right to apply resources, make decisions and give approvals.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 11"
+    ],
+    "explanation": "Authority là quyền chính thức sử dụng nguồn lực hoặc ra quyết định. Influence là khả năng tác động đến người khác."
+  },
+  {
+    "q": "When you schedule work in a specific order because it cannot be completed any other way, what is the type of dependency used?",
+    "o": [
+      "Discretionary",
+      "Internal",
+      "Mandatory",
+      "External"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 11"
+    ],
+    "explanation": "Tên quan hệ cho biết sự kiện ràng buộc ở hoạt động trước và sau. FS là kết thúc trước khi bắt đầu; FF là kết thúc trước khi kết thúc."
+  },
+  {
+    "q": "Which one is the correct matching of report types and the descriptions? Report types: (1) Status report (2) Progress report (3) Forecasting report Description: ( a) Predicting future project progress and completion ( b) Describing what the project team has accomplished or what is completed versus what is in progress ( c) Describing where the project now stands",
+    "o": [
+      "1 & a, 2 & b, 3 & c",
+      "1 & a, 2 & c, 3 & b",
+      "1 & b, 2 & c, 3 & a",
+      "1 & b, 2 & a, 3 & c",
+      "1 & c, 2 & a, 3 & b",
+      "1 & c, 2 & b, 3 & a"
+    ],
+    "a": [
+      5
+    ],
+    "source": [
+      "PDF PMG201c · trang 11"
+    ],
+    "explanation": "Ghép (1) với (c), (2) với (b), và (3) với (a). Status mô tả hiện trạng, progress mô tả việc đã làm, forecast dự báo."
+  },
+  {
+    "q": "The primary role of the project manager is:",
+    "o": [
+      "Distributing work packages",
+      "Project initiation",
+      "Communication",
+      "Measuring performance"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 11"
+    ],
+    "explanation": "Giao tiếp hiệu quả đòi hỏi bên gửi diễn đạt rõ và bên nhận xác nhận hiểu đúng. Lateral là giao tiếp với người ngang cấp."
+  },
+  {
+    "q": "Which one of these is the correct view of conflict?",
+    "o": [
+      "Inevitable",
+      "Always bad",
+      "Should be avoided",
+      "Must be suppressed"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 12",
+      "PDF PMG201c · trang 26"
+    ],
+    "explanation": "Xung đột có thể xuất hiện tự nhiên và dẫn đến kết quả tốt nếu xử lý đúng. Các cách thường gặp gồm hợp tác, thỏa hiệp, hòa giải, ép buộc và tránh né."
+  },
+  {
+    "q": "True or False: A Work Breakdown Structure (WBS) is a deliverable-oriented hierarchical decomposition of the work to be executed just by the Project Manager.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 12",
+      "PDF PMG201c · trang 38"
+    ],
+    "explanation": "WBS phân rã toàn bộ công việc theo sản phẩm bàn giao, kể cả quản lý dự án, để nhóm thống nhất phạm vi và lập kế hoạch chi tiết."
+  },
+  {
+    "q": "Which one of these is an example of role conflict:",
+    "o": [
+      "When a team member does not know how to do his or her job.",
+      "When a team member does not know why he or she should do something.",
+      "When two team members are trying to complete the same task.",
+      "When a team member is late completing a task."
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 12"
+    ],
+    "explanation": "Xung đột có thể xuất hiện tự nhiên và dẫn đến kết quả tốt nếu xử lý đúng. Các cách thường gặp gồm hợp tác, thỏa hiệp, hòa giải, ép buộc và tránh né."
+  },
+  {
+    "q": "The start time of the project (the early start of the first activity) can be \"zero\" or \"one\" depending on your chosen convention.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 12"
+    ],
+    "explanation": "Forward pass tính mốc sớm; backward pass tính mốc muộn. Ở quan hệ finish-to-start, LF là LS sớm nhất của các công việc kế tiếp."
+  },
+  {
+    "q": "When you use the RACI or Responsible, Accountable, Consult, Inform version of the RAM, those informed persons are:",
+    "o": [
+      "Providing subject matter expertise",
+      "Making the final decision",
+      "Being kept updated about project progress",
+      "Completing the work"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 12"
+    ],
+    "explanation": "I trong RACI là Informed, tức người được cập nhật về tiến độ hoặc quyết định."
+  },
+  {
+    "q": "True or False: Your project might pay more in order to reduce the schedule when using Crashing approach, but that is not often true if using Fast Tracking approach",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 12"
+    ],
+    "explanation": "Crashing thường bổ sung nguồn lực để rút ngắn lịch, còn fast tracking chồng lấp các hoạt động vốn làm nối tiếp."
+  },
+  {
+    "q": "You are beginning to staff your project. Which of the following will NOT be used in developing and/or communicating roles and responsibilities?",
+    "o": [
+      "Organization chart",
+      "WBS",
+      "Responsibility Assignment Matrix",
+      "Run chart"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 12"
+    ],
+    "explanation": "Nguồn lực gồm người, thiết bị và vật liệu. Kế hoạch nguồn lực cần nêu vai trò và cách phân công phù hợp."
+  },
+  {
+    "q": "Which one is not mentioned explicitly in the three components of the triple constraints:",
+    "o": [
+      "Quality",
+      "Time",
+      "Scope",
+      "Cost"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 12"
+    ],
+    "explanation": "Phạm vi, thời gian và chi phí ràng buộc lẫn nhau. Thay đổi một mặt có thể buộc điều chỉnh các mặt còn lại."
+  },
+  {
+    "q": "Project integration is done by the:",
+    "o": [
+      "Team",
+      "Sponsor",
+      "Project manager",
+      "Stakeholders"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 12"
+    ],
+    "explanation": "Integration phối hợp các phần của dự án thành một thể thống nhất. Phân biệt nhóm quy trình với lĩnh vực kiến thức."
+  },
+  {
+    "q": "Project charter is created in which project management process group?",
+    "o": [
+      "Closing",
+      "Planning",
+      "Executing",
+      "Monitoring and controlling",
+      "Initiating"
+    ],
+    "a": [
+      4
+    ],
+    "source": [
+      "PDF PMG201c · trang 13"
+    ],
+    "explanation": "Project charter mở dự án ở giai đoạn khởi tạo. Nhà tài trợ phê duyệt, còn quản lý dự án lập các kế hoạch chi tiết sau khi được giao quyền."
+  },
+  {
+    "q": "Being prepared to do a complete job of developing and finalizing the scope baseline requires that you have done a thorough and timely job of identifying and analyzing stakeholders, and of collecting requirements. The development of the scope baseline can best be described as involving:",
+    "o": [
+      "The functional managers",
+      "The project team",
+      "All the stakeholders",
+      "The business analyst"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 13"
+    ],
+    "explanation": "Nguồn lực gồm người, thiết bị và vật liệu. Kế hoạch nguồn lực cần nêu vai trò và cách phân công phù hợp."
+  },
+  {
+    "q": "Which one of these is not the major source of conflict that a project manager may influence?",
+    "o": [
+      "Project management",
+      "Project priorities",
+      "Project team",
+      "Project resources"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 13"
+    ],
+    "explanation": "Xung đột có thể xuất hiện tự nhiên và dẫn đến kết quả tốt nếu xử lý đúng. Các cách thường gặp gồm hợp tác, thỏa hiệp, hòa giải, ép buộc và tránh né."
+  },
+  {
+    "q": "True or False: Project quality focuses on the goods and services",
+    "o": [
+      "False",
+      "True ( Product quality => Goods and services Project quality => Project management)"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 13",
+      "PDF PMG201c · trang 22"
+    ],
+    "explanation": "Chất lượng sản phẩm xét kết quả bàn giao. Quản lý chất lượng dự án xét quy trình, tiêu chuẩn và cách phát hiện hoặc phòng lỗi."
+  },
+  {
+    "q": "Which of the following is included in a project charter?",
+    "o": [
+      "A risk management strategy",
+      "Work package estimates",
+      "Detailed resources estimates",
+      "The business case for the project"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 13"
+    ],
+    "explanation": "Charter nêu lý do và mục đích dự án ở mức cao. Chiến lược rủi ro và ước tính gói công việc được phát triển chi tiết hơn khi lập kế hoạch."
+  },
+  {
+    "q": "All of the following tools and techniques can be valuable in risk identification, EXCEPT:",
+    "o": [
+      "Reviewing and evaluating project documents",
+      "EVM (Earned Value Management)",
+      "SWOT (Strengths. Opportunities, Weaknesses. Threats)",
+      "Reviewing similar projects executed in past"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 13"
+    ],
+    "explanation": "Nhận diện rủi ro tạo và cập nhật risk register. Quá trình này tiếp diễn khi xuất hiện rủi ro hoặc thông tin mới."
+  },
+  {
+    "q": "The following table is an activity list that includes the duration and predecessor for a series of project activities What is the duration of the critical path?",
+    "o": [
+      "11",
+      "13",
+      "9",
+      "14"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 13"
+    ],
+    "explanation": "Đường E → B → D dài 7 + 4 + 3 = 14. B phải đợi cả A và E, nên E chi phối thời điểm B bắt đầu.",
+    "diagram": "assets/diagrams/diagram-2.png"
+  },
+  {
+    "q": "Downward communication is communication to/from:",
+    "o": [
+      "Your senior management.",
+      "Your social groups.",
+      "Your direct reports.",
+      "Your peers. ( Downward = direct reports Upward = senior management Lateral = peers)"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 13"
+    ],
+    "explanation": "Downward communication là giao tiếp với cấp dưới hoặc người báo cáo trực tiếp."
+  },
+  {
+    "q": "True or False: Effective project communication management creates a bridge between stakeholders based on a shared understanding of the project and the ongoing sharing of information needed for its success.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 13"
+    ],
+    "explanation": "Kế hoạch giao tiếp chỉ rõ ai cần thông tin gì, khi nào và qua kênh nào. Chọn cách giúp bên nhận kịp hiểu và phản hồi."
+  },
+  {
+    "q": "True or False: In a projectized organization, team members are never assigned to the project full time.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 14"
+    ],
+    "explanation": "Cơ cấu tổ chức quyết định quyền hạn và luồng báo cáo. Functional thiên về quản lý chức năng, projectized thiên về PM, matrix chia quyền."
+  },
+  {
+    "q": "Your project has a team of which consists of yourself, a tester, five developers and a communicator. How many communication channels on your team?",
+    "o": [
+      "36",
+      "9",
+      "28",
+      "8"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 14"
+    ],
+    "explanation": "Có 8 người nên số kênh giao tiếp là 8 × 7 / 2 = 28."
+  },
+  {
+    "q": "When you use the RACI or Responsible, Accountable, Consult, Inform version of the RAM, those accountable persons are:",
+    "o": [
+      "Making the final decision",
+      "Being kept updated about project progress.",
+      "Completing the work",
+      "Providing subject matter expertise"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 14"
+    ],
+    "explanation": "Accountable là người chịu trách nhiệm cuối cùng, thường phê duyệt hoặc ra quyết định."
+  },
+  {
+    "q": "When you use the RACI or Responsible, Accountable, Consult, Inform version of the RAM, those consulted persons are:",
+    "o": [
+      "Providing subject matter expertise",
+      "Making the final decision",
+      "Being kept updated about project progress.",
+      "Completing the work"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 14"
+    ],
+    "explanation": "Consulted cung cấp ý kiến hoặc chuyên môn trong luồng trao đổi hai chiều."
+  },
+  {
+    "q": "When you use the RACI or Responsible, Accountable, Consult, Inform version of the RAM, those responsible persons are:",
+    "o": [
+      "Providing subject matter expertise",
+      "Supervising the work",
+      "Not completing the work",
+      "Completing the work"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 14"
+    ],
+    "explanation": "Responsible là người thực hiện công việc được giao."
+  },
+  {
+    "q": "Which one of these most correctly defines management reserve?",
+    "o": [
+      "Per our lesson, management reserve and contingency are exactly the same.",
+      "Management reserve is not tied to specific work packages it is for the entire project.",
+      "Management reserve is tied to specific work packages.",
+      "Management reserve is tied to a specific milestone or event"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 14"
+    ],
+    "explanation": "Management reserve dành cho công việc phát sinh nằm trong phạm vi dự án nhưng chưa thể dự báo cụ thể."
+  },
+  {
+    "q": "True or False: Performing quality control within the context of a project involves taking actions to eliminate causes of unsatisfactory project performance",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 14"
+    ],
+    "explanation": "Kiểm soát chất lượng đo và kiểm tra kết quả, từ đó phát hiện sai lệch và có thể đề xuất hành động khắc phục."
+  },
+  {
+    "q": "Identify the five engagement levels of stakeholders:",
+    "o": [
+      "Unaware, resistant, strong-willed, supportive, sponsor",
+      "Unaware, resistant, neutral, supportive, oblivious",
+      "Unaware, resistant, strong-willed, supportive, leading",
+      "Unaware, resistant, neutral, supportive, leading"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 14"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "True or False: Using bottom-up estimating techniques when the detail is available and the accuracy is needed.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 14",
+      "PDF PMG201c · trang 29"
+    ],
+    "explanation": "Bottom-up ước tính từng phần nhỏ rồi cộng lại, chính xác hơn khi có đủ chi tiết. Top-down nhanh hơn khi thông tin còn hạn chế."
+  },
+  {
+    "q": "The team is helping the project manager to estimate activities on their project. There are several activities they need to estimate that have not been previously done by the company. What is the best method of estimating these activities?",
+    "o": [
+      "Top-down estimating",
+      "Three-point estimating",
+      "Parametric estimating",
+      "Bottom-up estimating"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 14"
+    ],
+    "explanation": "Ước tính thời lượng dựa vào đặc tính hoạt động, nguồn lực, lịch và các giả định. Có thể dùng ba điểm khi thời lượng còn bất định."
+  },
+  {
+    "q": "You just came from a meeting with one of your project stakeholders, he knew well about your project and also its potential impacts, and actively engaged in ensuring that the project is a success. How would you classify him?",
+    "o": [
+      "Supportive",
+      "Unaware",
+      "Leading",
+      "Neutral"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 15"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "Your sponsor informs you that you must receive local government approval of your proposed building design before you can begin construction of your building. This dependency is:",
+    "o": [
+      "Internal",
+      "Mandatory",
+      "External",
+      "Discretionary"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 15"
+    ],
+    "explanation": "Hoạt động phụ thuộc một cơ quan bên ngoài dự án là external dependency."
+  },
+  {
+    "q": "To calculate early start (ES) of an activity which has more than one immediate predecessors, you will",
+    "o": [
+      "Take the latest late finish of its immediate predecessors.",
+      "Take the latest late start of its immediate predecessors.",
+      "Take the latest early finish of its immediate predecessors.",
+      "Take the latest early start of its immediate predecessors"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 15"
+    ],
+    "explanation": "Hoạt động phải đợi tất cả tiền nhiệm. ES bằng EF lớn nhất của các tiền nhiệm finish-to-start nếu không có độ trễ."
+  },
+  {
+    "q": "True or False: Quality management is the job done by project manager himself/herself to determine quality policies, objectives, and responsibilities so that the project will satisfy the needs for which it was undertaken.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 15"
+    ],
+    "explanation": "Chất lượng sản phẩm xét kết quả bàn giao. Quản lý chất lượng dự án xét quy trình, tiêu chuẩn và cách phát hiện hoặc phòng lỗi."
+  },
+  {
+    "q": "True or False: Performance reporting aims to inform stakeholders the good achievements of the project's objectives weekly or monthly.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 15",
+      "PDF PMG201c · trang 21"
+    ],
+    "explanation": "So sánh hiệu suất thực tế với baseline và ngưỡng sai lệch để quyết định có cần xử lý. Kết quả cần được báo cáo cho bên liên quan."
+  },
+  {
+    "q": "Which of the following best describes the project manager's role as an integrator?",
+    "o": [
+      "Help team members become familiar with the project",
+      "Put all the pieces of a project into a cohesive whole",
+      "Put all the pieces of a project into a program",
+      "Get all team members together into a cohesive whole"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 15"
+    ],
+    "explanation": "Integration phối hợp các phần của dự án thành một thể thống nhất. Phân biệt nhóm quy trình với lĩnh vực kiến thức."
+  },
+  {
+    "q": "The purpose of project risk management is to",
+    "o": [
+      "Minimize the likelihood or the impact of negative events or threats to your project and to increase the likelihood or impact of positive events",
+      "Neutralize the likelihood or the impact of negative events or threats to your project and to neutralize the likelihood or impact of positive events",
+      "Minimize the likelihood or the impact of positive events or threats to your project and to increase the likelihood or impact of negative events.",
+      "Eliminate the likelihood or the impact of negative events or threats to your project and to decrease the likelihood or impact of positive events"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 15"
+    ],
+    "explanation": "Rủi ro là bất định có thể có lợi hoặc có hại. Quản lý rủi ro giảm đe dọa và tăng khả năng hoặc tác động của cơ hội."
+  },
+  {
+    "q": "Which one of these is correct view of conflict?",
+    "o": [
+      "Can (and should) be managed",
+      "Cause by troublemakers",
+      "Should be avoided",
+      "Always bad"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 16"
+    ],
+    "explanation": "Xung đột có thể xuất hiện tự nhiên và dẫn đến kết quả tốt nếu xử lý đúng. Các cách thường gặp gồm hợp tác, thỏa hiệp, hòa giải, ép buộc và tránh né."
+  },
+  {
+    "q": "You are building an apartment complex with four, 10,000 square foot buildings based on the same drawings you used in another city two years ago. What is the danger of estimating using the same parametric model of $50 per square foot?",
+    "o": [
+      "It will take much more time than a bottoms up estimating.",
+      "It's not very easy to scale.",
+      "Historical cost relationships may no longer be applicable.",
+      "The technical design is unstable."
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 16"
+    ],
+    "explanation": "Parametric dùng quan hệ định lượng đã kiểm chứng, chẳng hạn đơn giá nhân khối lượng. Nếu dữ liệu không còn tương đồng, mô hình có thể sai."
+  },
+  {
+    "q": "If the response you choose is to accept a risk this means that:",
+    "o": [
+      "You change your plans so that you eliminate the risk.",
+      "You actively do not consider the risk but establish contingency plan.",
+      "You change your plan so that another party will be responsible for the risk.",
+      "You create your plan to reduce the probability and/or the impact of the risk."
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 16"
+    ],
+    "explanation": "Accept chấp nhận rủi ro, có thể kèm dự phòng. Transfer chuyển trách nhiệm xử lý, mitigate giảm đe dọa, exploit tìm cách bảo đảm cơ hội xảy ra."
+  },
+  {
+    "q": "To ensure control over the incidence and frequency of change, the project manager establishes a:",
+    "o": [
+      "Work breakdown structure",
+      "Responsibility assignment matrix",
+      "Work procedure schedule",
+      "Change control process"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 16"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "You have a project to build a new fence. The fence will form a square. Each side is to take one day to build, and $1,000 has been budgeted per side. The sides are planned to be completed one after the other. Today is the end of day 3 . Using the following project status chart to calculate project current CV",
+    "o": [
+      "CV=$300",
+      "CV=$100",
+      "CV=$250",
+      "CV=$200",
+      "CV=$150",
+      "CV=$50"
+    ],
+    "a": [
+      4
+    ],
+    "source": [
+      "PDF PMG201c · trang 16"
+    ],
+    "explanation": "EV = $3.250. AC = $900 + $900 + $700 + $600 = $3.100. CV = EV − AC = $150.",
+    "diagram": "assets/diagrams/diagram-3.png"
+  },
+  {
+    "q": "You have a project to build a new fence. The fence will form a square. Each side is to take one day to build, and $1,000 has been budgeted per side. The sides are planned to be completed one after the other. Today is the end of day 3. Using the following project status chart to calculate project current BAC:",
+    "o": [
+      "BAC= $3,000",
+      "BAC= $2,500",
+      "BAC= $4,000",
+      "BAC= $3,100",
+      "BAC= $3,250",
+      "BAC $2,200"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 16"
+    ],
+    "explanation": "BAC là toàn bộ ngân sách của bốn cạnh, bằng 4 × $1.000 = $4.000.",
+    "diagram": "assets/diagrams/diagram-4.png"
+  },
+  {
+    "q": "You have a project to build a new fence. The fence will form a square. Each side is to take one day to build, and $1,000 has been budgeted per side. The sides are planned to be completed one after the other. Today is the end of day 3. Using the following project status chart to calculate project current SV:",
+    "o": [
+      "SV = $250",
+      "SV = $300",
+      "SV = $150",
+      "SV = $200",
+      "SV = $50",
+      "SV = $100"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 17"
+    ],
+    "explanation": "EV = $3.250 và PV = $3.000. SV = EV − PV = $250.",
+    "diagram": "assets/diagrams/diagram-5.png"
+  },
+  {
+    "q": "A project manager has little project experience, but she has been assigned as the project manager of a new project. Because she will be working in a matrix organization to complete her project, she can expect communications to be",
+    "o": [
+      "Open and accurate",
+      "Simple",
+      "Complex",
+      "Hard to automate"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 17"
+    ],
+    "explanation": "Cơ cấu tổ chức quyết định quyền hạn và luồng báo cáo. Functional thiên về quản lý chức năng, projectized thiên về PM, matrix chia quyền."
+  },
+  {
+    "q": "Which project management process group generally takes the most project time and resources?",
+    "o": [
+      "Initiating",
+      "Planning",
+      "Executing",
+      "Monitoring and controlling",
+      "Closing"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 17"
+    ],
+    "explanation": "Năm nhóm quy trình dự báo là Initiating, Planning, Executing, Monitoring and Controlling, Closing. Chúng có thể lặp và giao nhau."
+  },
+  {
+    "q": "The 8-80 rule refers to:",
+    "o": [
+      "Never allow your team to work more than 8 hours per day or 80 hours during a 10-day work period.",
+      "Work packages over 80 hours should be split between multiple resources.",
+      "Work packages should NOT be between 8 and 80 hours of effort.",
+      "Work packages should be between 8 and 80 hours of effort"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 17"
+    ],
+    "explanation": "Phân rã cho đến khi gói công việc đủ rõ để ước tính, giao và kiểm soát. Quy tắc 8–80 chỉ là hướng dẫn thực hành."
+  },
+  {
+    "q": "A cost can be either direct or indirect. Which of the following statements are correct? (choose 2 answers)",
+    "o": [
+      "Indirect costs :These costs are directly attributable to the work on the project. Examples are team wages. team travel and recognition expenses, and costs of material used on the project",
+      "Indirect costs: These costs are overhead items or costs incurred for the benefit of more than one project Examples include taxes, fringe benefits, and janitorial services",
+      "Direct costs: These costs are overhead items or costs incurred for the benefit of more than one project Examples include taxes, fringe benefits, and janitorial services",
+      "Direct costs: These costs are directly attributable to the work on the project. Examples are team wages. team travel and recognition expenses, and costs of material used on the project"
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 17"
+    ],
+    "explanation": "Phân loại cố định hay biến đổi dựa vào sản lượng. Phân loại trực tiếp hay gián tiếp dựa vào khả năng quy chi phí cho dự án."
+  },
+  {
+    "q": "Your Cost Performance Index (CPI) is greater than 1 means you are:",
+    "o": [
+      "on budget.",
+      "under budget.",
+      "over budget"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 17"
+    ],
+    "explanation": "Earned value đối chiếu phạm vi, tiến độ và chi phí. CPI = EV/AC; SPI = EV/PV. Chỉ số dưới 1 cho thấy hiệu suất thấp hơn chuẩn."
+  },
+  {
+    "q": "All of the following is responsible for documenting lessons learned, except:",
+    "o": [
+      "Project manager",
+      "Project team",
+      "Key stakeholders",
+      "Key competitors"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 17"
+    ],
+    "explanation": "Lessons learned lưu điều nên lặp lại hoặc cải thiện, để nhóm hiện tại và các dự án sau dùng được."
+  },
+  {
+    "q": "The five project management process groups as described in the PMBOK® Guide and discussed in the preceding lesson are:",
+    "o": [
+      "Define, measure, analyze, improve, control",
+      "Kickoff, requirements, plan, schedule, control",
+      "Requirements, design, development, testing, implementation",
+      "Initiating, planning, executing, monitoring and controlling, closing"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 18"
+    ],
+    "explanation": "Năm nhóm quy trình dự báo là Initiating, Planning, Executing, Monitoring and Controlling, Closing. Chúng có thể lặp và giao nhau."
+  },
+  {
+    "q": "During executing, the project manager determines that a change is needed to material purchased for the project. The project manager calls a meeting of the team to plan how to make the changes. This is an example of:",
+    "o": [
+      "Management by objectives",
+      "Lack of a change management plan",
+      "Good team relations",
+      "Lack of a clear work breakdown structure"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 18"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "We discussed three types of matrix organizations, they are:",
+    "o": [
+      "Light, Medium and Heavy",
+      "Weak, Medium Strength and Strong",
+      "Weak, Balanced and Strong",
+      "Light, Mid-strength and Strong"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 18"
+    ],
+    "explanation": "Cơ cấu tổ chức quyết định quyền hạn và luồng báo cáo. Functional thiên về quản lý chức năng, projectized thiên về PM, matrix chia quyền."
+  },
+  {
+    "q": "True or False: The primary output from the identification of risks is the risk register.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 18",
+      "PDF PMG201c · trang 38"
+    ],
+    "explanation": "Nhận diện rủi ro tạo và cập nhật risk register. Quá trình này tiếp diễn khi xuất hiện rủi ro hoặc thông tin mới."
+  },
+  {
+    "q": "True or False: The Project Manager is responsible for stakeholder expectations management.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 18",
+      "PDF PMG201c · trang 22"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "In a project context, risk is defined as:",
+    "o": [
+      "The probability of an event having a positive or negative effect on at least one project objective.",
+      "The impact of not completing the project on time and within budget.",
+      "An uncertain event that, if it occurs, will have a positive or negative effect on at least one project objective.",
+      "An uncertain event that, if it occurs, will have a negative effect on at least one project objective."
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 18"
+    ],
+    "explanation": "Rủi ro là bất định có thể có lợi hoặc có hại. Quản lý rủi ro giảm đe dọa và tăng khả năng hoặc tác động của cơ hội."
+  },
+  {
+    "q": "Some of the major sources of conflict that a project manager may influence are:",
+    "o": [
+      "Project management, project priorities, project team",
+      "Personality conflict, schedules, resources",
+      "Project charter, schedules, resources",
+      "Personality conflict, network diagram, resources"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 18"
+    ],
+    "explanation": "Xung đột có thể xuất hiện tự nhiên và dẫn đến kết quả tốt nếu xử lý đúng. Các cách thường gặp gồm hợp tác, thỏa hiệp, hòa giải, ép buộc và tránh né."
+  },
+  {
+    "q": "Two team members disagree on how to solve a project issue. They express their disagreement and then engage in a professional debate. This is an example of:",
+    "o": [
+      "Unrealistic conflict.",
+      "Unproductive conflict.",
+      "Healthy conflict.",
+      "Unhealthy conflict."
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 18"
+    ],
+    "explanation": "Xung đột có thể xuất hiện tự nhiên và dẫn đến kết quả tốt nếu xử lý đúng. Các cách thường gặp gồm hợp tác, thỏa hiệp, hòa giải, ép buộc và tránh né."
+  },
+  {
+    "q": "Which one of these most correctly defines contingency reserve?",
+    "o": [
+      "Per our lesson, management reserve and contingency are exactly the same.",
+      "Contingency reserve is not tied to any specific work packages nor activities.",
+      "Contingency reserve is tied to specific work packages or activities.",
+      "Contingency reserve is tied to only one specific milestone."
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 19"
+    ],
+    "explanation": "Contingency reserve dành cho các rủi ro đã nhận diện, có thể được phân bổ cho công việc hoặc điểm kiểm soát liên quan."
+  },
+  {
+    "q": "True or False: Authority means you have the right to apply resources, make decisions and give approvals.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 19"
+    ],
+    "explanation": "Authority là quyền chính thức sử dụng nguồn lực hoặc ra quyết định. Influence là khả năng tác động đến người khác."
+  },
+  {
+    "q": "In Earned Value Management Technique, you can compute the Cost Performance Index (CPI) by applying which of following formula?",
+    "o": [
+      "CP| = EV / PV",
+      "CP| = EV - AC",
+      "CPI = EV - PV",
+      "CPI = EV / AC"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 19"
+    ],
+    "explanation": "Earned value đối chiếu phạm vi, tiến độ và chi phí. CPI = EV/AC; SPI = EV/PV. Chỉ số dưới 1 cho thấy hiệu suất thấp hơn chuẩn."
+  },
+  {
+    "q": "In Earned Value Management Technique, you can compute the Estimate At Completion (EAC) by applying which of following formula? (Notes: BAC: Budget At Completion)",
+    "o": [
+      "EAC = BAC - SPI",
+      "EAC = BAC + CPI",
+      "EAC = BAC * CPI",
+      "EAC = BAC / CPI"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 19"
+    ],
+    "explanation": "Nếu hiệu suất chi phí hiện tại tiếp tục, EAC = BAC / CPI. Với giả định khác, công thức EAC có thể khác."
+  },
+  {
+    "q": "In Earned Value Management Technique, you can compute the Estimate To which of following formula? (Notes. EAC. Estimate At Completion) Completion (ETC) by applying",
+    "o": [
+      "ETC = EAC - AC",
+      "ETC = EAC + AC",
+      "ETC = EAC * AC",
+      "ETC = EAC/AC"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 19"
+    ],
+    "explanation": "ETC là phần chi phí còn phải chi. Nó bằng tổng chi phí dự báo EAC trừ AC đã phát sinh."
+  },
+  {
+    "q": "Which of the following is true about the development of a project charter?",
+    "o": [
+      "The sponsor creates the project charter, and the project manager approves it",
+      "The project team creates the project charter, and the PMO (Project Management Office) approves it",
+      "The executive manager creates the project charter, and the functional manager approves it",
+      "The project manager creates the project charter, and the sponsor approves it"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 19"
+    ],
+    "explanation": "Project charter mở dự án ở giai đoạn khởi tạo. Nhà tài trợ phê duyệt, còn quản lý dự án lập các kế hoạch chi tiết sau khi được giao quyền."
+  },
+  {
+    "q": "True or False: In the context of a project, change is always a bad thing.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 19"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "Which process groups must be included in every project?",
+    "o": [
+      "Planning, executing, and closing",
+      "Initiating, planning, and executing",
+      "Initiating, planning, executing, monitoring and controlling, closing",
+      "Planning, executing, and monitoring and controlling"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 19"
+    ],
+    "explanation": "Năm nhóm quy trình dự báo là Initiating, Planning, Executing, Monitoring and Controlling, Closing. Chúng có thể lặp và giao nhau."
+  },
+  {
+    "q": "Once you and your team identify and assess risks and develop responses you:",
+    "o": [
+      "Pay close attention to the risks identified and do not look for new risks.",
+      "Only update your risk register when you are preparing to share it with your stakeholders.",
+      "Have completed your risk management responsibilities.",
+      "Continue to identify and monitor risks for the remainder of the project."
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 19"
+    ],
+    "explanation": "Nhận diện rủi ro tạo và cập nhật risk register. Quá trình này tiếp diễn khi xuất hiện rủi ro hoặc thông tin mới."
+  },
+  {
+    "q": "An output of the Close Project or Close Phase process is the creation of:",
+    "o": [
+      "Project archives",
+      "A project charter",
+      "A project management plan",
+      "A risk management plan",
+      "A communication plan"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 20"
+    ],
+    "explanation": "Kết thúc dự án gồm hoàn tất bàn giao, lập báo cáo cuối và lưu hồ sơ hoặc bài học."
+  },
+  {
+    "q": "True or False: If you are not certain who your stakeholders are, asking who will use the product or service being created can be helpful.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 20",
+      "PDF PMG201c · trang 15"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "If the response you choose is to transfer a risk this means that:",
+    "o": [
+      "You actively do not consider the risk but establish contingency plan.",
+      "You change your plans so that you eliminate the risk.",
+      "You change your plan so that another party will be responsible for the risk.",
+      "You create your plan to reduce the probability and/or the impact of the risk."
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 20"
+    ],
+    "explanation": "Accept chấp nhận rủi ro, có thể kèm dự phòng. Transfer chuyển trách nhiệm xử lý, mitigate giảm đe dọa, exploit tìm cách bảo đảm cơ hội xảy ra."
+  },
+  {
+    "q": "A Communications Management Plan does the following:",
+    "o": [
+      "Coordinates an effort to communicate in meetings effectively",
+      "Lays out the approach and method for delivering information effectively and efficiently.",
+      "Lays out a plan on how to communicate with your Project Sponsor and other organizations",
+      "Coordinates the communication between project leaders and uninterested project members"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 20"
+    ],
+    "explanation": "Kế hoạch giao tiếp chỉ rõ ai cần thông tin gì, khi nào và qua kênh nào. Chọn cách giúp bên nhận kịp hiểu và phản hồi."
+  },
+  {
+    "q": "A project manager is currently managing a manufacturing process improvement project that will be completed in five phases. The project manager has prepared the following status chart of the project by the end of 10/31. Based on the information provided. What is the actual cost of the project?",
+    "o": [
+      "AC= $9.000",
+      "AC= $7.025",
+      "AC= $8.000",
+      "AC= $7,750",
+      "AC= $200"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 20"
+    ],
+    "explanation": "Cộng cột Actual Cost đến 31/10: $1.200 + $2.900 + $3.900 = $8.000.",
+    "diagram": "assets/diagrams/diagram-6.png"
+  },
+  {
+    "q": "A useful tool in identifying risks is the SWOT analysis. What does SWOT stand for?",
+    "o": [
+      "Strengths, opportunities, weaknesses, and threats",
+      "Strengths, obstacles, weaknesses, and threats",
+      "Scope, opportunities, weaknesses, and time",
+      "Strengths, opportunities, winners, and threats"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 20"
+    ],
+    "explanation": "Nhận diện rủi ro tạo và cập nhật risk register. Quá trình này tiếp diễn khi xuất hiện rủi ro hoặc thông tin mới."
+  },
+  {
+    "q": "True or False: Conflict management is the process by which the project manager uses appropriate managerial techniques to deal with the inevitable disagreements that develop among those working toward project accomplishment.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 20"
+    ],
+    "explanation": "Xung đột có thể xuất hiện tự nhiên và dẫn đến kết quả tốt nếu xử lý đúng. Các cách thường gặp gồm hợp tác, thỏa hiệp, hòa giải, ép buộc và tránh né."
+  },
+  {
+    "q": "Use the Power/Interest Grid. How should a project manager engage a stakeholder with low power and low interest?",
+    "o": [
+      "Monitor",
+      "Keep satisfied",
+      "Manage closely",
+      "Keep informed"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 20"
+    ],
+    "explanation": "Low power và low interest cần theo dõi định kỳ. Không cần tham gia sâu hoặc nhận cập nhật thường xuyên."
+  },
+  {
+    "q": "Use the Power/Interest Grid. How should a project manager engage a stakeholder with high power and high interest?",
+    "o": [
+      "Monitor",
+      "Keep satisfied",
+      "Manage closely",
+      "Keep informed"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 20"
+    ],
+    "explanation": "High power và high interest cần quản lý sát, lấy ý kiến thường xuyên và chủ động xử lý kỳ vọng."
+  },
+  {
+    "q": "Given 14.000 USD is the most likely of the estimated cost of the activity, 8.000USD is the optimistic value and 26.000USD is the pessimistic one. By using the PERT (Program Evaluation and Review Technique) analysis to calculate the expected activity cost, which of the following is the result?",
+    "o": [
+      "16.000 USD",
+      "12.000 USD",
+      "15.000 USD",
+      "21.000 USD"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 21"
+    ],
+    "explanation": "PERT = ($8.000 + 4 × $14.000 + $26.000) / 6 = $15.000."
+  },
+  {
+    "q": "Your stakeholder register should not contain:",
+    "o": [
+      "Identification information",
+      "Assessment information",
+      "Stakeholder classification",
+      "Scope information"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 21"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "True or False: Your role as the project manager during quality control is to implement the quality management plan using the appropriate tools and techniques, in order to ensure that work is being performed according to required quality standards.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 22"
+    ],
+    "explanation": "Chất lượng sản phẩm xét kết quả bàn giao. Quản lý chất lượng dự án xét quy trình, tiêu chuẩn và cách phát hiện hoặc phòng lỗi."
+  },
+  {
+    "q": "As part of planning you have created a scope baseline, a budget baseline, and a schedule baseline. Should those baselines ever be allowed to change?",
+    "o": [
+      "No, a baseline is a baseline.",
+      "Y es, it the schedule slips it is OK to update the baseline.",
+      "Y es, if the project manager approves baseline changes.",
+      "Y es, if the baseline is completely unachievable and the project sponsor approves it."
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 22"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "A project manager is trying to complete a software development project, but cannot get enough attention for the project. Resources are focused on completing process-related work, and the project manager has little authority to assign resources. What form of organization must the project manager be working in?",
+    "o": [
+      "Functional",
+      "Matrix",
+      "Projectized",
+      "Coordinator"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 22"
+    ],
+    "explanation": "Cơ cấu tổ chức quyết định quyền hạn và luồng báo cáo. Functional thiên về quản lý chức năng, projectized thiên về PM, matrix chia quyền."
+  },
+  {
+    "q": "All the following occur during the planning process group EX- CEPT:",
+    "o": [
+      "Develop Project Charter",
+      "Create WBS",
+      "Estimate Costs",
+      "Sequence Activities"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 22"
+    ],
+    "explanation": "Project charter mở dự án ở giai đoạn khởi tạo. Nhà tài trợ phê duyệt, còn quản lý dự án lập các kế hoạch chi tiết sau khi được giao quyền."
+  },
+  {
+    "q": "Which of the following is a characteristic of project management process?",
+    "o": [
+      "Iterative",
+      "Unique",
+      "Unnecessary",
+      "Standardized"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 22"
+    ],
+    "explanation": "Năm nhóm quy trình dự báo là Initiating, Planning, Executing, Monitoring and Controlling, Closing. Chúng có thể lặp và giao nhau."
+  },
+  {
+    "q": "True or false, a project manager spend most of his/her time communicating",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 22"
+    ],
+    "explanation": "Giao tiếp hiệu quả đòi hỏi bên gửi diễn đạt rõ và bên nhận xác nhận hiểu đúng. Lateral là giao tiếp với người ngang cấp."
+  },
+  {
+    "q": "True or False: The sender is responsible to make the information clear, complete, and appropriate to the needs of the receiver. The receiver is responsible to provide feedback to acknowledge that the message has been received and understood.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 22"
+    ],
+    "explanation": "Giao tiếp hiệu quả đòi hỏi bên gửi diễn đạt rõ và bên nhận xác nhận hiểu đúng. Lateral là giao tiếp với người ngang cấp."
+  },
+  {
+    "q": "A project manager's primary responsibility is to deliver the product of the project within project constraints. Actions taken and changes made to the benefit of one constraint could negatively affect another. Which of the following best describes the major constraints on a project?",
+    "o": [
+      "Scope, number of resources, and cost",
+      "Scope, cost, and schedule",
+      "Scope, schedule, cost, quality, risk, resources, and customer satisfaction",
+      "Schedule, cost, and number of changes"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 22"
+    ],
+    "explanation": "Phạm vi, thời gian và chi phí ràng buộc lẫn nhau. Thay đổi một mặt có thể buộc điều chỉnh các mặt còn lại."
+  },
+  {
+    "q": "Which one of below situations is not correct when discussing about Responsibility Assignment Matrix?",
+    "o": [
+      "Two team members are consulted about the same task.",
+      "Two team members are informed about the same task.",
+      "Two team members are responsible for the same task.",
+      "Two team members are accountable for the same task"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 23"
+    ],
+    "explanation": "RAM gắn công việc với vai trò. Trong RACI, mỗi công việc thường chỉ có một người chịu trách nhiệm cuối cùng."
+  },
+  {
+    "q": "A past project took 20,000 hours to complete. Your new project is adding some additional scope and that scope is estimated to take 10,000 additional hours. There is some work that was completed in the previous project that will not be completed in this project. That work is estimated at 5,000 hours. Labor rates have increased 10%, the old rate was $25 per hour. Your estimate for the new project is $687,500. Which estimating method is used?",
+    "o": [
+      "Parametric estimating",
+      "Analogous estimating",
+      "Bottom-up estimating",
+      "Three-point estimating"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 23"
+    ],
+    "explanation": "Ước tính dùng 20.000 giờ từ dự án tương tự rồi cộng 10.000, trừ 5.000. 25.000 giờ × $27,50 = $687.500.",
+    "note": "Khóa PDF: Bottom-up estimating. Câu lấy dự án tương tự làm mốc rồi điều chỉnh phạm vi và đơn giá. Đây là analogous estimating."
+  },
+  {
+    "q": "A project management plan should be realistic in order to be used to manage the project. Which of the following is the best method to achieve a realistic project management plan?",
+    "o": [
+      "The sponsor creates the project management plan based on input from the project manager",
+      "The functional manager creates the project management plan based on input from the project manager",
+      "The project manager creates the project management plan based on input from senior management",
+      "The project manager creates the project management plan based on input from the team"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 23"
+    ],
+    "explanation": "Project management plan tích hợp các kế hoạch thành phần và baseline để hướng dẫn thực hiện, kiểm soát và kết thúc dự án."
+  },
+  {
+    "q": "The Project Scope Statement should include the following:",
+    "o": [
+      "Project exclusions, project constraints, project plan.",
+      "Project deliverables, project constraints, project team members.",
+      "Project deliverables, project constraints, project assumptions.",
+      "Project exclusions, project charter, project assumptions."
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 23"
+    ],
+    "explanation": "Scope statement mô tả sản phẩm bàn giao, tiêu chí nghiệm thu và các phần loại trừ để xác định ranh giới công việc."
+  },
+  {
+    "q": "True or False: The S-Curve depicts the relationship between the cost baseline budget and the schedule because it shows the planned cost baseline budget across the planned project timeline.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 23"
+    ],
+    "explanation": "So sánh hiệu suất thực tế với baseline và ngưỡng sai lệch để quyết định có cần xử lý. Kết quả cần được báo cáo cho bên liên quan."
+  },
+  {
+    "q": "You and another project manager disagree over whether a team member should work on your team or on her team. You decide that the team member can work for the other project manager in the afternoon and the other project manager says it is OK for the team member to work for you in the morning. The truth is you both wanted this person fulltime. The conflict resolution approach you have both used is:",
+    "o": [
+      "Compromising",
+      "Smoothing",
+      "Confronting",
+      "Forcing"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 23"
+    ],
+    "explanation": "Xung đột có thể xuất hiện tự nhiên và dẫn đến kết quả tốt nếu xử lý đúng. Các cách thường gặp gồm hợp tác, thỏa hiệp, hòa giải, ép buộc và tránh né."
+  },
+  {
+    "q": "If the response you choose is to mitigate a risk this means that:",
+    "o": [
+      "You actively do not consider the risk but establish contingency plan",
+      "You change your plans so that you eliminate the risk",
+      "You change your plan so that another party will be responsible for the risk.",
+      "You create your plan to reduce the probability and/or the impact of the risk"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 24"
+    ],
+    "explanation": "Accept chấp nhận rủi ro, có thể kèm dự phòng. Transfer chuyển trách nhiệm xử lý, mitigate giảm đe dọa, exploit tìm cách bảo đảm cơ hội xảy ra."
+  },
+  {
+    "q": "The project sponsor has just signed the project charter. What is the next thing to do?",
+    "o": [
+      "Begin to complete work package",
+      "Validate scope",
+      "Start integrated change control",
+      "Start to create management plans"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 24"
+    ],
+    "explanation": "Project charter mở dự án ở giai đoạn khởi tạo. Nhà tài trợ phê duyệt, còn quản lý dự án lập các kế hoạch chi tiết sau khi được giao quyền."
+  },
+  {
+    "q": "What are the 5 approaches to conflict discussed in the Project Human Resources Management Lesson?",
+    "o": [
+      "Confronting, Compromising, Smoothing, Uninterested, Challenging.",
+      "Communicating, Compromising, Smoothing, Forcing, Avoiding.",
+      "Confronting, Compromising, Smoothing, Forcing, Avoiding.",
+      "Confronting, Challenging, Smoothing, Forcing, Avoiding."
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 24"
+    ],
+    "explanation": "Xung đột có thể xuất hiện tự nhiên và dẫn đến kết quả tốt nếu xử lý đúng. Các cách thường gặp gồm hợp tác, thỏa hiệp, hòa giải, ép buộc và tránh né."
+  },
+  {
+    "q": "Who is the stakeholder that has the most influence on your current running project?",
+    "o": [
+      "Project Team",
+      "Investors",
+      "Competitors",
+      "Sponsor"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 24"
+    ],
+    "explanation": "Nhà tài trợ có thể tác động mạnh thông qua tài trợ, phê duyệt và hỗ trợ cấp tổ chức."
+  },
+  {
+    "q": "Which one is not the different between assumptions and constraints?",
+    "o": [
+      "Assumptions are believed to be true, while constraints are true in nature.",
+      "Constraints are believed to be true, while assumptions are true in nature.",
+      "Assumptions are good for the project, while constraints are not good, most of the time.",
+      "If assumptions become false, it is bad news for the project. However, if constraints are false, it is good."
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 24"
+    ],
+    "explanation": "Giới hạn bắt buộc là constraint. Điều được tạm coi là đúng để lập kế hoạch là assumption và nên được ghi lại."
+  },
+  {
+    "q": "True or False: When it comes to projects, the emphasis is on strategic quality management. Quality is not an accident, quality is part of the plan, and quality is everyone's job.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 24"
+    ],
+    "explanation": "Chất lượng sản phẩm xét kết quả bàn giao. Quản lý chất lượng dự án xét quy trình, tiêu chuẩn và cách phát hiện hoặc phòng lỗi."
+  },
+  {
+    "q": "Given Tm is the most likely of the estimated duration of the activity, To is the optimistic value and Tp is the pessimistic one. The PERT (Program Evaluation and Review Technique) analysis calculates the expected activity duration (Te) using which of the weighted average of these three estimates?",
+    "o": [
+      "Te = (Tm + 4*To + Tp)/6",
+      "Te = (Tm + To + Tp)/3",
+      "Te = (To + 4*Tp + Tm)/6",
+      "Te = (Tp + 4*Tm + To)/6"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 25"
+    ],
+    "explanation": "PERT dùng trung bình có trọng số: (lạc quan + 4 × khả dĩ nhất + bi quan) / 6."
+  },
+  {
+    "q": "The best time to assign a project manager to a project is during:",
+    "o": [
+      "Initiating",
+      "Planning",
+      "Executing",
+      "Integration",
+      "Project selection"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 25"
+    ],
+    "explanation": "Project charter mở dự án ở giai đoạn khởi tạo. Nhà tài trợ phê duyệt, còn quản lý dự án lập các kế hoạch chi tiết sau khi được giao quyền."
+  },
+  {
+    "q": "True or False: Each person involved in the project should be assigned, but doesn't always need to know his or her role and responsibility",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 25"
+    ],
+    "explanation": "Nguồn lực gồm người, thiết bị và vật liệu. Kế hoạch nguồn lực cần nêu vai trò và cách phân công phù hợp."
+  },
+  {
+    "q": "Company procedures require the creation of a lessons learned register. Which of the following is the best use of lessons learned?",
+    "o": [
+      "Historical records for future projects",
+      "Planning record for the current project",
+      "Informing the team about what the project manager has done",
+      "Informing the team about the project management plan"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 25"
+    ],
+    "explanation": "Lessons learned lưu điều nên lặp lại hoặc cải thiện, để nhóm hiện tại và các dự án sau dùng được."
+  },
+  {
+    "q": "Different estimating techniques serve different purpose, which of the following statements are correct (choose 2 answers)?",
+    "o": [
+      "When activity duration or resource quantities are uncertain, use top-down estimating techniques.",
+      "When detail is available and accuracy is needed, use bottom-up estimating techniques.",
+      "When activity duration or resource quantities are uncertain, use bottom-up estimating techniques.",
+      "When detail is available and accuracy is needed, use top-down estimating techniques"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 25"
+    ],
+    "explanation": "Bottom-up ước tính từng phần nhỏ rồi cộng lại, chính xác hơn khi có đủ chi tiết. Top-down nhanh hơn khi thông tin còn hạn chế."
+  },
+  {
+    "q": "In a matrix-based organization:",
+    "o": [
+      "Team members are always assigned to the project full time",
+      "A project manager is not assigned to the team.",
+      "The project manager acts as manager of the team",
+      "The functional manager has stronger power than the project manager's power",
+      "The power of project manager and the power of managers of teams are depending on the organization's specific matrix type"
+    ],
+    "a": [
+      4
+    ],
+    "source": [
+      "PDF PMG201c · trang 25"
+    ],
+    "explanation": "Cơ cấu tổ chức quyết định quyền hạn và luồng báo cáo. Functional thiên về quản lý chức năng, projectized thiên về PM, matrix chia quyền."
+  },
+  {
+    "q": "A project is plagued by requested changes to the project charter. Who has the primary responsibility to decide if these changes are necessary?",
+    "o": [
+      "The project manager",
+      "The project team",
+      "The sponsor",
+      "The stakeholders"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 25"
+    ],
+    "explanation": "Project charter mở dự án ở giai đoạn khởi tạo. Nhà tài trợ phê duyệt, còn quản lý dự án lập các kế hoạch chi tiết sau khi được giao quyền."
+  },
+  {
+    "q": "True or False: Project Manager should consider using milestones for high level reporting.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 25"
+    ],
+    "explanation": "Milestone là điểm mốc quan trọng, thường không có thời lượng. Nó hữu ích khi báo cáo tiến độ ở mức cao."
+  },
+  {
+    "q": "Which one is NOT the approach to shorten your project schedule?",
+    "o": [
+      "Fast Tracking",
+      "Crashing",
+      "Reducing"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 25"
+    ],
+    "explanation": "Crashing thường bổ sung nguồn lực để rút ngắn lịch, còn fast tracking chồng lấp các hoạt động vốn làm nối tiếp."
+  },
+  {
+    "q": "A market demand, a business need, and a legal requirement are examples of",
+    "o": [
+      "Reasons to hire a project manager",
+      "Reasons projects are initiated",
+      "Reasons people or businesses become stakeholders",
+      "Reasons to sponsor a project"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 26"
+    ],
+    "explanation": "Nhu cầu thị trường, nhu cầu kinh doanh và yêu cầu pháp lý đều có thể khởi phát dự án."
+  },
+  {
+    "q": "Which organization structure can provide the most power for the project manager?",
+    "o": [
+      "Functional",
+      "Weak Matrix",
+      "Balanced Matrix",
+      "Strongest Matrix",
+      "Projectized",
+      "Medium Matrix"
+    ],
+    "a": [
+      4
+    ],
+    "source": [
+      "PDF PMG201c · trang 26"
+    ],
+    "explanation": "Cơ cấu tổ chức quyết định quyền hạn và luồng báo cáo. Functional thiên về quản lý chức năng, projectized thiên về PM, matrix chia quyền."
+  },
+  {
+    "q": "True or False: Each group of persons involved in the project should be assigned, and always needs to know their role and responsibility.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 26"
+    ],
+    "explanation": "Nguồn lực gồm người, thiết bị và vật liệu. Kế hoạch nguồn lực cần nêu vai trò và cách phân công phù hợp."
+  },
+  {
+    "q": "Which one is not the causes of scope creep?",
+    "o": [
+      "Poorly defined objectives",
+      "Lack of defined change control process",
+      "Changing stakeholder perspectives",
+      "Increased understanding of what is takes to get it done",
+      "Ability to say \"NO\""
+    ],
+    "a": [
+      4
+    ],
+    "source": [
+      "PDF PMG201c · trang 26"
+    ],
+    "explanation": "Từ chối yêu cầu bổ sung chưa được phê duyệt giúp kiểm soát phạm vi. Mục tiêu mơ hồ hoặc thiếu quy trình thay đổi dễ làm phạm vi phát sinh.",
+    "note": "Khóa PDF: Increased understanding of what is takes to get it done. Từ chối phần việc ngoài phạm vi hoặc yêu cầu phê duyệt chính thức giúp ngăn scope creep."
+  },
+  {
+    "q": "Lateral communication is NOT communication to/from:",
+    "o": [
+      "Your customers.",
+      "Your friends.",
+      "Your subordinates.",
+      "Your peers."
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 26",
+      "PDF PMG201c · trang 23"
+    ],
+    "explanation": "Giao tiếp hiệu quả đòi hỏi bên gửi diễn đạt rõ và bên nhận xác nhận hiểu đúng. Lateral là giao tiếp với người ngang cấp."
+  },
+  {
+    "q": "Your project had a team of which consists of yourself, a tester, five developers and a communicator. As the project is behind schedule so one more developer has been assigned to your team. How many communication channels on your team now?",
+    "o": [
+      "8",
+      "9",
+      "28",
+      "36"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 26"
+    ],
+    "explanation": "Có 9 người sau khi thêm thành viên, nên số kênh là 9 × 8 / 2 = 36."
+  },
+  {
+    "q": "True or False: The danger of estimating using the same parametric model is the no longer applicable of historical data.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 26"
+    ],
+    "explanation": "Parametric dùng quan hệ định lượng đã kiểm chứng, chẳng hạn đơn giá nhân khối lượng. Nếu dữ liệu không còn tương đồng, mô hình có thể sai."
+  },
+  {
+    "q": "Which item would most likely NOT be part of a basic communication plan.",
+    "o": [
+      "What they need to know.",
+      "The amount of their annual bonus.",
+      "With whom to communicate.",
+      "The best medium for the communication."
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 26"
+    ],
+    "explanation": "Kế hoạch giao tiếp chỉ rõ ai cần thông tin gì, khi nào và qua kênh nào. Chọn cách giúp bên nhận kịp hiểu và phản hồi."
+  },
+  {
+    "q": "To calculate late start (LS) of an activity, you will",
+    "o": [
+      "Take its late finish minus its estimated duration.",
+      "Take its early finish minus its estimated duration.",
+      "Take its early start plus its estimated duration.",
+      "Take its early start."
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 27"
+    ],
+    "explanation": "Late start bằng late finish trừ thời lượng: LS = LF − duration."
+  },
+  {
+    "q": "You have a project to build a new fence. The fence will form a square. Cash side is to take one day to build, and $1,000 has been budgeted per side. The sides are planned to be completed one after the other. Today is the end of day 3. Using the following project status chart to calculate project current PV:",
+    "o": [
+      "PV = $3.000",
+      "PV = $2.200",
+      "PV = $2,650",
+      "PV = $3.100",
+      "PV = $2,500",
+      "PV = $3,250"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 27"
+    ],
+    "explanation": "Cuối ngày 3, kế hoạch yêu cầu hoàn thành ba cạnh. PV = 3 × $1.000 = $3.000.",
+    "diagram": "assets/diagrams/diagram-7.png"
+  },
+  {
+    "q": "A project manager can defend against scope creep with a good____________!",
+    "o": [
+      "Procurement process",
+      "Change control process",
+      "Risk management plan",
+      "Project management plan"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 27"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "Your stakeholder register is your primary output and should at least contain:",
+    "o": [
+      "Job descriptions, identification information, and stakeholder classification",
+      "Assessment information, scope information, and stakeholder classification",
+      "Assessment information, identification information, and stakeholder classification",
+      "Assessment information, identification information, and risk classification"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 27"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "If \"review online modules\" needs to begin before \"develop online modules\" can finish, that is called a:",
+    "o": [
+      "Finish to start relationship.",
+      "Start to finish relationship.",
+      "Finish to finish relationship.",
+      "Start to start relationship."
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 27"
+    ],
+    "explanation": "Start-to-finish nghĩa là hoạt động sau chỉ có thể kết thúc sau khi hoạt động trước đã bắt đầu."
+  },
+  {
+    "q": "To manage a project effectively, work should be broken down into small pieces. Which of the following does not describe how far to decompose the work?",
+    "o": [
+      "Until it has a meaningful conclusion",
+      "Until it cannot be logically subdivided further",
+      "Until it can be done by one person",
+      "Until it can be realistically estimated"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 27"
+    ],
+    "explanation": "Phân rã cho đến khi gói công việc đủ rõ để ước tính, giao và kiểm soát. Quy tắc 8–80 chỉ là hướng dẫn thực hành."
+  },
+  {
+    "q": "What description defines Bottoms Up Estimating?",
+    "o": [
+      "A technique that analyzes activities on past projects and using them as a basis for estimating costs.",
+      "A technique that uses a mathematical model to estimate costs.",
+      "A technique that involves estimating the cost of individual work packages or individual schedule activities with the lowest level of detail."
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 27"
+    ],
+    "explanation": "Bottom-up ước tính từng phần nhỏ rồi cộng lại, chính xác hơn khi có đủ chi tiết. Top-down nhanh hơn khi thông tin còn hạn chế."
+  },
+  {
+    "q": "Which action is NOT part of scope management planning?",
+    "o": [
+      "Prepare a project scope statement based upon the project charter.",
+      "Enable the creation and maintenance of the project work breakdown structure (WBS)",
+      "Define how format verification and acceptance of the completed project deliverables will be accomplished.",
+      "Control how requests for changes to the project scope will be processed.",
+      "Define how to identify and manage triple constraints"
+    ],
+    "a": [
+      4
+    ],
+    "source": [
+      "PDF PMG201c · trang 27"
+    ],
+    "explanation": "Scope management plan nêu cách định nghĩa, xác nhận và kiểm soát phạm vi. Toàn bộ ba ràng buộc thuộc quản lý dự án tích hợp."
+  },
+  {
+    "q": "Which element should NOT be included in risk management plan?",
+    "o": [
+      "Budgeting",
+      "Timing",
+      "Roles and Responsibilities",
+      "Risk Register"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 28"
+    ],
+    "explanation": "Nhận diện rủi ro tạo và cập nhật risk register. Quá trình này tiếp diễn khi xuất hiện rủi ro hoặc thông tin mới."
+  },
+  {
+    "q": "An estimate created by looking at a similar project or activity and then adding or subtracting to or from the estimate based on the differences between the two is called:",
+    "o": [
+      "Parametric estimating",
+      "Analogous estimating",
+      "Bottom-up estimating",
+      "Exact estimating"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 28"
+    ],
+    "explanation": "Analogous dùng dự án tương tự làm mốc, điều chỉnh các khác biệt đã biết và nêu độ bất định nếu thông tin chưa đầy đủ."
+  },
+  {
+    "q": "The network diagram is the best tool for demonstrating:",
+    "o": [
+      "Schedule performance over time",
+      "Schedule variances",
+      "Resource requirements",
+      "The sequence of project activities"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 28"
+    ],
+    "explanation": "Sơ đồ mạng thể hiện trình tự và phụ thuộc giữa hoạt động. Dữ liệu thực tế so với baseline mới cho biết hiệu suất theo thời gian."
+  },
+  {
+    "q": "Which statement is not correct?",
+    "o": [
+      "Project scope is the work that needs to be accomplished to deliver a product, service, or result.",
+      "Product scope completion is measured against the product requirement.",
+      "Project scope completion is measured against the project management plan and specially the project scope statement, the work breakdown structure (WBS), and the WBS dictionary.",
+      "Product scope is the work that needs to be accomplished to complete a project"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 28"
+    ],
+    "explanation": "Product scope mô tả đặc tính sản phẩm. Project scope mô tả công việc để tạo ra sản phẩm."
+  },
+  {
+    "q": "True or False: The primary goal of project risk management is to maximize the likelihood and impact of negative events or threats and to minimize the likelihood and impact of positive events or opportunities.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 28"
+    ],
+    "explanation": "Rủi ro là bất định có thể có lợi hoặc có hại. Quản lý rủi ro giảm đe dọa và tăng khả năng hoặc tác động của cơ hội."
+  },
+  {
+    "q": "Which one is not the five engagement levels of stakeholders?",
+    "o": [
+      "Unaware",
+      "Resistant",
+      "Neutral",
+      "Supportive",
+      "Leading",
+      "Monitoring"
+    ],
+    "a": [
+      5
+    ],
+    "source": [
+      "PDF PMG201c · trang 28"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "When you and your team know that a positive risk has a high likelihood of occurring and it will be very beneficial if it does:",
+    "o": [
+      "You should not document the risk as it will not impact badly to your project.",
+      "You should develop a contingency plan and ask your management for contingency reserve.",
+      "You should transfer the risk to the vendor owned by your friend so he/she can earn the benefit.",
+      "You should develop the mitigation plan to reduce the probability of the risk happen."
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 29"
+    ],
+    "explanation": "Một cơ hội vẫn cần được ghi nhận và chuẩn bị. Phương án phù hợp trong các lựa chọn là lập kế hoạch dự phòng."
+  },
+  {
+    "q": "True or False: Risk management is one-time process. You need to plan for all possible risks at the project beginning and then follow defined actions to control those risks until they are closed or cancelled.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 29"
+    ],
+    "explanation": "Nhận diện rủi ro tạo và cập nhật risk register. Quá trình này tiếp diễn khi xuất hiện rủi ro hoặc thông tin mới."
+  },
+  {
+    "q": "True or False: Your role as the project manager during quality assurance is to work with a quality assurance manager who will create a test plan and test cases which will be used to test the product you are creating in order to prevent defects from reaching your customer.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 29"
+    ],
+    "explanation": "Chất lượng sản phẩm xét kết quả bàn giao. Quản lý chất lượng dự án xét quy trình, tiêu chuẩn và cách phát hiện hoặc phòng lỗi."
+  },
+  {
+    "q": "True or False: Your role as the project manager during quality assurance is to implement the quality management plan using the appropriate tools and techniques, in order to ensure that work is being performed according to required quality standards.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 29"
+    ],
+    "explanation": "Chất lượng sản phẩm xét kết quả bàn giao. Quản lý chất lượng dự án xét quy trình, tiêu chuẩn và cách phát hiện hoặc phòng lỗi."
+  },
+  {
+    "q": "Operational work is different from project work in that operational work is:",
+    "o": [
+      "Unique",
+      "Temporary",
+      "Ongoing and repetitive",
+      "A part of every project activity"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 29"
+    ],
+    "explanation": "Dự án có điểm bắt đầu và kết thúc để tạo kết quả riêng. Hoạt động vận hành là liên tục và lặp lại."
+  },
+  {
+    "q": "Should the Project Scope Statement document include?",
+    "o": [
+      "Acceptance criteria",
+      "Milestones",
+      "WBS (Work Breakdown Structure)",
+      "WBS Dictionary"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 29"
+    ],
+    "explanation": "Scope statement mô tả sản phẩm bàn giao, tiêu chí nghiệm thu và các phần loại trừ để xác định ranh giới công việc."
+  },
+  {
+    "q": "Which process group focuses on completing the requirements of the project?",
+    "o": [
+      "Initiating",
+      "Planning",
+      "Executing",
+      "Monitoring and controlling",
+      "Closing"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 29"
+    ],
+    "explanation": "Năm nhóm quy trình dự báo là Initiating, Planning, Executing, Monitoring and Controlling, Closing. Chúng có thể lặp và giao nhau."
+  },
+  {
+    "q": "True or False: Project Cost Management processes aim to help the project can be completed within the approved budget.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 29"
+    ],
+    "explanation": "Kế hoạch chi phí quy định cách ước tính, đo lường, báo cáo và kiểm soát ngân sách. RACI thuộc phân công trách nhiệm."
+  },
+  {
+    "q": "As discussed in the preceding lesson, The PMBOK® Guide describes 10 Project Management Knowledge Areas. Identify 3 out of the 10:",
+    "o": [
+      "Contracts, Process, Risk",
+      "Cost, Scope, Time",
+      "Cost, Integration, Process",
+      "Quality, Process, Scope"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 30"
+    ],
+    "explanation": "Phạm vi, thời gian và chi phí ràng buộc lẫn nhau. Thay đổi một mặt có thể buộc điều chỉnh các mặt còn lại."
+  },
+  {
+    "q": "All the following are characteristics of a project EXCEPT:",
+    "o": [
+      "It is temporary",
+      "It has a definite beginning and end",
+      "It has interrelated activities",
+      "It repeats itself every month (\" It repeats itself every month\" implies that the whole project repeats every month. Generally, the only things that might repeat in a project are some activities. The whole project does not repeat.)"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 30"
+    ],
+    "explanation": "Dự án có điểm bắt đầu và kết thúc để tạo kết quả riêng. Hoạt động vận hành là liên tục và lặp lại."
+  },
+  {
+    "q": "In a functional organization:",
+    "o": [
+      "Team members are never assigned to the project full time.",
+      "A project manager is not assigned to the team.",
+      "The project manager acts as manager of the team.",
+      "The functional manager has stronger power than the project manager's power."
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 30"
+    ],
+    "explanation": "Cơ cấu tổ chức quyết định quyền hạn và luồng báo cáo. Functional thiên về quản lý chức năng, projectized thiên về PM, matrix chia quyền."
+  },
+  {
+    "q": "True or False: Scope creep represents the situation that the changes are made with the proper process and authority.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 30"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "A company has been awarded a software development project which requires the development team to work at the client's office. The client has assigned each developer a cubicle from which to perform their work. During a daily standup meeting, a developer states that the team members are too isolated and colocating the team in a war room would increase productivity and quality. What should the project manager do first?",
+    "o": [
+      "Explain to the team that colocation would impede productivity due to the inevitable distractions",
+      "Explain to the team that a war room was not specified in the contract",
+      "Negotiate with the client to make a war room available to the team",
+      "Capture a description of the developer's concern in the issue log"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 30"
+    ],
+    "explanation": "Một vấn đề hoặc mối lo cụ thể đang cản trở công việc nên được ghi vào issue log để theo dõi xử lý."
+  },
+  {
+    "q": "A dashboard viewable by all project stakeholders displays various statuses using the industry standard of red, yellow, and green colors. Throughout project execution, to meet the needs of the project and some of the project stakeholders, the project manager has been adding more colors to reflect additional statuses. This situation has created confusion among some of the stakeholders over the status naming conventions and meanings. What should the project manager do?",
+    "o": [
+      "Revert the status to an industry standard of red, yellow, green",
+      "Explain the meaning of the new statuses to the stakeholders",
+      "Remove statuses from the dashboard to avoid confusion",
+      "Add a simpler status for the stakeholders who are confused"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 30"
+    ],
+    "explanation": "Giao tiếp hiệu quả đòi hỏi bên gửi diễn đạt rõ và bên nhận xác nhận hiểu đúng. Lateral là giao tiếp với người ngang cấp."
+  },
+  {
+    "q": "A good change process will:",
+    "o": [
+      "Require the same level of approval for all changes.",
+      "Allow the project manager to approve all changes.",
+      "Have change thresholds that are appropriate for the type of change.",
+      "Be very complex in order to discourage changes."
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 30"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "A key stakeholder has been resistant to the project's objectives, and the support of this stakeholder is vital to the success of the project. The project manager has employed various engagement strategies which have been ineffective and needs to determine the underlying reason that stakeholder engagement is not having the planned effect. What should the project manager do next?",
+    "o": [
+      "Develop a stakeholder engagement assessment matrix",
+      "Conduct data analysis",
+      "Submit a change request to update the stakeholder engagement plan",
+      "Perform an alternatives analysis"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 31"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "A project is underway to construct a 50 story office building. With construction nearly complete, a government inspector has issued a stop order because one of the cranes failed inspection. The schedule reserves are inadequate to cover the resulting delay from the unavailability of the key resource. What should the project manager do next?",
+    "o": [
+      "Update the resource management plan",
+      "Submit a change request to update the schedule baseline",
+      "Submit a change request to update the cost baseline",
+      "Terminate the project since the project objectives cannot be met"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 31"
+    ],
+    "explanation": "Đánh giá tác động và xử lý thay đổi qua quy trình phê duyệt phù hợp. Phạm vi tăng mà thiếu kiểm soát có thể kéo theo chậm tiến độ và vượt chi phí."
+  },
+  {
+    "q": "You are managing a software upgrade project for your company. Your project sponsor has a great deal of authority regarding project decisions, but you recently discovered that he doesn't have much interest in your project. To complete the project successfully, you need your project sponsor's continuous support. What stakeholder management strategy should you use with your project sponsor?",
+    "o": [
+      "Keep the sponsor satisfied",
+      "Manage the sponsor closely",
+      "Monitor the sponsor's actions",
+      "Keep the sponsor informed"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 31"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "You are managing the development of a new smartphone in an extremely competitive market. You are planning the must-have features of the smartphone in detail so that work can begin and the product can be released to the market as early as possible. The future features are unknown at the moment and will depend on what the competitors release. You will plan these features in greater detail later on. As you and your team create the work breakdown structure (WBS), what will you use to indicate the future features?",
+    "o": [
+      "Control accounts",
+      "Rolling wave planning",
+      "Work packages",
+      "Planning packages"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 31"
+    ],
+    "explanation": "Planning package là phần công việc đã biết trong cấu trúc kiểm soát nhưng chưa đủ chi tiết để tách thành work package."
+  },
+  {
+    "q": "You are part of a cross-functional organizational development team, piloting an adaptive approach to project management in an organization that has traditionally used a predictive approach. You realize that you have to tailor the template of the schedule management plan. Which of the following components of the template are you likely to tailor the most?",
+    "o": [
+      "The rules of performance measurement, the summary milestones, and the key deliverables",
+      "The organizational procedures links, the units of measure, and the project organization charts",
+      "The schedule model development, the release and iteration length, and the reporting formats",
+      "The project schedule model maintenance, the level of accuracy, and the level of precision"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 31"
+    ],
+    "explanation": "Với cách tiếp cận thích ứng, kế hoạch lịch cần mô tả mô hình lập lịch và nhịp release hoặc iteration."
+  },
+  {
+    "q": "You are part of the project team designing a new type of subway car. You have completed the last work package for the braking system; however, you are not sure what the acceptance criteria are for this particular work package. Where can you find that information?",
+    "o": [
+      "The project management plan",
+      "The project scope statement",
+      "The requirements documentation",
+      "The WBS dictionary"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 32"
+    ],
+    "explanation": "WBS dictionary mô tả chi tiết mỗi work package để nhóm biết công việc, tiêu chí và phạm vi được giao."
+  },
+  {
+    "q": "You are planning a project to construct a luxury condominium complex that will include jacuzzi tubs among its numerous features. Due to technical constraints, it has been decided to eliminate the jacuzzi tubs from the final project requirements. You document the jacuzzi tubs as an explicit scope exclusion in the project scope statement as well as update the requirements documentation to reflect this change. What should you do next?",
+    "o": [
+      "Reflect the scope exclusion in the requirements traceability matrix",
+      "Document the status of the change in the change log",
+      "Record the elimination of the jacuzzi tubs as an issue in the issue log",
+      "Capture the exclusion of the jacuzzi tubs in the exclusion register"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 32"
+    ],
+    "explanation": "Đã cập nhật mô tả phạm vi và hồ sơ yêu cầu, nên tiếp theo cần đồng bộ liên kết và trạng thái yêu cầu trong traceability matrix."
+  },
+  {
+    "q": "You are preparing an estimate of the cost for an IT system expansion for a new branch office location. It is a very similar to the IT system expansion undertaken for a branch office that opened six months ago. Which technique might you use if you are pushed for a quick estimate?",
+    "o": [
+      "Bottoms up",
+      "Parametric",
+      "Probabilistic",
+      "Analogous"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 32"
+    ],
+    "explanation": "Analogous dùng dự án tương tự làm mốc, điều chỉnh các khác biệt đã biết và nêu độ bất định nếu thông tin chưa đầy đủ."
+  },
+  {
+    "q": "You are the project manager for the construction of a new thin-crust pizza vending machine. You take all the information gathered in the project management plan to date and begin to develop a project schedule. When you reach the activity labeled as 6.5.3, you are unsure if a refrigeration specialist is needed for the installation of the cooling mechanism for the pizza dough. What project document would you reference in order to get information on the resources required for installing the cooling mechanism?",
+    "o": [
+      "Resource calendar",
+      "Resource management plan",
+      "Activity attributes",
+      "Procurement management plan"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 32"
+    ],
+    "explanation": "Activity attributes bổ sung dữ liệu quản lý cho mỗi hoạt động, chẳng hạn tiền nhiệm, kế nhiệm và ràng buộc."
+  },
+  {
+    "q": "You are working with your team on estimating how much time each activity will take. One of the documents you are using contains information on categories of labor, material, and equipment required to complete your project. You are also interested to see skill levels of your labor, any certifications required, and grade levels of your supplies. Which of the following documents would you primarily refer to for this purpose?",
+    "o": [
+      "Resource breakdown structure",
+      "Organizational breakdown structure",
+      "Work breakdown structure",
+      "Risk breakdown structure"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 32"
+    ],
+    "explanation": "Nguồn lực gồm người, thiết bị và vật liệu. Kế hoạch nguồn lực cần nêu vai trò và cách phân công phù hợp."
+  },
+  {
+    "q": "You have a stakeholder on your project who has a reputation as being very difficult. He dislikes change and argues against any suggested updates to the way in which his department does their work. The project you are leading is going to significantly impact at least two processes used by his team. Which do you think is the best response to the situation?",
+    "o": [
+      "Seek him out and begin to open communications with him about what is changing and why.",
+      "Start the project when you know he's out of town and send him a meeting invite to cover your tracks.",
+      "Ignore him and start the project without him. You will include him when you absolutely have to."
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 32"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "You have completed a nine-month project, and you are in the closing stage. The project completed on time and under budget and everyone in your department has congratulated you on your achievement. The vice president of your company heard about the success of your project and wants a summary overview of project performance so that he can talk about your success at the next board meeting. What should you provide to him?",
+    "o": [
+      "Lessons learned repository",
+      "Project closure documents",
+      "Final lessons learned register",
+      "Final report"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 33"
+    ],
+    "explanation": "Kết thúc dự án gồm hoàn tất bàn giao, lập báo cáo cuối và lưu hồ sơ hoặc bài học."
+  },
+  {
+    "q": "You have just taken over a project to overhaul the company's telecommunications network. During your first week, you determine that the engineers spend at least 80% of their time responding to unexpected requests for information from different project stakeholders. Because of these interruptions, your engineers cannot focus on their assigned project activities, which is resulting in frequent network outages. What should you do first?",
+    "o": [
+      "Immediately tell the engineers to stop responding to unexpected requests since it is not their responsibility",
+      "Push the engineers to respond to all the requests faster so that they can perform their assigned project activities",
+      "Ask the engineers to forward all stakeholder inquiries to you so that they can focus on their originally planned tasks",
+      "Review the communications management plan to understand how stakeholder requests should be handled"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 33"
+    ],
+    "explanation": "Kế hoạch giao tiếp chỉ rõ ai cần thông tin gì, khi nào và qua kênh nào. Chọn cách giúp bên nhận kịp hiểu và phản hồi."
+  },
+  {
+    "q": "You have recently been assigned to lead a project that is halfway into execution. The project has many stakeholders, and you are trying to determine how to engage them effectively. Which of the following will best help you in this effort?",
+    "o": [
+      "Project management plan",
+      "Project charter",
+      "Work performance reports",
+      "Procurement documents"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 33"
+    ],
+    "explanation": "Project management plan tích hợp các kế hoạch thành phần và baseline để hướng dẫn thực hiện, kiểm soát và kết thúc dự án."
+  },
+  {
+    "q": "You work with your team to sequence activities on the project you are leading. You are looking for the factors, constraints, and potential dependencies among project activities that can influence the way activities are sequenced, as well as help you understand the relationship between activities and the need for leads and lags. Where could you find this information?",
+    "o": [
+      "Basis of estimates",
+      "Work breakdown structure",
+      "Assumption log",
+      "Project schedule"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 33"
+    ],
+    "explanation": "Giới hạn bắt buộc là constraint. Điều được tạm coi là đúng để lập kế hoạch là assumption và nên được ghi lại."
+  },
+  {
+    "q": "Your boss is giving you a rough outline of the scope, constraints, and risks involved in a prospective client's project. The project is highly similar to another project you are currently closing. The sponsor wants to know how long this project would take your team to complete. You think your team may need two months, but what should your answer be?",
+    "o": [
+      "\"Let me run some numbers in a simulation, and get back to you tomorrow.\"",
+      "\"Give us two months. We will knock it out just like the project that we are closing now.\"",
+      "\"If it truly resembles this project we are closing, it could be six to ten weeks.\"",
+      "\"Considering the uncertainty in scope, I estimate three months.\""
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 33"
+    ],
+    "explanation": "Analogous dùng dự án tương tự làm mốc, điều chỉnh các khác biệt đã biết và nêu độ bất định nếu thông tin chưa đầy đủ."
+  },
+  {
+    "q": "Your company has just been awarded the contract for an important research project. The CEO of your company has asked you, as the project manager, to create the project charter and send it to her so that she can review and approve it. To create the project charter, you need the project's statement of work (SOW). What should you do?",
+    "o": [
+      "Create the SOW yourself since you are the project manager",
+      "Look for the SOW in your organizational process assets (OPAs)",
+      "Ask your customer to provide you with the SOW",
+      "Ask your CEO to provide you with the SOW"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 34"
+    ],
+    "explanation": "Project charter mở dự án ở giai đoạn khởi tạo. Nhà tài trợ phê duyệt, còn quản lý dự án lập các kế hoạch chi tiết sau khi được giao quyền."
+  },
+  {
+    "q": "Your company was recently awarded a software development project, and you have just completed the scope management plan. The sponsor reviews the plan and states that the client specified the use of Scrum, while the plan indicates a waterfall approach. Which component of the project management plan did you most likely overlook while developing the scope management plan?",
+    "o": [
+      "Project life cycle description",
+      "Development approach",
+      "Requirements management plan",
+      "The contract with the client"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 34"
+    ],
+    "explanation": "Development approach ghi cách phát triển sản phẩm, chẳng hạn Scrum thích ứng hoặc waterfall dự báo."
+  },
+  {
+    "q": "Your risk report shows that project risk exposure overall has grown close to a negative threshold. Before the next regular meeting, you ask risk owners to present any risks and opportunities that may affect short-term activities. In the meeting, it becomes clear that risk owners from less engaged departments did not implement some of the previously approved responses. What should you do now to reduce risk exposure?",
+    "o": [
+      "Submit a change request to exploit an opportunity that potentially makes up for the undone risk responses",
+      "Privately confront the risk owners with the issue and collaborate to remove any impediments to the risk responses",
+      "Reassign the risk ownership to team members who are in departments that are more engaged in the project",
+      "Escalate the issue by calling a meeting with the risk owners and their managers to discuss disciplinary measures"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 34"
+    ],
+    "explanation": "Nhận diện rủi ro tạo và cập nhật risk register. Quá trình này tiếp diễn khi xuất hiện rủi ro hoặc thông tin mới."
+  },
+  {
+    "q": "The Brazos rail route has a 60% chance of a net gain of $2 billion and a 40% chance of a net loss of $1 billion. What is its expected monetary value?",
+    "o": [
+      "1.6 billion",
+      "-2 billion",
+      "0.8 billion",
+      "10.8 billion"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 34"
+    ],
+    "explanation": "EMV = 0,60 × $2 tỷ + 0,40 × (−$1 tỷ) = $0,8 tỷ.",
+    "note": "PDF nhắc đến cây quyết định nhưng không có số liệu đi kèm. Ví dụ được thay bằng dữ liệu minh họa có cùng kết quả với khóa."
+  },
+  {
+    "q": "To calculate early finish (EF) of an activity, you will",
+    "o": [
+      "Take its early start plus its estimated duration.",
+      "Take its late start plus its estimated duration.",
+      "Take its late finish minus its estimated duration.",
+      "Take its late finish."
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 34"
+    ],
+    "explanation": "Early finish bằng early start cộng thời lượng: EF = ES + duration."
+  },
+  {
+    "q": "In a project schedule, the sequence of activities which cannot be delayed during the course of the project without extending the project end date is referred to as the:",
+    "o": [
+      "Critical path",
+      "Schedule baseline",
+      "Slack line",
+      "Action plan"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 34"
+    ],
+    "explanation": "Forward pass tính mốc sớm; backward pass tính mốc muộn. Ở quan hệ finish-to-start, LF là LS sớm nhất của các công việc kế tiếp."
+  },
+  {
+    "q": "Once the logic of a network is laid out, the project manager will conduct a forward pass and a backward pass through the network. This will provide information regarding ___ and will identify the___.",
+    "o": [
+      "Resource shortages, high risk activities",
+      "The total duration of the project, critical path",
+      "The slack for each activity, high risk activities",
+      "The high risk activities, non-critical path"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 35"
+    ],
+    "explanation": "Forward pass tính mốc sớm; backward pass tính mốc muộn. Ở quan hệ finish-to-start, LF là LS sớm nhất của các công việc kế tiếp."
+  },
+  {
+    "q": "The discipline of quality management complements the discipline of project management. Both recognize the importance of:",
+    "o": [
+      "Customer satisfaction, prevention over inspection, continuous improvement, and management responsibility",
+      "Company satisfaction, prevention over inspection, continuous improvement, and management responsibility",
+      "Customer satisfaction, prevention over inspection, continuous improvement, and project manager's responsibility",
+      "Customer satisfaction, inspection over prevention, continuous improvement, and management responsibility",
+      "Customer satisfaction, prevention over inspection, continuous improvement, and project team responsibility",
+      "Customer satisfaction, inspection over prevention, continuous improvement, and project team responsibility"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 35"
+    ],
+    "explanation": "Các nguyên tắc được hỏi là hướng tới sự hài lòng của khách hàng, phòng ngừa, cải tiến liên tục và trách nhiệm quản lý."
+  },
+  {
+    "q": "Who should take the most responsibility for clear and effective communication?",
+    "o": [
+      "The Communications Manager",
+      "The receiver",
+      "The sender and the receiver",
+      "The sender"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 35"
+    ],
+    "explanation": "Giao tiếp hiệu quả đòi hỏi bên gửi diễn đạt rõ và bên nhận xác nhận hiểu đúng. Lateral là giao tiếp với người ngang cấp."
+  },
+  {
+    "q": "During status review meetings to evaluate project performance and progress, which tool or technique is NOT preferred to use?",
+    "o": [
+      "Variance analysis",
+      "Trend analysis",
+      "Earned Value Management (EVM)",
+      "Requirement analysis"
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 35"
+    ],
+    "explanation": "So sánh hiệu suất thực tế với baseline và ngưỡng sai lệch để quyết định có cần xử lý. Kết quả cần được báo cáo cho bên liên quan."
+  },
+  {
+    "q": "True or False: When you choose to transfer your project risk to a third party, it will definitely rise to secondary risk.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 35"
+    ],
+    "explanation": "Accept chấp nhận rủi ro, có thể kèm dự phòng. Transfer chuyển trách nhiệm xử lý, mitigate giảm đe dọa, exploit tìm cách bảo đảm cơ hội xảy ra."
+  },
+  {
+    "q": "Who is the stakeholder that will ultimately use the product or service you are creating?",
+    "o": [
+      "Project Team",
+      "Project Manager",
+      "Customer/User",
+      "Sponsor"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 35"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "A new project manager has asked you for advice on creating a work breakdown structure. After you explain the process to her, she asks you what software she should use to create the WBS and what she should do with it when it is completed. You might respond that the picture is not the most valuable result of creating a WBS. The most valuable result of a WBS is:",
+    "o": [
+      "A Gant chart",
+      "Team buy-in",
+      "Activities",
+      "A list of risks"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 35"
+    ],
+    "explanation": "WBS cho nhóm cơ sở để xác định và lập lịch các hoạt động cần thực hiện, thay vì chỉ tạo một hình minh họa."
+  },
+  {
+    "q": "A project manager may use ____ to make sure the team members clearly know what is included in each of their work packages",
+    "o": [
+      "The project scope statement",
+      "The product scope",
+      "The WBS dictionary",
+      "The WBS"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 36"
+    ],
+    "explanation": "WBS dictionary mô tả chi tiết mỗi work package để nhóm biết công việc, tiêu chí và phạm vi được giao."
+  },
+  {
+    "q": "Your team member informs you that the test system must be refreshed with your test data before testing can begin. This dependency is:",
+    "o": [
+      "Discretionary",
+      "Internal",
+      "Mandatory",
+      "External"
+    ],
+    "a": [
+      2
+    ],
+    "source": [
+      "PDF PMG201c · trang 36"
+    ],
+    "explanation": "Tên quan hệ cho biết sự kiện ràng buộc ở hoạt động trước và sau. FS là kết thúc trước khi bắt đầu; FF là kết thúc trước khi kết thúc."
+  },
+  {
+    "q": "True or False: The critical path is made up by all zero float activities (activities have floats equal to zero) in the project network diagram.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 36"
+    ],
+    "explanation": "Trong mô hình CPM đơn giản của bài, các hoạt động trên đường găng có total float bằng 0. Ràng buộc lịch đặc biệt có thể làm phát sinh ngoại lệ."
+  },
+  {
+    "q": "True or False: The Fast Tracking is the approach to add more resources (labor, overtime, etc.) into the activities to reduce their durations.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 36"
+    ],
+    "explanation": "Crashing thường bổ sung nguồn lực để rút ngắn lịch, còn fast tracking chồng lấp các hoạt động vốn làm nối tiếp."
+  },
+  {
+    "q": "A team member tells you that her work is too creative to provide you with a fixed single estimate for the activity. You both decide to use the average labor hours (from past, similar projects) to develop a prototype. This is an example of which of the following?",
+    "o": [
+      "Parametric estimating",
+      "Three-point estimating",
+      "Analogous estimating",
+      "One-point estimating"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 36"
+    ],
+    "explanation": "Parametric dùng quan hệ định lượng đã kiểm chứng, chẳng hạn đơn giá nhân khối lượng. Nếu dữ liệu không còn tương đồng, mô hình có thể sai."
+  },
+  {
+    "q": "True or False: Earned value integrates schedule, budget and quality and uses monetary values to assess project status.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 36"
+    ],
+    "explanation": "Earned value đối chiếu phạm vi, tiến độ và chi phí. CPI = EV/AC; SPI = EV/PV. Chỉ số dưới 1 cho thấy hiệu suất thấp hơn chuẩn."
+  },
+  {
+    "q": "Which one is the correct matching of communication methods and the explanations? Communication methods: (1) Interactive (2) Push (3) Pull Explanations: ( a) Between two or more parties and multidirectional; the most efficient way to ensure common understanding. ( b) Sent to recipients; does not ensure it was actually received and understood. ( c) Recipients must access the information; works for large amounts of information or large audiences, each recipient accesses at their own discretion.",
+    "o": [
+      "(1)&(a), (2) &(b), (3)&(c)",
+      "(1)&(a), (2) &(c), (3) &(b)",
+      "(1)&(b), (2) &(c), (3)&(a)",
+      "(1)&(b), (2)&(a), (3)&(c)",
+      "(1)&(c), (2)&(a), (3)&(b)",
+      "(1)&(c), (2) & (b), (3) &(a)"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 36"
+    ],
+    "explanation": "Interactive là trao đổi hai chiều hoặc đa chiều; push gửi thông tin; pull để người nhận chủ động truy cập."
+  },
+  {
+    "q": "During a risk brainstorming session, a team member identifies a risk. This particular risk does not seem to belong to any of the categories in you Risk Breakdown Structure (RBS). How should you respond?",
+    "o": [
+      "Chastise him for making up risks which cannot exist because there is not a category for such risks.",
+      "Ignore him and move on to another risk identified by a different team member.",
+      "Thank him for his work, but inform him that the risk cannot be included because it does not fit any of the categories defined in the RBS.",
+      "Record the list in the risk register, discuss potential responses and make a note to update the RBS."
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 37"
+    ],
+    "explanation": "Nhận diện rủi ro tạo và cập nhật risk register. Quá trình này tiếp diễn khi xuất hiện rủi ro hoặc thông tin mới."
+  },
+  {
+    "q": "Who might not be your project's stakeholders?",
+    "o": [
+      "Project team members",
+      "Project management team",
+      "Customer/User",
+      "Performing organizations",
+      "Sponsor",
+      "People that are not impacted by your project"
+    ],
+    "a": [
+      5
+    ],
+    "source": [
+      "PDF PMG201c · trang 37",
+      "PDF PMG201c · trang 28"
+    ],
+    "explanation": "Phân tích bên liên quan theo quyền lực, mức quan tâm, ảnh hưởng và mức tham gia để chọn cách trao đổi phù hợp."
+  },
+  {
+    "q": "True or False: The sender is responsible to provide feedback to acknowledge that the sent message has been received and understood. The receiver is responsible to make sure the sent message is clear, complete, and appropriate.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 37"
+    ],
+    "explanation": "Bên gửi chịu trách nhiệm về sự rõ ràng của thông điệp. Bên nhận xác nhận rằng mình đã nhận và hiểu thông tin.",
+    "note": "Khóa PDF: True. Câu đã đảo vai trò. Bên gửi diễn đạt rõ, bên nhận xác nhận đã nhận và hiểu."
+  },
+  {
+    "q": "Which one of these should be the view of conflict?",
+    "o": [
+      "Caused by troublemakers",
+      "Often beneficial",
+      "Should be avoided",
+      "Must be suppressed"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 37"
+    ],
+    "explanation": "Xung đột có thể xuất hiện tự nhiên và dẫn đến kết quả tốt nếu xử lý đúng. Các cách thường gặp gồm hợp tác, thỏa hiệp, hòa giải, ép buộc và tránh né."
+  },
+  {
+    "q": "Use the Power/Interest Grid. How should a project manager engage a stakeholder with high power and low interest?",
+    "o": [
+      "Monitor",
+      "Keep satisfied",
+      "Manage closely",
+      "Keep informed"
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 37"
+    ],
+    "explanation": "High power nhưng low interest cần giữ hài lòng bằng cập nhật phù hợp, tránh gửi quá nhiều chi tiết."
+  },
+  {
+    "q": "True or False: If \"develop online modules\" needs to finish before \"review online modules\" can finish, that is called a finish to finish relationship.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 37",
+      "PDF PMG201c · trang 9"
+    ],
+    "explanation": "Tên quan hệ cho biết sự kiện ràng buộc ở hoạt động trước và sau. FS là kết thúc trước khi bắt đầu; FF là kết thúc trước khi kết thúc."
+  },
+  {
+    "q": "We discussed three types of matrix organizations, the not mentioned one is:",
+    "o": [
+      "Medium Matrix",
+      "Weak Matrix",
+      "Balanced Matrix",
+      "Strong Matrix"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 38"
+    ],
+    "explanation": "Cơ cấu tổ chức quyết định quyền hạn và luồng báo cáo. Functional thiên về quản lý chức năng, projectized thiên về PM, matrix chia quyền."
+  },
+  {
+    "q": "True or False: When creating the WBS of the project, Project Manager decided to not include his management tasks into WBS as those tasks will be done by him and he knows well what he has to do in the project.",
+    "o": [
+      "False",
+      "True"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 38"
+    ],
+    "explanation": "WBS phân rã toàn bộ công việc theo sản phẩm bàn giao, kể cả quản lý dự án, để nhóm thống nhất phạm vi và lập kế hoạch chi tiết."
+  },
+  {
+    "q": "True or False: Using top-down estimating techniques when activity durations or resource quantities are uncertain.",
+    "o": [
+      "True",
+      "False (- detail is available and accuracy needed = bottom-up - uncertain = top-down)"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 38"
+    ],
+    "explanation": "Bottom-up ước tính từng phần nhỏ rồi cộng lại, chính xác hơn khi có đủ chi tiết. Top-down nhanh hơn khi thông tin còn hạn chế."
+  },
+  {
+    "q": "True or False: The term resources refers to not only people, it also includes money or materials or equipment.",
+    "o": [
+      "True",
+      "False"
+    ],
+    "a": [
+      0
+    ],
+    "source": [
+      "PDF PMG201c · trang 38",
+      "PDF PMG201c · trang 17"
+    ],
+    "explanation": "Nguồn lực gồm người, thiết bị và vật liệu. Kế hoạch nguồn lực cần nêu vai trò và cách phân công phù hợp."
+  },
+  {
+    "q": "If the response you choose is to exploit a risk this means that:",
+    "o": [
+      "You actively do not consider the risk but establish contingency plan.",
+      "You add steps to your plans to make certain the opportunity is captured.",
+      "You change your plan so that another party will be responsible for a partial amount of ownership of the opportunity.",
+      "You create your plan to increase the probability and/or the impact of the opportunity."
+    ],
+    "a": [
+      1
+    ],
+    "source": [
+      "PDF PMG201c · trang 38"
+    ],
+    "explanation": "Accept chấp nhận rủi ro, có thể kèm dự phòng. Transfer chuyển trách nhiệm xử lý, mitigate giảm đe dọa, exploit tìm cách bảo đảm cơ hội xảy ra."
+  },
+  {
+    "q": "You and your team have identified a risk that is a threat to your ability to successfully meet project objectives. The risk involves team members from your company performing work which requires training, certification, and many hours of experience. You have one newly certified team member and others who are still in training. Which do you think is your best response to this risk?",
+    "o": [
+      "Acknowledge your lack of expertise and set aside some contingency reserve to cover the risk.",
+      "Change the scope of the project so that this type of work is excluded and introduce a new risk, that of an unhappy sponsor.",
+      "Let the team do the work and see what happen, do not prepare any other response.",
+      "You have budget to hire external resources and there is a vendor you can hire who specialized in this type of work, hire them."
+    ],
+    "a": [
+      3
+    ],
+    "source": [
+      "PDF PMG201c · trang 38"
+    ],
+    "explanation": "Accept chấp nhận rủi ro, có thể kèm dự phòng. Transfer chuyển trách nhiệm xử lý, mitigate giảm đe dọa, exploit tìm cách bảo đảm cơ hội xảy ra."
+  }
+]
