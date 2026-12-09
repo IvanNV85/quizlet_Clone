@@ -12,9 +12,10 @@ import {
 } from './utils/storage';
 import { exportSetToJson, parseImportedJson } from './utils/importExport';
 import Header from './components/Header';
+import Sidebar from './components/Sidebar';
 import LibraryView from './components/LibraryView';
+import SetOverview from './components/SetOverview';
 import SetEditor from './components/SetEditor';
-import SetupCard from './components/SetupCard';
 import ProgressBar from './components/ProgressBar';
 import QuestionCard from './components/QuestionCard';
 import Controls from './components/Controls';
@@ -61,10 +62,15 @@ export default function App() {
   const [activeView, setActiveView] = useState(() => {
     const savedId = loadActiveSetId();
     const initialSets = loadSets();
-    return savedId && initialSets.some((s) => s.id === savedId) ? 'study' : 'library';
+    return savedId && initialSets.some((s) => s.id === savedId) ? 'set-overview' : 'library';
   });
   const [editingSet, setEditingSet] = useState(null);
   const [progressVersion, setProgressVersion] = useState(0);
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 900 : true
+  );
+  const [homeSection, setHomeSection] = useState('home');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const activeSet = useMemo(
     () => sets.find((s) => s.id === activeSetId) || null,
@@ -82,7 +88,6 @@ export default function App() {
   );
 
   const [mode, setMode] = useState('learn');
-  const [started, setStarted] = useState(false);
   const [shuffleQuestions, setShuffleQuestions] = useState(false);
   const [shuffleAnswers, setShuffleAnswers] = useState(false);
   const [starredOnly, setStarredOnly] = useState(false);
@@ -129,7 +134,6 @@ export default function App() {
     const s = saved.session;
     if (s && Array.isArray(s.round) && s.round.length > 0 && s.round.every((q) => q >= 0 && q < total)) {
       setMode(s.mode === 'flash' ? 'flash' : 'learn');
-      setStarted(Boolean(s.started));
       setShuffleQuestions(Boolean(s.shuffleQuestions));
       setShuffleAnswers(Boolean(s.shuffleAnswers));
       setStarredOnly(Boolean(s.starredOnly));
@@ -144,7 +148,6 @@ export default function App() {
     } else {
       const defaultOrder = studyCards.map((_, i) => i);
       setMode('learn');
-      setStarted(false);
       setShuffleQuestions(false);
       setShuffleAnswers(false);
       setStarredOnly(false);
@@ -170,7 +173,7 @@ export default function App() {
       starredIds: [...starredIds],
       session: {
         mode,
-        started,
+        started: true,
         shuffleQuestions,
         shuffleAnswers,
         starredOnly,
@@ -189,7 +192,6 @@ export default function App() {
     masteredIds,
     starredIds,
     mode,
-    started,
     shuffleQuestions,
     shuffleAnswers,
     starredOnly,
@@ -209,7 +211,6 @@ export default function App() {
   );
 
   const isLearn = mode === 'learn';
-  const configuring = isLearn && !started;
   const flashQuestions = useMemo(() => {
     if (!starredOnly || starredIds.size === 0) return allQuestions;
     const filtered = allQuestions.filter((qIdx) => starredIds.has(studyCards[qIdx]?.id));
@@ -238,7 +239,7 @@ export default function App() {
     clearPendingTimer();
     setActiveSetId(setId);
     saveActiveSetId(setId);
-    setActiveView('study');
+    setActiveView('set-overview');
   };
 
   const handleBackToLibrary = () => {
@@ -292,24 +293,19 @@ export default function App() {
     setFlipped(false);
   };
 
-  const handleStart = () => {
-    clearPendingTimer();
-    let pool = allQuestions;
-    if (starredOnly && starredIds.size > 0) {
-      const starredPool = allQuestions.filter((qIdx) => starredIds.has(studyCards[qIdx]?.id));
-      if (starredPool.length > 0) pool = starredPool;
-    }
+  const handleToggleStarById = (cardId) => {
+    if (!cardId) return;
+    setStarredIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(cardId)) next.delete(cardId);
+      else next.add(cardId);
+      return next;
+    });
+  };
 
-    setRound(shuffleQuestions ? shuffled(pool) : pool);
-    setAnswerOrders(
-      shuffleAnswers ? studyCards.map((q) => shuffled(q.o.map((_, i) => i))) : []
-    );
-    setResults(new Map());
-    setSelections(new Map());
-    setReview(false);
-    setIndex(0);
-    setStarted(true);
-    requestAnimationFrame(() => questionRef.current?.focus());
+  const handleToggleStar = () => {
+    if (!item) return;
+    handleToggleStarById(item.id);
   };
 
   const handleResetProgress = () => {
@@ -323,17 +319,43 @@ export default function App() {
     setIndex(0);
     setOtherIndex(0);
     setReview(false);
-    setStarted(false);
+    setStarredOnly(false);
   };
 
-  const handleToggleStar = () => {
-    if (!item) return;
-    setStarredIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(item.id)) next.delete(item.id);
-      else next.add(item.id);
-      return next;
-    });
+  const handleStartFlashMode = () => {
+    clearPendingTimer();
+    setStarredOnly(false);
+    setMode('flash');
+    setFlipped(false);
+    setActiveView('study');
+  };
+
+  const handleStartLearnMode = () => {
+    clearPendingTimer();
+    if (starredOnly) {
+      setStarredOnly(false);
+      setRound(allQuestions);
+      setResults(new Map());
+      setSelections(new Map());
+      setIndex(0);
+      setReview(false);
+    }
+    setMode('learn');
+    setActiveView('study');
+  };
+
+  const handleStartStarredLearn = () => {
+    const starredPool = allQuestions.filter((qIdx) => starredIds.has(studyCards[qIdx]?.id));
+    if (starredPool.length === 0) return;
+    clearPendingTimer();
+    setStarredOnly(true);
+    setRound(starredPool);
+    setResults(new Map());
+    setSelections(new Map());
+    setReview(false);
+    setIndex(0);
+    setMode('learn');
+    setActiveView('study');
   };
 
   const handleRetryMissed = useCallback(() => {
@@ -400,7 +422,7 @@ export default function App() {
 
   useEffect(() => {
     const onKeyDown = (event) => {
-      if (activeView !== 'study' || configuring) return;
+      if (activeView !== 'study') return;
       if (
         event.altKey ||
         event.ctrlKey ||
@@ -422,14 +444,14 @@ export default function App() {
 
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [activeView, configuring, safeIndex, mode, go, handleFlip]);
+  }, [activeView, safeIndex, mode, go, handleFlip]);
 
   let headerTitle = 'Thư viện học phần';
   let headerSubtitle = `${sets.length} bộ thẻ · Lưu tiến độ tự động`;
   if (activeView === 'editor') {
     headerTitle = editingSet ? 'Chỉnh sửa bộ thẻ' : 'Tạo bộ thẻ mới';
     headerSubtitle = 'Nhập từng thẻ hoặc dán nhanh từ Excel / Quizlet';
-  } else if (activeView === 'study' && activeSet) {
+  } else if ((activeView === 'study' || activeView === 'set-overview') && activeSet) {
     headerTitle = activeSet.title;
     headerSubtitle = `${studyCards.length} thẻ`;
   }
@@ -442,111 +464,185 @@ export default function App() {
   const reveal = isLearn ? done : flipped;
   const selected = selections.get(question) ?? new Set();
 
+  const closeSidebarOnMobile = () => {
+    if (window.innerWidth < 900) setSidebarOpen(false);
+  };
+
+  const handleOpenCreateSet = () => {
+    setEditingSet(null);
+    setActiveView('editor');
+    closeSidebarOnMobile();
+  };
+
+  const handleNavigateHome = (section) => {
+    clearPendingTimer();
+    saveActiveSetId(null);
+    setActiveSetId(null);
+    setEditingSet(null);
+    setHomeSection(section);
+    setActiveView('library');
+    closeSidebarOnMobile();
+  };
+
+  const handleSearchChange = (value) => {
+    setSearchQuery(value);
+    if (value.trim() && activeView !== 'library') {
+      clearPendingTimer();
+      saveActiveSetId(null);
+      setActiveSetId(null);
+      setEditingSet(null);
+      setHomeSection('library');
+      setActiveView('library');
+    }
+  };
+
+  const handleQuickStudy = (targetMode) => {
+    const targetId = activeSetId || sets[0]?.id;
+    if (!targetId) return;
+    clearPendingTimer();
+    setActiveSetId(targetId);
+    saveActiveSetId(targetId);
+    setMode(targetMode);
+    setFlipped(false);
+    setActiveView('study');
+    closeSidebarOnMobile();
+  };
+
   return (
-    <main>
+    <div className="app-shell">
       <Header
         activeView={activeView}
         title={headerTitle}
         subtitle={headerSubtitle}
         mode={mode}
-        showSetupButton={activeView === 'study' && isLearn && started}
+        searchQuery={searchQuery}
+        onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
+        onSearchChange={handleSearchChange}
         onBackToLibrary={handleBackToLibrary}
-        onModeChange={handleModeChange}
-        onOpenSetup={() => {
+        onBackToOverview={() => {
           clearPendingTimer();
-          setStarted(false);
+          setActiveView('set-overview');
         }}
+        onModeChange={handleModeChange}
+        onCreateSet={handleOpenCreateSet}
       />
 
-      {activeView === 'library' && (
-        <LibraryView
+      <div className="app-body">
+        <Sidebar
+          isOpen={sidebarOpen}
+          activeView={activeView}
+          homeSection={homeSection}
           sets={sets}
-          progressSummary={progressSummary}
-          onSelectSet={handleSelectSet}
-          onCreateSet={() => {
-            setEditingSet(null);
-            setActiveView('editor');
+          activeSetId={activeSetId}
+          onCloseMobile={() => setSidebarOpen(false)}
+          onNavigateHome={handleNavigateHome}
+          onSelectSet={(setId) => {
+            handleSelectSet(setId);
+            closeSidebarOnMobile();
           }}
-          onEditSet={(set) => {
-            setEditingSet(set);
-            setActiveView('editor');
-          }}
-          onDeleteSet={handleDeleteSet}
-          onExportSet={exportSetToJson}
-          onImportJsonFile={handleImportJsonFile}
+          onCreateSet={handleOpenCreateSet}
         />
-      )}
 
-      {activeView === 'editor' && (
-        <SetEditor
-          initialSet={editingSet}
-          onSave={handleSaveSet}
-          onCancel={() => {
-            setEditingSet(null);
-            setActiveView('library');
-          }}
-        />
-      )}
+        <main className="main-content">
+          {activeView === 'library' && (
+            <LibraryView
+              homeSection={homeSection}
+              searchQuery={searchQuery}
+              sets={sets}
+              progressSummary={progressSummary}
+              onSelectSet={(setId) => {
+                handleSelectSet(setId);
+                closeSidebarOnMobile();
+              }}
+              onCreateSet={handleOpenCreateSet}
+              onEditSet={(set) => {
+                setEditingSet(set);
+                setActiveView('editor');
+              }}
+              onDeleteSet={handleDeleteSet}
+              onExportSet={exportSetToJson}
+              onImportJsonFile={handleImportJsonFile}
+              onClearSearch={() => setSearchQuery('')}
+            />
+          )}
 
-      {activeView === 'study' && activeSet && item && (
-        configuring ? (
-          <SetupCard
-            shuffleQuestions={shuffleQuestions}
-            shuffleAnswers={shuffleAnswers}
-            starredOnly={starredOnly}
-            starredCount={starredIds.size}
-            hasSavedProgress={masteredIds.size > 0 || results.size > 0}
-            onShuffleQuestionsChange={setShuffleQuestions}
-            onShuffleAnswersChange={setShuffleAnswers}
-            onStarredOnlyChange={setStarredOnly}
-            onStart={handleStart}
-            onResetProgress={handleResetProgress}
-          />
-        ) : (
-          <div id="session">
-            <ProgressBar
-              questions={questions}
-              totalBank={studyCards.length}
-              index={safeIndex}
-              isLearn={isLearn}
-              review={review}
-              resultsSize={results.size}
-              correctCount={correctCount}
+          {activeView === 'set-overview' && activeSet && (
+            <SetOverview
+              studySet={activeSet}
+              studyCards={studyCards}
               masteredCount={masteredIds.size}
-              starredCount={starredIds.size}
-              onJump={(pos) => go(pos)}
+              starredIds={starredIds}
+              hasSavedProgress={masteredIds.size > 0 || results.size > 0}
+              onStartFlash={handleStartFlashMode}
+              onStartLearn={handleStartLearnMode}
+              onStartStarredLearn={handleStartStarredLearn}
+              onEditSet={(set) => {
+                setEditingSet(set);
+                setActiveView('editor');
+              }}
+              onExportSet={exportSetToJson}
+              onResetProgress={handleResetProgress}
+              onToggleStarById={handleToggleStarById}
             />
-            <QuestionCard
-              item={item}
-              isLearn={isLearn}
-              done={done}
-              correct={correct}
-              reveal={reveal}
-              selected={selected}
-              answerOrder={isLearn ? answerOrders[question] : null}
-              roundDone={roundDone}
-              missedCount={missedCount}
-              isStarred={starredIds.has(item.id)}
-              questionRef={questionRef}
-              retryRef={retryRef}
-              onSelectOption={handleSelectOption}
-              onRetryMissed={handleRetryMissed}
-              onFlip={handleFlip}
-              onToggleStar={handleToggleStar}
+          )}
+
+          {activeView === 'editor' && (
+            <SetEditor
+              initialSet={editingSet}
+              onSave={handleSaveSet}
+              onCancel={() => {
+                setEditingSet(null);
+                setActiveView('library');
+              }}
             />
-            <Controls
-              isLearn={isLearn}
-              flipped={flipped}
-              canPrev={safeIndex > 0}
-              canNext={safeIndex < questions.length - 1}
-              nextRef={nextRef}
-              onPrev={() => go(safeIndex - 1)}
-              onFlip={handleFlip}
-              onNext={() => go(safeIndex + 1, true)}
-            />
-          </div>
-        )
-      )}
-    </main>
+          )}
+
+          {activeView === 'study' && activeSet && item && (
+            <div id="session">
+              <ProgressBar
+                questions={questions}
+                totalBank={studyCards.length}
+                index={safeIndex}
+                isLearn={isLearn}
+                review={review}
+                resultsSize={results.size}
+                correctCount={correctCount}
+                masteredCount={masteredIds.size}
+                starredCount={starredIds.size}
+                onJump={(pos) => go(pos)}
+              />
+              <QuestionCard
+                item={item}
+                isLearn={isLearn}
+                done={done}
+                correct={correct}
+                reveal={reveal}
+                selected={selected}
+                answerOrder={isLearn ? answerOrders[question] : null}
+                roundDone={roundDone}
+                missedCount={missedCount}
+                isStarred={starredIds.has(item.id)}
+                questionRef={questionRef}
+                retryRef={retryRef}
+                onSelectOption={handleSelectOption}
+                onRetryMissed={handleRetryMissed}
+                onFlip={handleFlip}
+                onToggleStar={handleToggleStar}
+              />
+              <Controls
+                isLearn={isLearn}
+                flipped={flipped}
+                canPrev={safeIndex > 0}
+                canNext={safeIndex < questions.length - 1}
+                nextRef={nextRef}
+                onPrev={() => go(safeIndex - 1)}
+                onFlip={handleFlip}
+                onNext={() => go(safeIndex + 1, true)}
+              />
+            </div>
+          )}
+        </main>
+      </div>
+    </div>
   );
 }

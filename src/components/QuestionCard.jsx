@@ -182,7 +182,7 @@ export default function QuestionCard({
   }
 
   return (
-    <section className="card study" id="card" aria-labelledby="question">
+    <section key={item.id} className="card study card-enter" id="card" aria-labelledby="question">
       <div className="card-header">
         <span className={`badge${done ? ' answer' : ''}`} id="tag">
           {done ? 'Đáp án' : `Chọn ${item.a.length} đáp án`}
