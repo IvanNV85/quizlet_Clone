@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { exactMatch, shuffled } from './utils/quiz';
+import { isSupabaseConfigured, supabase, supabaseConfigError } from './lib/supabase';
 import {
   deleteProgress,
+  deleteRemoteSet,
+  fetchAllRemoteProgressSummary,
+  fetchRemoteProgress,
+  fetchRemoteSets,
   loadActiveSetId,
   loadAllProgressSummary,
   loadProgress,
@@ -9,9 +14,12 @@ import {
   saveActiveSetId,
   saveCustomSets,
   saveProgress,
+  saveRemoteProgress,
+  upsertRemoteSet,
 } from './utils/storage';
 import { exportSetToJson, parseImportedJson } from './utils/importExport';
 import Header from './components/Header';
+import AuthModal from './components/AuthModal';
 import Sidebar from './components/Sidebar';
 import LibraryView from './components/LibraryView';
 import SetOverview from './components/SetOverview';
@@ -71,6 +79,10 @@ export default function App() {
   );
   const [homeSection, setHomeSection] = useState('home');
   const [searchQuery, setSearchQuery] = useState('');
+  const [user, setUser] = useState(null);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [syncNotice, setSyncNotice] = useState(() => supabaseConfigError || '');
+  const [remoteSummary, setRemoteSummary] = useState({});
 
   const activeSet = useMemo(
     () => sets.find((s) => s.id === activeSetId) || null,
@@ -118,6 +130,39 @@ export default function App() {
   }, []);
 
   useEffect(() => clearPendingTimer, [clearPendingTimer]);
+
+  // Listen to Supabase auth session
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data?.session?.user ?? null);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  // Sync remote study sets & user progress summary on load or auth change
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let cancelled = false;
+    fetchRemoteSets().then((remoteSets) => {
+      if (cancelled || !remoteSets) return;
+      setSets(remoteSets);
+      saveCustomSets(remoteSets);
+    });
+    if (user?.id) {
+      fetchAllRemoteProgressSummary(user.id).then((summary) => {
+        if (!cancelled && summary) setRemoteSummary(summary);
+      });
+    } else {
+      setRemoteSummary({});
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
   // Hydrate study state & progress whenever activeSet changes
   useEffect(() => {
@@ -168,7 +213,7 @@ export default function App() {
   useEffect(() => {
     if (!activeSet || hydratedSetRef.current !== activeSet.id) return;
 
-    saveProgress(activeSet.id, {
+    const progressPayload = {
       masteredIds: [...masteredIds],
       starredIds: [...starredIds],
       session: {
@@ -185,10 +230,19 @@ export default function App() {
         otherIndex,
         review,
       },
-    });
+    };
+
+    saveProgress(activeSet.id, progressPayload);
     setProgressVersion((v) => v + 1);
+
+    if (!user?.id) return;
+    const syncTimer = setTimeout(() => {
+      saveRemoteProgress(user.id, activeSet.id, progressPayload);
+    }, 600);
+    return () => clearTimeout(syncTimer);
   }, [
     activeSet,
+    user,
     masteredIds,
     starredIds,
     mode,
@@ -204,11 +258,35 @@ export default function App() {
     review,
   ]);
 
-  const progressSummary = useMemo(
-    () => loadAllProgressSummary(sets),
+  // Load remote progress for activeSet when signed in
+  useEffect(() => {
+    if (!activeSet || !user?.id) return;
+    let cancelled = false;
+    fetchRemoteProgress(user.id, activeSet.id).then((remote) => {
+      if (cancelled || !remote) return;
+      saveProgress(activeSet.id, remote);
+      setMasteredIds(new Set(remote.masteredIds));
+      setStarredIds(new Set(remote.starredIds));
+      setProgressVersion((v) => v + 1);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeSet, user]);
+
+  const progressSummary = useMemo(() => {
+    const localSummary = loadAllProgressSummary(sets);
+    if (!user?.id) return localSummary;
+    const merged = { ...localSummary };
+    for (const [setId, item] of Object.entries(remoteSummary)) {
+      const local = merged[setId];
+      if (!local || item.masteredCount >= local.masteredCount) {
+        merged[setId] = item;
+      }
+    }
+    return merged;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [sets, progressVersion]
-  );
+  }, [sets, progressVersion, user, remoteSummary]);
 
   const isLearn = mode === 'learn';
   const flashQuestions = useMemo(() => {
@@ -250,7 +328,8 @@ export default function App() {
     setActiveView('library');
   };
 
-  const handleSaveSet = (savedSet) => {
+  const handleSaveSet = async (savedSet) => {
+    setSyncNotice('');
     setSets((prev) => {
       const exists = prev.some((s) => s.id === savedSet.id);
       const next = exists
@@ -261,9 +340,17 @@ export default function App() {
     });
     setEditingSet(null);
     setActiveView('library');
+
+    if (isSupabaseConfigured) {
+      const res = await upsertRemoteSet(savedSet, user?.id);
+      if (!res.ok) {
+        setSyncNotice('Đã lưu trên máy này. Hãy đăng nhập để đồng bộ bộ thẻ lên cloud.');
+      }
+    }
   };
 
-  const handleDeleteSet = (setId) => {
+  const handleDeleteSet = async (setId) => {
+    setSyncNotice('');
     deleteProgress(setId);
     setSets((prev) => {
       const next = prev.filter((s) => s.id !== setId);
@@ -273,15 +360,28 @@ export default function App() {
     if (activeSetId === setId) {
       handleBackToLibrary();
     }
+    if (isSupabaseConfigured) {
+      const res = await deleteRemoteSet(setId);
+      if (!res.ok) {
+        setSyncNotice('Không thể xóa trên cloud (cần đăng nhập đúng tài khoản tạo bộ thẻ).');
+      }
+    }
   };
 
-  const handleImportJsonFile = (jsonText, fallbackTitle) => {
+  const handleImportJsonFile = async (jsonText, fallbackTitle) => {
+    setSyncNotice('');
     const importedSet = parseImportedJson(jsonText, fallbackTitle);
     setSets((prev) => {
       const next = [...prev, importedSet];
       saveCustomSets(next);
       return next;
     });
+    if (isSupabaseConfigured) {
+      const res = await upsertRemoteSet(importedSet, user?.id);
+      if (!res.ok) {
+        setSyncNotice('Đã nhập trên máy này. Hãy đăng nhập để đồng bộ bộ thẻ lên cloud.');
+      }
+    }
   };
 
   const handleModeChange = (nextMode) => {
@@ -516,6 +616,8 @@ export default function App() {
         subtitle={headerSubtitle}
         mode={mode}
         searchQuery={searchQuery}
+        authEnabled={isSupabaseConfigured}
+        user={user}
         onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
         onSearchChange={handleSearchChange}
         onBackToLibrary={handleBackToLibrary}
@@ -525,6 +627,8 @@ export default function App() {
         }}
         onModeChange={handleModeChange}
         onCreateSet={handleOpenCreateSet}
+        onOpenAuth={() => setAuthOpen(true)}
+        onSignOut={() => supabase?.auth.signOut()}
       />
 
       <div className="app-body">
@@ -544,6 +648,11 @@ export default function App() {
         />
 
         <main className="main-content">
+          {syncNotice && (
+            <p className="sync-banner" role="status">
+              {syncNotice}
+            </p>
+          )}
           {activeView === 'library' && (
             <LibraryView
               homeSection={homeSection}
@@ -643,6 +752,8 @@ export default function App() {
           )}
         </main>
       </div>
+
+      {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
     </div>
   );
 }
