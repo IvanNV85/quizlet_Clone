@@ -2,8 +2,11 @@ import {
   ArrowLeftIcon,
   BrainIcon,
   CardStackIcon,
-  LayersIcon,
-  SlidersIcon,
+  CloseIcon,
+  MenuIcon,
+  PlusIcon,
+  QuizzleLogoIcon,
+  SearchIcon,
 } from './Icons';
 
 export default function Header({
@@ -11,76 +14,115 @@ export default function Header({
   title,
   subtitle,
   mode,
-  showSetupButton,
+  searchQuery,
+  onToggleSidebar,
+  onSearchChange,
   onBackToLibrary,
+  onBackToOverview,
   onModeChange,
-  onOpenSetup,
+  onCreateSet,
 }) {
   const isLearn = mode === 'learn';
 
   return (
     <header className="app-header">
-      <div className="brand">
-        {activeView === 'library' ? (
-          <span className="brand-mark">
-            <LayersIcon size={22} />
-          </span>
-        ) : (
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={onBackToLibrary}
-            aria-label="Quay lại thư viện"
-          >
-            <ArrowLeftIcon size={16} />
-            Thư viện
-          </button>
-        )}
+      <div className="header-left">
+        <button
+          type="button"
+          className="icon-btn"
+          onClick={onToggleSidebar}
+          aria-label="Đóng hoặc mở menu bên"
+          title="Đóng hoặc mở menu"
+        >
+          <MenuIcon size={18} />
+        </button>
 
-        <div className="brand-text">
-          <h1>{title}</h1>
-          {subtitle && <p className="brand-subtitle">{subtitle}</p>}
-        </div>
+        <button
+          type="button"
+          className="brand-button"
+          onClick={onBackToLibrary}
+          title="Về trang chủ Quizzle"
+        >
+          <span className="brand-mark">
+            <QuizzleLogoIcon size={21} />
+          </span>
+          <span className="brand-wordmark">Quizzle</span>
+        </button>
+
+        {activeView !== 'library' && (
+          <div className="header-context">
+            <span className="header-divider" aria-hidden="true">/</span>
+            <div className="header-context-text">
+              <span className="header-context-title">{title}</span>
+              {subtitle && <span className="header-context-sub">{subtitle}</span>}
+            </div>
+          </div>
+        )}
       </div>
 
-      {activeView === 'study' && (
-        <div className="header-actions">
-          {showSetupButton && (
+      <div className="header-search" role="search">
+        <SearchIcon size={17} />
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={(e) => onSearchChange(e.target.value)}
+          placeholder="Tìm kiếm bộ học phần, môn học..."
+          aria-label="Tìm kiếm bộ học phần"
+        />
+        {searchQuery && (
+          <button
+            type="button"
+            className="search-clear-btn"
+            onClick={() => onSearchChange('')}
+            aria-label="Xóa từ khóa tìm kiếm"
+          >
+            <CloseIcon size={14} />
+          </button>
+        )}
+      </div>
+
+      <div className="header-actions">
+        {activeView === 'study' ? (
+          <>
             <button
               type="button"
               className="btn btn-ghost"
-              onClick={onOpenSetup}
-              title="Cấu hình lại phiên học"
+              onClick={onBackToOverview}
+              aria-label="Quay lại tổng quan học phần"
             >
-              <SlidersIcon size={16} />
-              Tùy chọn
+              <ArrowLeftIcon size={16} />
+              Học phần
             </button>
-          )}
-
-          <nav className="mode-tabs" aria-label="Chế độ ôn tập">
-            <button
-              type="button"
-              id="flash"
-              className="mode-tab"
-              aria-pressed={!isLearn}
-              onClick={() => onModeChange('flash')}
-            >
-              <CardStackIcon size={17} />
-              Thẻ ghi nhớ
-            </button>
-            <button
-              type="button"
-              id="learn"
-              className="mode-tab"
-              aria-pressed={isLearn}
-              onClick={() => onModeChange('learn')}
-            >
-              <BrainIcon size={17} />
-              Chế độ học
-            </button>
-          </nav>
-        </div>
-      )}
+            <nav className="mode-tabs" aria-label="Chế độ ôn tập">
+              <button
+                type="button"
+                id="flash"
+                className="mode-tab"
+                aria-pressed={!isLearn}
+                onClick={() => onModeChange('flash')}
+              >
+                <CardStackIcon size={17} />
+                Thẻ ghi nhớ
+              </button>
+              <button
+                type="button"
+                id="learn"
+                className="mode-tab"
+                aria-pressed={isLearn}
+                onClick={() => onModeChange('learn')}
+              >
+                <BrainIcon size={17} />
+                Chế độ học
+              </button>
+            </nav>
+          </>
+        ) : (
+          <button type="button" className="btn btn-primary" onClick={onCreateSet}>
+            <PlusIcon size={17} />
+            Tạo bộ thẻ
+          </button>
+        )}
+      </div>
     </header>
   );
 }
