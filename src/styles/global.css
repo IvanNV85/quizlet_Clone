@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
-  --pink: #ff83d6;
-  --pink-hover: #f466c4;
-  --pink-soft: #ffe6f6;
+  --pink: #60a5fa;
+  --pink-hover: #3b82f6;
+  --pink-soft: #eff6ff;
   --bg: #ffffff;
   --surface-muted: #f4f4f5;
   --ink: #1b1b1b;
@@ -10,7 +10,7 @@
   --border: #1b1b1b;
   --border-subtle: #cbd5e1;
   --border-soft: #94a3b8;
-  --pink-border: #f9a8d4;
+  --pink-border: #93c5fd;
   --sparkle: #fde047;
   --accent: #059669;
   --accent-ink: #047857;
@@ -18,7 +18,7 @@
   --destructive: #dc2626;
   --destructive-ink: #b91c1c;
   --destructive-soft: #fef2f2;
-  --ring: #ff83d6;
+  --ring: #60a5fa;
   --shadow-soft: 0 4px 16px rgba(27, 27, 27, 0.05);
   --shadow-hard: 3px 3px 0 #1b1b1b;
   --shadow-hard-sm: 2px 2px 0 #1b1b1b;
@@ -935,7 +935,7 @@ kbd {
 
 .form-field input[type='text']:focus,
 .form-field textarea:focus {
-  background: #fff9fd;
+  background: #f8faff;
 }
 
 .editor-tabs-bar {
@@ -1810,7 +1810,7 @@ kbd {
 
 .mode-launcher-card:hover:not(:disabled) {
   border-color: var(--border);
-  background: #fff9fd;
+  background: #f8faff;
   transform: translate(-1px, -1px);
   box-shadow: var(--shadow-hard-lg);
 }
@@ -2377,7 +2377,7 @@ kbd {
 .custom-select-trigger:hover,
 .custom-select-trigger.is-open {
   border-color: var(--pink);
-  background: #fff9fd;
+  background: #f8faff;
 }
 
 .custom-select-trigger.is-open {
