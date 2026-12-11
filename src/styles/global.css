@@ -2455,3 +2455,49 @@ kbd {
   border-color: #f59e0b;
   color: #92400e;
 }
+
+/* Option Result Tags (Bạn chọn / Đáp án đúng) */
+.option-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.option-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.option-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.option-tag.is-correct {
+  background: #d1fae5;
+  color: var(--accent-ink);
+  border: 1px solid #6ee7b7;
+}
+
+.option-tag.is-wrong {
+  background: #fee2e2;
+  color: var(--destructive-ink);
+  border: 1px solid #fca5a5;
+}
+
+.option-tag.is-picked {
+  background: var(--pink-soft);
+  color: var(--ink);
+  border: 1px solid var(--pink-border);
+}

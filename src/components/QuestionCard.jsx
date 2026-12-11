@@ -226,13 +226,21 @@ export default function QuestionCard({
             <>
               <span className="letter">{String.fromCharCode(65 + position)}</span>
               <span className="option-text">
-                {answer}
+                <span>{answer}</span>
                 {done && (isAnswer || isSelected) && (
-                  <span
-                    className={`option-status ${isAnswer ? 'correct' : 'incorrect'}`}
-                    aria-label={isAnswer ? 'Đáp án đúng' : 'Lựa chọn sai'}
-                  >
-                    {isAnswer ? <CheckCircleIcon size={17} /> : <XCircleIcon size={17} />}
+                  <span className="option-tags">
+                    {isSelected && (
+                      <span className={`option-tag ${isAnswer ? 'is-picked' : 'is-wrong'}`}>
+                        {!isAnswer && <XCircleIcon size={14} />}
+                        Bạn chọn
+                      </span>
+                    )}
+                    {isAnswer && (
+                      <span className="option-tag is-correct">
+                        <CheckCircleIcon size={14} />
+                        Đáp án đúng
+                      </span>
+                    )}
                   </span>
                 )}
               </span>
