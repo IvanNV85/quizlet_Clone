@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import BentoHighlights from './BentoHighlights';
+import BentoHighlights from '../components/BentoHighlights';
 import {
   ChevronRightIcon,
   DownloadIcon,
@@ -8,7 +8,7 @@ import {
   StarIcon,
   TrashIcon,
   UploadIcon,
-} from './Icons';
+} from '../components/Icons';
 
 const FILTER_TABS = [
   { id: 'all', label: 'Tất cả' },
@@ -17,7 +17,7 @@ const FILTER_TABS = [
   { id: 'custom', label: 'Tự tạo' },
 ];
 
-export default function LibraryView({
+export default function LibraryPage({
   homeSection,
   searchQuery,
   sets,

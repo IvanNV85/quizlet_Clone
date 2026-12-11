@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import QuestionCard from './QuestionCard';
+import QuestionCard from '../components/QuestionCard';
 import {
   BrainIcon,
   CardStackIcon,
@@ -9,9 +9,9 @@ import {
   EditIcon,
   RotateIcon,
   StarIcon,
-} from './Icons';
+} from '../components/Icons';
 
-export default function SetOverview({
+export default function SetOverviewPage({
   studySet,
   studyCards,
   masteredCount,

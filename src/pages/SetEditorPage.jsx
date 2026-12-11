@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { normalizeDelimiter, parseDelimitedText } from '../utils/importExport';
-import { CloseIcon, PlusIcon, TrashIcon, UploadIcon } from './Icons';
+import { CloseIcon, PlusIcon, TrashIcon, UploadIcon } from '../components/Icons';
 
 function createBlankCard(index = 0) {
   return {
@@ -13,7 +13,7 @@ function createBlankCard(index = 0) {
   };
 }
 
-export default function SetEditor({ initialSet, onSave, onCancel }) {
+export default function SetEditorPage({ initialSet, onSave, onCancel }) {
   const [title, setTitle] = useState(initialSet?.title || '');
   const [description, setDescription] = useState(initialSet?.description || '');
   const [cards, setCards] = useState(() =>
