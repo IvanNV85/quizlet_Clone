@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { fetchRemoteProgress, saveRemoteProgress } from '../services/studySetService';
+import {
+  fetchRemoteProgress,
+  fetchSyncProgress,
+  saveRemoteProgress,
+  saveSyncProgress,
+} from '../services/studySetService';
 import {
   DEFAULT_ROUND_SIZE,
   buildNextRound,
@@ -23,7 +28,7 @@ function deserializeMapOfSets(entries, maxLen) {
   return map;
 }
 
-export function useStudySession({ activeSet, activeView, user, onOpenStudy, onOpenOverview }) {
+export function useStudySession({ activeSet, activeView, user, syncCode, onOpenStudy, onOpenOverview }) {
   const studyCards = useMemo(
     () => (activeSet ? buildStudyCards(activeSet.cards) : []),
     [activeSet]
@@ -156,14 +161,19 @@ export function useStudySession({ activeSet, activeView, user, onOpenStudy, onOp
     saveProgress(activeSet.id, progressPayload);
     setProgressVersion((v) => v + 1);
 
-    if (!user?.id) return;
+    if (!user?.id && !syncCode) return;
     const syncTimer = setTimeout(() => {
-      saveRemoteProgress(user.id, activeSet.id, progressPayload);
+      if (user?.id) {
+        saveRemoteProgress(user.id, activeSet.id, progressPayload);
+      } else if (syncCode) {
+        saveSyncProgress(syncCode, activeSet.id, progressPayload);
+      }
     }, 600);
     return () => clearTimeout(syncTimer);
   }, [
     activeSet,
     user,
+    syncCode,
     masteredIds,
     starredIds,
     mode,
@@ -183,21 +193,45 @@ export function useStudySession({ activeSet, activeView, user, onOpenStudy, onOp
     otherIndex,
   ]);
 
-  // Load remote progress for activeSet when signed in
+  // Load remote progress for activeSet when signed in or using syncCode
   useEffect(() => {
-    if (!activeSet || !user?.id) return;
+    if (!activeSet || (!user?.id && !syncCode)) return;
     let cancelled = false;
-    fetchRemoteProgress(user.id, activeSet.id).then((remote) => {
+    const loader = user?.id
+      ? fetchRemoteProgress(user.id, activeSet.id)
+      : fetchSyncProgress(syncCode, activeSet.id);
+
+    loader.then((remote) => {
       if (cancelled || !remote) return;
       saveProgress(activeSet.id, remote);
       setMasteredIds(new Set(remote.masteredIds));
       setStarredIds(new Set(remote.starredIds));
+
+      const s = remote.session;
+      const total = studyCards.length;
+      if (s && Array.isArray(s.round) && s.round.length > 0 && s.round.every((q) => q >= 0 && q < total)) {
+        setMode(s.mode === 'flash' ? 'flash' : 'learn');
+        setShuffleQuestions(Boolean(s.shuffleQuestions));
+        setShuffleAnswers(Boolean(s.shuffleAnswers));
+        setStarredOnly(Boolean(s.starredOnly));
+        setRoundSize(Number(s.roundSize) || DEFAULT_ROUND_SIZE);
+        setRoundNumber(Number(s.roundNumber) || 1);
+        setRetryIndices(Array.isArray(s.retryIndices) ? s.retryIndices : []);
+        setRoundRetryIndices(Array.isArray(s.roundRetryIndices) ? s.roundRetryIndices : []);
+        setShowRoundSummary(Boolean(s.showRoundSummary));
+        setRound(s.round);
+        setAnswerOrders(Array.isArray(s.answerOrders) ? s.answerOrders : []);
+        setResults(new Map(Array.isArray(s.results) ? s.results : []));
+        setSelections(deserializeMapOfSets(s.selections, total));
+        setIndex(Math.min(Math.max(0, s.index || 0), s.round.length - 1));
+        setOtherIndex(Math.min(Math.max(0, s.otherIndex || 0), Math.max(0, total - 1)));
+      }
       setProgressVersion((v) => v + 1);
     });
     return () => {
       cancelled = true;
     };
-  }, [activeSet, user]);
+  }, [activeSet, user, syncCode, studyCards]);
 
   const isLearn = mode === 'learn';
   const flashQuestions = useMemo(() => {

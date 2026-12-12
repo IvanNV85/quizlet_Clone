@@ -3,13 +3,14 @@ import { isSupabaseConfigured, supabase, supabaseConfigError } from '../lib/supa
 import {
   deleteRemoteSet,
   fetchAllRemoteProgressSummary,
+  fetchAllSyncProgressSummary,
   fetchRemoteSets,
   upsertRemoteSet,
 } from '../services/studySetService';
 import { parseImportedJson } from '../utils/importExport';
 import { deleteProgress, loadSets, saveCustomSets } from '../utils/storage';
 
-export function useStudySets() {
+export function useStudySets(syncCode = '') {
   const [sets, setSets] = useState(() => loadSets());
   const [user, setUser] = useState(null);
   const [syncNotice, setSyncNotice] = useState(() => supabaseConfigError || '');
@@ -42,6 +43,10 @@ export function useStudySets() {
       fetchAllRemoteProgressSummary(user.id).then((summary) => {
         if (!cancelled && summary) setRemoteSummary(summary);
       });
+    } else if (syncCode) {
+      fetchAllSyncProgressSummary(syncCode).then((summary) => {
+        if (!cancelled && summary) setRemoteSummary(summary);
+      });
     } else {
       setRemoteSummary({});
     }
@@ -49,7 +54,7 @@ export function useStudySets() {
     return () => {
       cancelled = true;
     };
-  }, [user]);
+  }, [user, syncCode]);
 
   const saveSet = async (savedSet) => {
     setSyncNotice('');

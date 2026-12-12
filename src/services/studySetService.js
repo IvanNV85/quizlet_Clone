@@ -107,3 +107,61 @@ export async function fetchAllRemoteProgressSummary(userId) {
   }
   return summary;
 }
+
+/* ---------------- Sync-Code Progress (No Login Required) ---------------- */
+
+export async function fetchSyncProgress(syncCode, setId) {
+  const code = (syncCode || '').trim().toLowerCase();
+  if (!supabase || !code) return null;
+  const { data, error } = await supabase
+    .from('sync_progress')
+    .select('mastered_ids, starred_ids, session')
+    .eq('sync_code', code)
+    .eq('set_id', setId)
+    .maybeSingle();
+
+  if (error || !data) return null;
+  return {
+    masteredIds: Array.isArray(data.mastered_ids) ? data.mastered_ids : [],
+    starredIds: Array.isArray(data.starred_ids) ? data.starred_ids : [],
+    session: data.session && typeof data.session === 'object' ? data.session : null,
+  };
+}
+
+export async function saveSyncProgress(syncCode, setId, progress) {
+  const code = (syncCode || '').trim().toLowerCase();
+  if (!supabase || !code) return { ok: true };
+  const { error } = await supabase.from('sync_progress').upsert(
+    {
+      sync_code: code,
+      set_id: setId,
+      mastered_ids: progress.masteredIds || [],
+      starred_ids: progress.starredIds || [],
+      session: progress.session || null,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'sync_code,set_id' }
+  );
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
+
+export async function fetchAllSyncProgressSummary(syncCode) {
+  const code = (syncCode || '').trim().toLowerCase();
+  if (!supabase || !code) return null;
+  const { data, error } = await supabase
+    .from('sync_progress')
+    .select('set_id, mastered_ids, starred_ids, session')
+    .eq('sync_code', code);
+
+  if (error || !data) return null;
+  const summary = {};
+  for (const row of data) {
+    summary[row.set_id] = {
+      masteredCount: Array.isArray(row.mastered_ids) ? row.mastered_ids.length : 0,
+      starredCount: Array.isArray(row.starred_ids) ? row.starred_ids.length : 0,
+      inProgress: Boolean(row.session?.started && row.session?.results?.length > 0),
+    };
+  }
+  return summary;
+}

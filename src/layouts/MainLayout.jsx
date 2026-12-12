@@ -1,6 +1,7 @@
 import AuthModal from '../components/AuthModal';
 import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
+import SyncCodeModal from '../components/SyncCodeModal';
 
 export default function MainLayout({
   activeView,
@@ -13,6 +14,9 @@ export default function MainLayout({
   sets,
   activeSetId,
   syncNotice,
+  syncEnabled,
+  syncCode,
+  syncModalOpen,
   authOpen,
   onToggleSidebar,
   onCloseMobileSidebar,
@@ -23,6 +27,9 @@ export default function MainLayout({
   onModeChange,
   onSelectSet,
   onCreateSet,
+  onOpenSyncModal,
+  onCloseSyncModal,
+  onSaveSyncCode,
   onCloseAuth,
   children,
 }) {
@@ -34,12 +41,15 @@ export default function MainLayout({
         subtitle={subtitle}
         mode={mode}
         searchQuery={searchQuery}
+        syncEnabled={syncEnabled}
+        syncCode={syncCode}
         onToggleSidebar={onToggleSidebar}
         onSearchChange={onSearchChange}
         onBackToLibrary={onBackToLibrary}
         onBackToOverview={onBackToOverview}
         onModeChange={onModeChange}
         onCreateSet={onCreateSet}
+        onOpenSyncModal={onOpenSyncModal}
       />
 
       <div className="app-body">
@@ -66,6 +76,13 @@ export default function MainLayout({
       </div>
 
       {authOpen && <AuthModal onClose={onCloseAuth} />}
+      {syncModalOpen && (
+        <SyncCodeModal
+          currentCode={syncCode}
+          onSaveCode={onSaveSyncCode}
+          onClose={onCloseSyncModal}
+        />
+      )}
     </div>
   );
 }

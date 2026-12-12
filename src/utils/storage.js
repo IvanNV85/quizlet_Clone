@@ -3,6 +3,7 @@ import bank from '../data/bank.json';
 const SETS_KEY = 'quizletClone:sets';
 const PROGRESS_PREFIX = 'quizletClone:progress:';
 const ACTIVE_SET_KEY = 'quizletClone:activeSetId';
+const SYNC_CODE_KEY = 'quizletClone:syncCode';
 
 export const DEFAULT_SET = {
   id: 'pmg201c-default',
@@ -58,6 +59,24 @@ export function saveActiveSetId(setId) {
   try {
     if (setId) window.localStorage.setItem(ACTIVE_SET_KEY, setId);
     else window.localStorage.removeItem(ACTIVE_SET_KEY);
+  } catch {
+    // Ignore
+  }
+}
+
+export function loadSyncCode() {
+  try {
+    return window.localStorage.getItem(SYNC_CODE_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function saveSyncCode(code) {
+  try {
+    const clean = (code || '').trim().toLowerCase();
+    if (clean) window.localStorage.setItem(SYNC_CODE_KEY, clean);
+    else window.localStorage.removeItem(SYNC_CODE_KEY);
   } catch {
     // Ignore
   }

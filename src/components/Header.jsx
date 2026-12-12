@@ -3,6 +3,7 @@ import {
   BrainIcon,
   CardStackIcon,
   CloseIcon,
+  CloudSyncIcon,
   MenuIcon,
   PlusIcon,
   QuizzleLogoIcon,
@@ -15,12 +16,15 @@ export default function Header({
   subtitle,
   mode,
   searchQuery,
+  syncEnabled,
+  syncCode,
   onToggleSidebar,
   onSearchChange,
   onBackToLibrary,
   onBackToOverview,
   onModeChange,
   onCreateSet,
+  onOpenSyncModal,
 }) {
   const isLearn = mode === 'learn';
 
@@ -117,10 +121,23 @@ export default function Header({
             </nav>
           </>
         ) : (
-          <button type="button" className="btn btn-primary" onClick={onCreateSet}>
-            <PlusIcon size={17} />
-            Tạo bộ thẻ
-          </button>
+          <>
+            {syncEnabled && (
+              <button
+                type="button"
+                className={`btn btn-ghost${syncCode ? ' is-sync-active' : ''}`}
+                onClick={onOpenSyncModal}
+                title={syncCode ? `Đang đồng bộ theo mã: ${syncCode}` : 'Đồng bộ tiến độ giữa các thiết bị'}
+              >
+                <CloudSyncIcon size={16} />
+                {syncCode ? `Mã: ${syncCode}` : 'Đồng bộ'}
+              </button>
+            )}
+            <button type="button" className="btn btn-primary" onClick={onCreateSet}>
+              <PlusIcon size={17} />
+              Tạo bộ thẻ
+            </button>
+          </>
         )}
       </div>
     </header>

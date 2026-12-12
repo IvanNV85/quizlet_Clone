@@ -88,3 +88,38 @@ create policy "Users can delete own progress"
 grant usage on schema public to anon, authenticated;
 grant select, insert, update, delete on public.study_sets to anon, authenticated;
 grant select, insert, update, delete on public.user_progress to authenticated;
+
+-- Bảng đồng bộ tiến độ bằng Mã đồng bộ (không cần đăng nhập)
+create table if not exists public.sync_progress (
+  sync_code text not null,
+  set_id text not null,
+  mastered_ids jsonb not null default '[]'::jsonb,
+  starred_ids jsonb not null default '[]'::jsonb,
+  session jsonb,
+  updated_at timestamptz not null default now(),
+  primary key (sync_code, set_id)
+);
+
+alter table public.sync_progress enable row level security;
+
+drop policy if exists "Anyone can read sync_progress" on public.sync_progress;
+create policy "Anyone can read sync_progress"
+  on public.sync_progress for select
+  using (true);
+
+drop policy if exists "Anyone can insert sync_progress" on public.sync_progress;
+create policy "Anyone can insert sync_progress"
+  on public.sync_progress for insert
+  with check (true);
+
+drop policy if exists "Anyone can update sync_progress" on public.sync_progress;
+create policy "Anyone can update sync_progress"
+  on public.sync_progress for update
+  using (true);
+
+drop policy if exists "Anyone can delete sync_progress" on public.sync_progress;
+create policy "Anyone can delete sync_progress"
+  on public.sync_progress for delete
+  using (true);
+
+grant select, insert, update, delete on public.sync_progress to anon, authenticated;

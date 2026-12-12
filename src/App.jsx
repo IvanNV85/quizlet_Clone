@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useStudySession } from './hooks/useStudySession';
 import { useStudySets } from './hooks/useStudySets';
 import MainLayout from './layouts/MainLayout';
+import { isSupabaseConfigured } from './lib/supabase';
 import LibraryPage from './pages/LibraryPage';
 import SetEditorPage from './pages/SetEditorPage';
 import SetOverviewPage from './pages/SetOverviewPage';
@@ -11,11 +12,16 @@ import {
   loadActiveSetId,
   loadAllProgressSummary,
   loadSets,
+  loadSyncCode,
   saveActiveSetId,
+  saveSyncCode,
 } from './utils/storage';
 
 export default function App() {
-  const { sets, user, syncNotice, remoteSummary, saveSet, removeSet, importJsonSet } = useStudySets();
+  const [syncCode, setSyncCode] = useState(() => loadSyncCode());
+  const [syncModalOpen, setSyncModalOpen] = useState(false);
+
+  const { sets, user, syncNotice, remoteSummary, saveSet, removeSet, importJsonSet } = useStudySets(syncCode);
 
   const [activeSetId, setActiveSetId] = useState(() => {
     const savedId = loadActiveSetId();
@@ -46,13 +52,14 @@ export default function App() {
     activeSet,
     activeView,
     user,
+    syncCode,
     onOpenStudy: () => setActiveView('study'),
     onOpenOverview: () => setActiveView('set-overview'),
   });
 
   const progressSummary = useMemo(() => {
     const localSummary = loadAllProgressSummary(sets);
-    if (!user?.id) return localSummary;
+    if (!user?.id && !syncCode) return localSummary;
     const merged = { ...localSummary };
     for (const [setId, item] of Object.entries(remoteSummary)) {
       const local = merged[setId];
@@ -62,7 +69,7 @@ export default function App() {
     }
     return merged;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sets, session.progressVersion, user, remoteSummary]);
+  }, [sets, session.progressVersion, user, syncCode, remoteSummary]);
 
   const closeSidebarOnMobile = () => {
     if (window.innerWidth < 900) setSidebarOpen(false);
@@ -139,6 +146,9 @@ export default function App() {
       sets={sets}
       activeSetId={activeSetId}
       syncNotice={syncNotice}
+      syncEnabled={isSupabaseConfigured}
+      syncCode={syncCode}
+      syncModalOpen={syncModalOpen}
       authOpen={authOpen}
       onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
       onCloseMobileSidebar={() => setSidebarOpen(false)}
@@ -149,6 +159,12 @@ export default function App() {
       onModeChange={session.handleModeChange}
       onSelectSet={handleSelectSet}
       onCreateSet={handleOpenCreateSet}
+      onOpenSyncModal={() => setSyncModalOpen(true)}
+      onCloseSyncModal={() => setSyncModalOpen(false)}
+      onSaveSyncCode={(code) => {
+        saveSyncCode(code);
+        setSyncCode(code);
+      }}
       onCloseAuth={() => setAuthOpen(false)}
     >
       {activeView === 'library' && (
@@ -174,6 +190,7 @@ export default function App() {
         <SetOverviewPage
           studySet={activeSet}
           studyCards={session.studyCards}
+          masteredIds={session.masteredIds}
           masteredCount={session.masteredIds.size}
           starredIds={session.starredIds}
           hasSavedProgress={session.masteredIds.size > 0 || session.results.size > 0}
