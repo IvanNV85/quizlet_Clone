@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import QuestionCard from '../components/QuestionCard';
+import SetTermsList from '../components/SetTermsList';
 import {
   BrainIcon,
   CardStackIcon,
@@ -14,6 +15,7 @@ import {
 export default function SetOverviewPage({
   studySet,
   studyCards,
+  masteredIds,
   masteredCount,
   starredIds,
   hasSavedProgress,
@@ -239,6 +241,16 @@ export default function SetOverviewPage({
           </div>
         </section>
       )}
+
+      {/* Full Terms List in this Study Set */}
+      <SetTermsList
+        studySet={studySet}
+        cards={studySet.cards}
+        masteredIds={masteredIds}
+        starredIds={starredIds}
+        onToggleStarById={onToggleStarById}
+        onEditSet={onEditSet}
+      />
     </div>
   );
 }
