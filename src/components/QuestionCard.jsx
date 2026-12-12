@@ -176,9 +176,13 @@ export default function QuestionCard({
 
   let feedbackText = '';
   if (done) {
-    feedbackText = correct
-      ? 'Chính xác!'
-      : 'Chưa đúng. Đáp án đúng được tô xanh.';
+    if (correct) {
+      feedbackText = 'Chính xác!';
+    } else if (selected.size === 0) {
+      feedbackText = 'Đã hiện đáp án đúng. Câu này sẽ được ôn lại ở vòng sau.';
+    } else {
+      feedbackText = 'Chưa đúng. Đáp án đúng được tô xanh.';
+    }
   }
 
   return (

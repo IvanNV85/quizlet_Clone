@@ -2,12 +2,14 @@ import { ChevronLeftIcon, ChevronRightIcon, RotateIcon } from './Icons';
 
 export default function Controls({
   isLearn,
+  done,
   flipped,
   canPrev,
   canNext,
   nextRef,
   onPrev,
   onFlip,
+  onDontKnow,
   onNext,
 }) {
   return (
@@ -29,6 +31,12 @@ export default function Controls({
           <button type="button" id="flip" className="btn btn-primary" onClick={onFlip}>
             <RotateIcon size={16} />
             {flipped ? 'Xem câu hỏi' : 'Lật thẻ'}
+          </button>
+        )}
+
+        {isLearn && !done && (
+          <button type="button" id="dont-know" className="btn" onClick={onDontKnow}>
+            Tôi không biết
           </button>
         )}
 
