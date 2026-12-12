@@ -18,7 +18,6 @@ export default function StudyPage({ session, totalCards }) {
         onToggleStarById={session.handleToggleStarById}
         onNextRound={session.handleNextRound}
         onRestartAll={() => session.resetProgress(false)}
-        onBackToOverview={session.backToOverview}
       />
     );
   }

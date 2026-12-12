@@ -13,7 +13,6 @@ export default function RoundSummary({
   onToggleStarById,
   onNextRound,
   onRestartAll,
-  onBackToOverview,
 }) {
   const totalInRound = round.length;
   const correctInRound = [...results.values()].filter(Boolean).length;
@@ -134,14 +133,9 @@ export default function RoundSummary({
       </div>
 
       <div className="round-summary-footer">
-        <div className="round-footer-left">
-          <button type="button" className="btn btn-ghost" onClick={onBackToOverview}>
-            Về trang học phần
-          </button>
-          <span className="round-key-hint">
-            Nhấn <kbd>Enter</kbd> hoặc <kbd>Space</kbd> để tiếp tục
-          </span>
-        </div>
+        <span className="round-key-hint">
+          Nhấn <kbd>Enter</kbd> hoặc <kbd>Space</kbd> để tiếp tục
+        </span>
 
         {hasNextRound ? (
           <button type="button" className="btn btn-primary" onClick={onNextRound}>
