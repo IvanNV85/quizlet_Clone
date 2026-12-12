@@ -358,6 +358,54 @@ export function useStudySession({ activeSet, activeView, user, onOpenStudy, onOp
     setFlipped((prev) => !prev);
   }, [mode]);
 
+  const finalizeAnswer = (questionIdx, cardItem, isCorrect, nextResults) => {
+    if (isCorrect) {
+      setMasteredIds((prev) => {
+        if (prev.has(cardItem.id)) return prev;
+        const next = new Set(prev);
+        next.add(cardItem.id);
+        return next;
+      });
+      setRetryIndices((prev) => prev.filter((qIdx) => qIdx !== questionIdx));
+    } else {
+      setMasteredIds((prev) => {
+        if (!prev.has(cardItem.id)) return prev;
+        const next = new Set(prev);
+        next.delete(cardItem.id);
+        return next;
+      });
+      setRetryIndices((prev) => (prev.includes(questionIdx) ? prev : [...prev, questionIdx]));
+    }
+
+    if (nextResults.size === round.length) {
+      clearPendingTimer();
+      nextTimerRef.current = setTimeout(() => {
+        setShowRoundSummary(true);
+      }, 700);
+      requestAnimationFrame(() => retryRef.current?.focus({ preventScroll: true }));
+      return;
+    }
+
+    if (safeIndex < questions.length - 1) {
+      requestAnimationFrame(() => nextRef.current?.focus({ preventScroll: true }));
+    } else {
+      requestAnimationFrame(() => questionRef.current?.focus({ preventScroll: true }));
+    }
+  };
+
+  const handleDontKnow = () => {
+    if (!item || results.has(question)) return;
+    const nextSelections = new Map(selections);
+    nextSelections.delete(question);
+    setSelections(nextSelections);
+
+    const nextResults = new Map(results);
+    nextResults.set(question, false);
+    setResults(nextResults);
+
+    finalizeAnswer(question, item, false, nextResults);
+  };
+
   const handleSelectOption = (optionIndex, checked, multi) => {
     if (!item) return;
     const nextSelected = new Set(multi ? selections.get(question) ?? [] : []);
@@ -375,34 +423,7 @@ export function useStudySession({ activeSet, activeView, user, onOpenStudy, onOp
     nextResults.set(question, correct);
     setResults(nextResults);
 
-    if (correct) {
-      setMasteredIds((prev) => {
-        if (prev.has(item.id)) return prev;
-        const next = new Set(prev);
-        next.add(item.id);
-        return next;
-      });
-      setRetryIndices((prev) => prev.filter((qIdx) => qIdx !== question));
-    } else {
-      setMasteredIds((prev) => {
-        if (!prev.has(item.id)) return prev;
-        const next = new Set(prev);
-        next.delete(item.id);
-        return next;
-      });
-      setRetryIndices((prev) => (prev.includes(question) ? prev : [...prev, question]));
-    }
-
-    if (nextResults.size === round.length) {
-      requestAnimationFrame(() => retryRef.current?.focus({ preventScroll: true }));
-      return;
-    }
-
-    if (safeIndex < questions.length - 1) {
-      requestAnimationFrame(() => nextRef.current?.focus({ preventScroll: true }));
-    } else {
-      requestAnimationFrame(() => questionRef.current?.focus({ preventScroll: true }));
-    }
+    finalizeAnswer(question, item, correct, nextResults);
   };
 
   useEffect(() => {
@@ -495,6 +516,7 @@ export function useStudySession({ activeSet, activeView, user, onOpenStudy, onOp
     handleRoundSizeChange,
     handleNextRound,
     handleFlip,
+    handleDontKnow,
     handleSelectOption,
     backToOverview: () => {
       clearPendingTimer();
