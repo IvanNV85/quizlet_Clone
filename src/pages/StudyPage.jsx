@@ -11,9 +11,11 @@ export default function StudyPage({ session, totalCards }) {
         round={session.round}
         results={session.results}
         studyCards={session.studyCards}
+        starredIds={session.starredIds}
         masteredCount={session.masteredIds.size}
         totalCards={totalCards}
         hasNextRound={session.hasNextRound}
+        onToggleStarById={session.handleToggleStarById}
         onNextRound={session.handleNextRound}
         onRestartAll={() => session.resetProgress(false)}
         onBackToOverview={session.backToOverview}
@@ -60,12 +62,14 @@ export default function StudyPage({ session, totalCards }) {
       />
       <Controls
         isLearn={session.isLearn}
+        done={session.done}
         flipped={session.flipped}
         canPrev={session.safeIndex > 0}
         canNext={session.safeIndex < session.questions.length - 1}
         nextRef={session.nextRef}
         onPrev={() => session.go(session.safeIndex - 1)}
         onFlip={session.handleFlip}
+        onDontKnow={session.handleDontKnow}
         onNext={() => session.go(session.safeIndex + 1, true)}
       />
     </div>
